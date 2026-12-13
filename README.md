@@ -45,3 +45,57 @@ V. PREGUNTAS FREQUENTES ❓ —> Deben tener:
 * ⁠Canal directo de comunicación (numero del Secretario General) 
 
 Y una barra de búsqueda. Todo lo que sean fotos y videos ya vamos a irlos poniendo a medida aue tengamos
+
+FORAJ Web
+Roadmap de desarrollo 2026–2027
+Planificación corregida
+
+Versión 0.1 — ALPHA Foundation
+
+Diciembre 2026 – Enero 2027
+- Análisis de requisitos.
+- Arquitectura del sistema.
+- Configuración de GitHub.
+- Estructura de carpetas.
+- Identidad visual.
+- Diseño inicial UI/UX.
+  
+  Versión 0.2 — ALPHA Prototype
+Enero – Febrero 2027
+- Home.
+- Sobre nosotros.
+- Eventos.
+- Inscripciones.
+- Preguntas frecuentes.
+- Buscador inicial.
+- Diseño responsive.
+  
+  Versión 0.8 — BETA Functional
+Febrero – Marzo 2027
+- Backend con Django.
+- Base de datos PostgreSQL.
+- Formularios funcionales.
+- Panel administrativo.
+- Gestión de eventos.
+- Gestión de voluntarios.
+- Administración de inscripciones.
+  
+  Versión 0.9 — RELEASE CANDIDATE
+Marzo – Abril 2027
+- Foro de debate.
+- Usuarios y autenticación.
+- Participación anónima.
+- Sistema de moderación.
+- Seguridad y privacidad.
+- Pruebas integrales.
+- Corrección de errores.
+  
+  LANZAMIENTO
+  Versión 1.0 — STABLE Official Release
+Abril – Mayo 2027
+- Integración definitiva.
+- Optimización.
+- Pruebas finales.
+- Incorporación de fotografías y videos.
+- Documentación.
+- Despliegue y publicación oficial.
