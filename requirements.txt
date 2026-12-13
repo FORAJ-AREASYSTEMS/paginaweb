@@ -1,0 +1,8 @@
+Django
+psycopg[binary]
+Pillow
+python-dotenv
+django-environ
+whitenoise
+django-crispy-forms
+crispy-bootstrap5
