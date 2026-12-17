@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio | FORAJ{% endblock %}
+
+{% block content %}
+{% include "includes/hero.html" with heading_start="De jóvenes para" heading_focus="jóvenes." %}
+
+<section class="section" aria-labelledby="upcoming-title">
+  <div class="container">
+    <header class="section-heading">
+      <p class="eyebrow">Agenda FORAJ</p>
+      <h2 id="upcoming-title">Próximamente</h2>
+      {% if next_event %}
+        <p class="section-intro">Próxima actividad confirmada.</p>
+      {% else %}
+        <p class="section-intro">Estamos preparando nuevas actividades.</p>
+      {% endif %}
+    </header>
+    <div class="event-grid">
+      {% if next_event %}
+        <article class="event-card event-card--highlight">
+          <span class="status">{{ next_event.get_status_display }}</span>
+          <h3>{{ next_event.name }}</h3>
+          <p>{{ next_event.description|linebreaksbr }}</p>
+          <p><time datetime="{{ next_event.event_date|date:'c' }}">{{ next_event.event_date|date:"j F Y, H:i" }}</time> · {{ next_event.location }}</p>
+        </article>
+      {% else %}
+        <article class="event-card event-card--highlight">
+          <span class="status">Próximamente</span>
+          <h3>Próximo evento</h3>
+          <p>En breve compartiremos la fecha y los detalles confirmados.</p>
+        </article>
+      {% endif %}
+      <article class="event-card">
+        <span class="status">Novedades por zona</span>
+        <h3>Actividades regionales</h3>
+        <p>Las propuestas de cada región se publicarán cuando estén confirmadas.</p>
+      </article>
+    </div>
+    <div class="calendar-note">
+      <strong>Calendario y actividades</strong>
+      <span>El cronograma se encuentra en preparación.</span>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft" aria-labelledby="explore-title">
+  <div class="container">
+    <header class="section-heading">
+      <p class="eyebrow">Explorá FORAJ</p>
+      <h2 id="explore-title">Encontrá tu espacio.</h2>
+    </header>
+    <div class="quick-grid">
+      <a class="quick-card" href="{% url 'site:about' %}">
+        <span class="quick-card__icon" aria-hidden="true">◎</span>
+        <h3>Conócenos</h3>
+        <p>Conocé nuestra organización.</p>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="quick-card" href="{% url 'site:events' %}">
+        <span class="quick-card__icon" aria-hidden="true">✳</span>
+        <h3>Eventos</h3>
+        <p>Descubrí nuestras actividades.</p>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="quick-card" href="{% url 'site:volunteer' %}">
+        <span class="quick-card__icon" aria-hidden="true">↗</span>
+        <h3>Voluntariado</h3>
+        <p>Sumate a participar.</p>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="quick-card" href="{% url 'site:debate' %}">
+        <span class="quick-card__icon" aria-hidden="true">“ ”</span>
+        <h3>Debate</h3>
+        <p>Compartí tus ideas.</p>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="quick-card" href="{% url 'site:questions' %}">
+        <span class="quick-card__icon" aria-hidden="true">?</span>
+        <h3>Preguntas frecuentes</h3>
+        <p>Encontrá respuestas y contacto.</p>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="quick-card" href="{% url 'site:search' %}">
+        <span class="quick-card__icon" aria-hidden="true">⌕</span>
+        <h3>Buscar</h3>
+        <p>Encontrá información por categoría.</p>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-preview">
+    <div class="about-art" aria-hidden="true">
+      <div class="about-art__quote">
+        <span>Nuestro lema</span>
+        <p>Hablamos el mismo idioma, construimos el mismo futuro.</p>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow">Quiénes somos</p>
+      <h2>Un lugar donde cada voz puede aportar.</h2>
+      <p class="section-intro">FORAJ es una organización juvenil que promueve la comunicación, la argumentación y la construcción colectiva. La presentación institucional completa se publicará cuando se confirme su contenido.</p>
+      <div class="section-actions">
+        <a class="button button--light" href="{% url 'site:about' %}">Conocé más <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <header class="section-heading">
+      <p class="eyebrow">Participación</p>
+      <h2>Ideas que se construyen en comunidad.</h2>
+      <p class="section-intro">Estamos preparando espacios para sumarte y compartir ideas con otras personas jóvenes.</p>
+    </header>
+    <div class="detail-grid">
+      <article class="detail-card">
+        <h3>Voluntariado</h3>
+        <p>La información de inscripción se publicará cuando la convocatoria esté confirmada.</p>
+      </article>
+      <article class="detail-card">
+        <h3>Debate</h3>
+        <p>El espacio de participación se habilitará cuando estén definidas sus reglas.</p>
+      </article>
+      <article class="detail-card">
+        <h3>Preguntas</h3>
+        <p>Las respuestas y el canal de contacto se actualizarán con información oficial.</p>
+      </article>
+    </div>
+  </div>
+</section>
+{% endblock %}

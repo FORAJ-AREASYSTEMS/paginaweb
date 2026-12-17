@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 346 64" role="img" aria-labelledby="title desc">
+  <title id="title">FORAJ — marca principal, concepto inicial</title>
+  <desc id="desc">Isotipo de globo de diálogo con una F y tres voces, junto al nombre FORAJ y el descriptor Organización Juvenil.</desc>
+  <rect x="1" y="1" width="62" height="62" rx="19" fill="#FDCB35"/>
+  <path d="M12 16a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H31l-11 8v-8h-4a4 4 0 0 1-4-4V16Z" fill="#242424"/>
+  <path d="M22 35V21h17M22 28h13" fill="none" stroke="#FFFDF7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M43 28v.1M43 34v.1M43 40v.1" stroke="#F47721" stroke-linecap="round" stroke-width="3.5"/>
+  <text x="79" y="39" fill="#242424" font-family="Montserrat, Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="-1.7">FORAJ</text>
+  <text x="81" y="55" fill="#5F5B53" font-family="Poppins, Arial, sans-serif" font-size="8" font-weight="600" letter-spacing="1.55">ORGANIZACIÓN JUVENIL</text>
+</svg>

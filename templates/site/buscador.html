@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Buscar en FORAJ{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    {% include "includes/page_heading.html" with eyebrow="Buscador" title="Encontrá lo que buscás." intro="Buscá información en las secciones disponibles de FORAJ." %}
+    <div class="search-panel">
+      <form class="search-form" action="{% url 'site:search' %}" method="get" role="search" data-site-search>
+        <label class="sr-only" for="search-query">Buscar en FORAJ</label>
+        <input class="search-input" id="search-query" name="q" type="search" placeholder="Buscar en FORAJ..." autocomplete="off" value="{{ search_query }}">
+        <button class="button" type="submit">Buscar</button>
+      </form>
+      <p class="search-help">Resultados agrupados por categoría. Esta búsqueda inicial recorre las secciones públicas disponibles.</p>
+      <div class="search-categories" data-search-categories>
+        <section class="search-category" data-search-category>
+          <h2>Organización</h2>
+          <a class="search-result" href="{% url 'site:about' %}" data-search-result>Conócenos · Historia, misión y valores</a>
+          <a class="search-result" href="{% url 'site:about' %}" data-search-result>Comisión directiva y Manual</a>
+        </section>
+        <section class="search-category" data-search-category>
+          <h2>Actividades</h2>
+          <a class="search-result" href="{% url 'site:events' %}" data-search-result>Eventos · Próximas actividades</a>
+          <a class="search-result" href="{% url 'site:events' %}" data-search-result>Calendario y actividades regionales</a>
+        </section>
+        <section class="search-category" data-search-category>
+          <h2>Participación</h2>
+          <a class="search-result" href="{% url 'site:volunteer' %}" data-search-result>Voluntariado · Convocatoria y requisitos</a>
+          <a class="search-result" href="{% url 'site:debate' %}" data-search-result>Debate · Temas y participación</a>
+        </section>
+        <section class="search-category" data-search-category>
+          <h2>Ayuda</h2>
+          <a class="search-result" href="{% url 'site:questions' %}" data-search-result>Preguntas frecuentes y contacto</a>
+        </section>
+      </div>
+      <p class="search-empty" role="status" aria-live="polite" data-search-empty hidden>No encontramos coincidencias en estas secciones.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/search.js' %}" defer></script>
+{% endblock %}

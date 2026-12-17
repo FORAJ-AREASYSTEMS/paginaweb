@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Conócenos | FORAJ{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    {% include "includes/page_heading.html" with eyebrow="Nosotros" title="Una organización joven para dialogar y construir." intro="Estamos reuniendo la información institucional aprobada para compartir la historia y el propósito de FORAJ." %}
+    <div class="detail-grid">
+      {% for item in institutional_content %}
+        <article class="detail-card">
+          <p class="eyebrow">{{ item.get_category_display }}</p>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description|linebreaksbr }}</p>
+        </article>
+      {% empty %}
+        <article class="detail-card">
+          <h3>Historia</h3>
+          <p>La reseña institucional se incorporará cuando el equipo confirme el texto.</p>
+        </article>
+        <article class="detail-card">
+          <h3>Misión</h3>
+          <p>Texto oficial pendiente de revisión con el Manual institucional.</p>
+        </article>
+        <article class="detail-card">
+          <h3>Visión</h3>
+          <p>Texto oficial pendiente de revisión con el Manual institucional.</p>
+        </article>
+        <article class="detail-card">
+          <h3>Valores</h3>
+          <p>Se publicarán los valores institucionales confirmados por FORAJ.</p>
+        </article>
+        <article class="detail-card">
+          <h3>Comisión directiva</h3>
+          <p>Integrantes y cargos pendientes de confirmación.</p>
+        </article>
+        <article class="detail-card">
+          <h3>Equipo y voluntariado</h3>
+          <p>Los perfiles se incorporarán con autorización de las personas y contenido aprobado.</p>
+        </article>
+      {% endfor %}
+    </div>
+    <div class="calendar-note">
+      <strong>Manual institucional</strong>
+      <span>El acceso se habilitará cuando se confirme el documento oficial.</span>
+    </div>
+  </div>
+</section>
+{% endblock %}

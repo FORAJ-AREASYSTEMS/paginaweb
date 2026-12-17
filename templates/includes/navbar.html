@@ -1,0 +1,22 @@
+{% load static %}
+<header class="site-header">
+  <nav class="container nav" aria-label="Navegación principal">
+    <a class="brand" href="{% url 'site:home' %}" aria-label="FORAJ, inicio">
+      <img class="brand-logo" src="{% static 'brand/foraj-principal.svg' %}" alt="FORAJ, Organización Juvenil">
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-navigation" data-menu-toggle>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <ul class="nav-links" id="primary-navigation" data-site-navigation>
+      <li><a href="{% url 'site:home' %}"{% if active_page == "home" %} aria-current="page"{% endif %}>Inicio</a></li>
+      <li><a href="{% url 'site:about' %}"{% if active_page == "nosotros" %} aria-current="page"{% endif %}>Conócenos</a></li>
+      <li><a href="{% url 'site:events' %}"{% if active_page == "eventos" %} aria-current="page"{% endif %}>Eventos</a></li>
+      <li><a href="{% url 'site:volunteer' %}"{% if active_page == "voluntariado" %} aria-current="page"{% endif %}>Voluntariado</a></li>
+      <li><a href="{% url 'site:debate' %}"{% if active_page == "debate" %} aria-current="page"{% endif %}>Debate</a></li>
+      <li><a href="{% url 'site:questions' %}"{% if active_page == "preguntas" %} aria-current="page"{% endif %}>Preguntas frecuentes</a></li>
+      <li><a href="{% url 'site:search' %}"{% if active_page == "buscador" %} aria-current="page"{% endif %}>Buscar</a></li>
+    </ul>
+  </nav>
+</header>

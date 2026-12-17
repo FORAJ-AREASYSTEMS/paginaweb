@@ -1,8 +1,5 @@
-Django
-psycopg[binary]
-Pillow
-python-dotenv
-django-environ
-whitenoise
-django-crispy-forms
-crispy-bootstrap5
+Django==6.1.4
+django-environ==0.14.0
+Pillow==13.0.0
+psycopg[binary]==3.3.10
+whitenoise==6.12.0

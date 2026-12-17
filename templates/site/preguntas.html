@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Preguntas frecuentes | FORAJ{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    {% include "includes/page_heading.html" with eyebrow="Preguntas frecuentes" title="Respuestas claras, en un mismo lugar." intro="Esta sección se completará con información institucional confirmada." %}
+    <div class="faq-layout">
+      <div>
+        {% regroup questions by category as question_categories %}
+        {% for category in question_categories %}
+          <section class="faq-group">
+            <h2>{{ category.list.0.get_category_display }}</h2>
+            <div class="faq-list">
+              {% for item in category.list %}
+                <details class="faq-item">
+                  <summary>{{ item.question }}</summary>
+                  <p>{{ item.answer|linebreaksbr }}</p>
+                </details>
+              {% endfor %}
+            </div>
+          </section>
+        {% empty %}
+          <section class="faq-group" aria-labelledby="faq-volunteer">
+            <h2 id="faq-volunteer">Participación</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>¿Cómo puedo sumarme como voluntario/a?</summary>
+                <p>La convocatoria, sus requisitos y el formulario oficial se publicarán cuando estén confirmados.</p>
+              </details>
+            </div>
+          </section>
+          <section class="faq-group" aria-labelledby="faq-events">
+            <h2 id="faq-events">Eventos</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>¿Dónde se anuncian las actividades?</summary>
+                <p>Las fechas y detalles se compartirán en la sección Eventos cuando el cronograma esté confirmado.</p>
+              </details>
+            </div>
+          </section>
+        {% endfor %}
+      </div>
+      <aside class="contact-card">
+        <h2>Contacto institucional</h2>
+        <p>El canal directo se agregará cuando el equipo confirme los datos de contacto.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

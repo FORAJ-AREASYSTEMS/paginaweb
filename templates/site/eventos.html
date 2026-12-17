@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Eventos | FORAJ{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    {% if events %}
+      {% include "includes/page_heading.html" with eyebrow="Eventos" title="Actividades FORAJ." intro="Fechas y detalles de las actividades publicadas." %}
+    {% else %}
+      {% include "includes/page_heading.html" with eyebrow="Eventos" title="Nos encontramos próximamente." intro="El cronograma se publicará cuando las fechas y actividades estén confirmadas." %}
+    {% endif %}
+    <div class="event-grid">
+      {% for event in events %}
+        <article class="event-card">
+          {% if event.image %}<img class="event-image" src="{{ event.image.url }}" alt="Imagen del evento {{ event.name }}" loading="lazy">{% endif %}
+          <span class="status">{{ event.get_status_display }}</span>
+          <h3>{{ event.name }}</h3>
+          <p>{{ event.description|linebreaksbr }}</p>
+          <p><time datetime="{{ event.event_date|date:'c' }}">{{ event.event_date|date:"j F Y, H:i" }}</time> · {{ event.location }}</p>
+        </article>
+      {% empty %}
+        <article class="event-card event-card--highlight">
+          <span class="status">Próximamente</span>
+          <h3>Próximo evento</h3>
+          <p>Estamos preparando nuevas actividades. La fecha y los detalles se anunciarán aquí.</p>
+        </article>
+        <article class="event-card">
+          <span class="status">En preparación</span>
+          <h3>Actividades regionales</h3>
+          <p>Las propuestas activas de cada zona se mostrarán al confirmar la agenda.</p>
+        </article>
+      {% endfor %}
+    </div>
+    <div class="calendar-note">
+      <strong>Calendario</strong>
+      <span>Sin fechas confirmadas para publicar por el momento.</span>
+    </div>
+  </div>
+</section>
+{% endblock %}

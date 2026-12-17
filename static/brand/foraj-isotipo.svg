@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Isotipo conceptual de FORAJ</title>
+  <desc id="desc">Una letra F dentro de un globo de diálogo, acompañada por tres líneas que representan distintas voces.</desc>
+  <rect x="1" y="1" width="62" height="62" rx="19" fill="#FDCB35"/>
+  <path d="M12 16a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H31l-11 8v-8h-4a4 4 0 0 1-4-4V16Z" fill="#242424"/>
+  <path d="M22 35V21h17M22 28h13" fill="none" stroke="#FFFDF7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <path d="M43 28v.1M43 34v.1M43 40v.1" stroke="#F47721" stroke-linecap="round" stroke-width="3.5"/>
+</svg>

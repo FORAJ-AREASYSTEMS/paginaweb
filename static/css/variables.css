@@ -1,0 +1,13 @@
+:root {
+  color-scheme: light;
+  --paper: #fffdf7;
+  --ink: #242424;
+  --muted: #65625d;
+  --yellow: #fdcb35;
+  --orange: #f47721;
+  --line: #e9e4d8;
+  --soft: #f7f3e8;
+  --heading: "Montserrat", "Arial", sans-serif;
+  --body: "Poppins", "Arial", sans-serif;
+  --wrap: 1160px;
+}

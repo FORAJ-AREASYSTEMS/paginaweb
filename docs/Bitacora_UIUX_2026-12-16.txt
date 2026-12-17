@@ -1,0 +1,1071 @@
+BITACORA DE CAMBIOS — IDENTIDAD VISUAL Y DISEÑO INICIAL UI/UX
+
+Fecha y hora: 16 de diciembre de 2026, 23:48:41 (UTC-03:00)
+Proyecto: FORAJ Web
+Archivo principal modificado: templates/base.html
+Archivo de esta bitacora: docs/Bitacora_UIUX_2026-12-16.txt
+Estado: maqueta visual inicial; no es una version funcional conectada a Django.
+
+
+1. OBJETIVO DEL CAMBIO
+
+Registrar el primer diseño de interfaz de FORAJ Web a partir de la identidad
+visual compartida: una organizacion juvenil seria, moderna y dinamica, centrada
+en juventud, oratoria y union. La maqueta utiliza la paleta institucional y
+propone una pagina de inicio para presentar la organizacion, anticipar sus
+actividades y explicar como sumarse.
+
+El objetivo de esta etapa es ofrecer una primera direccion visual y una
+experiencia navegable de demostracion. No se implementaron modelos, vistas,
+rutas, persistencia, autenticacion ni integraciones con servicios externos.
+
+
+2. CAMBIOS REALIZADOS
+
+2.1. Plantilla de inicio
+
+- Se completo templates/base.html, que anteriormente estaba vacio.
+- El archivo contiene un documento HTML independiente completo, con idioma
+  espanol, metadatos de viewport, descripcion y titulo de pagina.
+- Se incluyeron estilos CSS y un pequeno script JavaScript dentro del mismo
+  archivo para que la maqueta pueda visualizarse sin instalar dependencias de
+  interfaz ni configurar archivos estaticos adicionales.
+- La plantilla no contiene etiquetas de plantilla de Django, bloques
+  reutilizables ni referencias a rutas del proyecto.
+
+2.2. Identidad visual
+
+- Se definieron variables CSS para los colores institucionales:
+  - Blanco calido: #FFFDF7, utilizado como fondo principal.
+  - Amarillo: #FDCB35, utilizado en destacados, fondos de ilustraciones e
+    indicadores.
+  - Naranja: #F47721, utilizado en acentos, estados, iconos y acciones hover.
+  - Carbon: #242424, utilizado en texto principal, contraste y botones oscuros.
+- Se incorporaron Montserrat para encabezados y Poppins para texto e interfaz,
+  cargadas desde Google Fonts.
+- Se definieron fuentes alternativas genericas por si las fuentes externas no
+  cargan.
+- Se emplearon bloques geometricos, lineas, circulos, tarjetas con bordes
+  ligeramente redondeados y espacios amplios.
+- Se crearon marcas e ilustraciones sencillas con SVG incrustado y CSS. No se
+  agregaron imagenes ni fotografias externas.
+- Se mantuvo una combinacion de fondo claro, texto oscuro y acentos amarillos y
+  naranjas para transmitir energia sin adoptar una estetica empresarial o
+  escolar tradicional.
+
+2.3. Estructura de la pagina
+
+- Franja superior con el lema: "Hablamos el mismo idioma, construimos el mismo
+  futuro".
+- Navegacion principal con accesos a Nosotros, Eventos, Voluntariado y
+  Preguntas frecuentes.
+- Identificador visual tipografico FORAJ y descriptor "ORATORIA JUVENIL".
+- Hero inicial con el mensaje "Las ideas tambien pueden cambiarlo todo",
+  presentacion breve, llamadas a conocer FORAJ y explorar eventos e ilustracion
+  de dialogo.
+- Banda de pilares que destaca juventud con iniciativa, oratoria con proposito,
+  union en la diversidad e ideas para transformar.
+- Seccion "Quienes somos" con texto general, lema y tres valores provisionales:
+  expresarnos, escucharnos y avanzar.
+- Seccion de eventos con tres tarjetas genericas: proximo encuentro,
+  actividades de zona, y talleres y debates. Se indica que estan en preparacion
+  y que la agenda se compartira proximamente.
+- Seccion de voluntariado con una llamada a participar y una indicacion
+  explicita de que las inscripciones aun no estan disponibles.
+- Seccion de preguntas frecuentes con cuatro preguntas y respuestas estaticas.
+- Pie de pagina con la marca y el lema.
+
+2.4. Comportamiento e interfaces
+
+- La navegacion permanece fija en la parte superior al desplazarse por la
+  pagina.
+- En pantallas pequenas, los enlaces de navegacion se ocultan tras un boton de
+  menu. El boton actualiza aria-expanded y aria-label, abre/cierra el menu y
+  lo cierra al elegir un enlace.
+- Los enlaces de la navegacion llevan a secciones de esta misma pagina.
+- Las preguntas frecuentes utilizan elementos HTML details/summary; se pueden
+  expandir sin una dependencia JavaScript adicional.
+- Se incluyeron indicadores de foco visibles para navegacion con teclado y una
+  regla de movimiento reducido para respetar la preferencia del sistema.
+- Se agregaron ajustes responsive para movil y tablet mediante media queries.
+- No se implementaron animaciones llamativas; las transiciones de botones son
+  discretas.
+
+
+3. VALIDACIONES REALIZADAS
+
+- Se abrio templates/base.html directamente en un navegador para comprobar que
+  el documento se renderizara y que las secciones y textos estuvieran presentes.
+- Se verifico el ancho de pagina en escritorio y movil; no se detecto
+  desbordamiento horizontal en las dimensiones probadas.
+- Se comprobo el menu movil: abre al activar el boton y se cierra al navegar a
+  una seccion.
+- Se comprobo que una pregunta frecuente pueda expandirse.
+- Se proceso el archivo con el parser HTML de la biblioteca estandar de Python,
+  sin errores de parseo.
+- git diff --check finalizo sin errores de espacios en blanco.
+- No se ejecuto una suite de pruebas de Django: el repositorio aun no tiene una
+  configuracion Django funcional que permita validar una aplicacion web
+  integrada. La inspeccion inicial encontro manage.py sin una implementacion
+  funcional, templates/base.html vacio antes del cambio y solo archivos de texto
+  marcador en apps/, config/, static/ y test/.
+
+
+4. PENDIENTES FUNCIONALES
+
+4.1. Fundacion Django
+
+- Crear y configurar el proyecto Django: settings, urls, aplicacion(es),
+  views, configuracion de templates y archivos estaticos.
+- Definir una vista y una ruta para servir la pagina desde el servidor de
+  desarrollo y posteriormente desde el entorno de despliegue.
+- Decidir si templates/base.html debe convertirse en una plantilla base
+  reutilizable y mover el contenido de inicio a una plantilla como index.html.
+- Separar estilos y scripts en static/ cuando exista la estructura de
+  aplicaciones y la configuracion correspondiente.
+- Configurar y probar los archivos estaticos en desarrollo y produccion.
+- Ejecutar comprobaciones de Django, pruebas automatizadas y una compilacion o
+  verificacion de despliegue cuando el proyecto este configurado.
+
+4.2. Contenido institucional
+
+- Confirmar y reemplazar los textos provisionales de mision, vision y valores
+  con el contenido oficial del Manual.
+- Agregar un enlace al Manual cuando se confirme el archivo o URL oficial.
+- Incorporar la comision directiva con nombres, cargos y autorizacion de uso
+  de esa informacion.
+- Confirmar el texto definitivo de presentacion, lema y descripcion de FORAJ.
+- Revisar el uso de lenguaje inclusivo y las expresiones institucionales con el
+  equipo.
+
+4.3. Eventos
+
+- Sustituir las tarjetas genericas por actividades confirmadas, fechas, zonas,
+  ubicaciones, inscripcion y enlaces reales.
+- Definir si los eventos y actividades de zona vendran de una base de datos,
+  de una pagina externa o de contenido administrado en Django.
+- Incorporar imagenes reales de actividades cuando esten disponibles y se
+  cuente con autorizacion para publicarlas.
+
+4.4. Voluntariado
+
+- Definir los requisitos, el periodo de respuesta, la vigencia de la
+  convocatoria y el responsable de recibir inscripciones.
+- Implementar el formulario indicado por el equipo, confirmar si se enlazara
+  el formulario de Instagram u otro formulario oficial y comprobar su
+  tratamiento de datos.
+- Mostrar el estado real de convocatoria activa/inactiva y describir que
+  implica cada estado.
+- Enlazar el Manual y cualquier informacion necesaria antes de la inscripcion.
+- Revisar privacidad, consentimiento, almacenamiento y acceso a los datos del
+  formulario antes de recopilar informacion personal.
+
+4.5. Preguntas, contacto y participacion
+
+- Confirmar respuestas con el equipo y agregar el canal de contacto oficial.
+- Incorporar el numero del Secretario General u otro canal solo despues de
+  recibir y verificar el dato.
+- Definir si las preguntas seran estaticas o si se habilitara un sistema para
+  que visitantes las envien.
+- Si se habilita envio de preguntas o debate, implementar moderacion,
+  proteccion contra spam, reglas de participacion y controles de privacidad.
+
+4.6. Busqueda y debate
+
+- Disenar e implementar la barra de busqueda mencionada en el README. No existe
+  actualmente un campo de busqueda ni una funcion de filtrado.
+- Definir el alcance del espacio de debate descrito en el README, incluyendo
+  topicos, usuarios o participacion anonima, moderacion y reglas.
+- Implementar autenticacion y almacenamiento solo cuando se hayan definido los
+  requisitos y las salvaguardas correspondientes.
+
+4.7. Diseno y accesibilidad
+
+- Revisar el diseno con integrantes de FORAJ y validar que represente a la
+  organizacion y a sus distintas zonas.
+- Probar en mas tamanos de pantalla, navegadores y dispositivos reales.
+- Realizar una evaluacion formal de accesibilidad: contraste, orden de foco,
+  lector de pantalla, zoom, lectura en movil y controles tactiles.
+- Considerar un enlace para saltar al contenido principal y verificar todos
+  los estados interactivos con teclado.
+- Sustituir las ilustraciones abstractas por fotografia real unicamente cuando
+  existan materiales aprobados.
+- Confirmar que las fuentes de Google Fonts sean aceptables para el proyecto;
+  si no, alojar fuentes autorizadas localmente o usar alternativas del sistema.
+
+
+5. INCONGRUENCIAS Y LIMITACIONES DETECTADAS
+
+- La principal inconsistencia tecnica es que el archivo se llama base.html,
+  nombre que normalmente se reserva para una plantilla compartida con bloques
+  de Django, pero su contenido actual es una pagina independiente completa y
+  no expone bloques ni se extiende desde otras plantillas.
+- El repositorio se presenta como un proyecto Django, pero en el estado
+  inspeccionado no hay configuracion de proyecto, rutas ni vistas funcionales.
+  Por eso, esta pagina no esta conectada a una URL de Django y se probo como
+  archivo HTML local.
+- El CSS y JavaScript estan incrustados en la plantilla para facilitar la
+  visualizacion inicial; esto no sigue todavia una separacion mantenible entre
+  HTML, CSS y JavaScript para una aplicacion Django desplegable.
+- Google Fonts se solicita desde un servicio externo. La tipografia puede
+  degradarse a fuentes alternativas si el dispositivo no tiene conexion o el
+  servicio no esta disponible.
+- El brief de identidad recomienda fotografias reales de actividades juveniles,
+  pero la maqueta utiliza ilustraciones vectoriales porque no se encontraron
+  fotografias aprobadas en los materiales disponibles.
+- Los textos sobre la organizacion y los valores son una redaccion general para
+  la maqueta; no se verificaron contra el Manual, la comision directiva ni una
+  fuente institucional oficial.
+- Las tarjetas de eventos representan categorias posibles, no eventos
+  confirmados. Aunque estan marcadas "En preparacion" y "Proximamente", deben
+  reemplazarse o retirarse si la informacion oficial requiere otro enfoque.
+- La accion "Conoce mas" del bloque de voluntariado lleva a Preguntas
+  frecuentes. Es una ruta temporal de navegacion, no un enlace a un formulario
+  ni a informacion de inscripcion.
+- Las respuestas de FAQ son estaticas y de ejemplo; no se pueden editar desde
+  un panel ni enviar preguntas desde la pagina.
+- El README describe acceso rapido a secciones, eventos activos de zona,
+  espacio de debate, manual, comision directiva, formulario de voluntariado,
+  requisitos, estado de inscripciones, canal directo de comunicacion y barra
+  de busqueda. La maqueta solo cubre parcialmente la navegacion general y no
+  implementa esas funciones o contenidos especificos.
+- No se agregaron perfiles personalizables de voluntarios, enlaces a redes
+  sociales, datos de contacto ni una direccion real de inscripcion, porque esos
+  datos no estaban disponibles para confirmar.
+
+
+6. ARCHIVOS AFECTADOS EN ESTA ENTREGA
+
+- Modificado: templates/base.html
+  Se agrego la maqueta HTML, el sistema visual, estilos responsive, ilustracion
+  SVG, navegacion movil y contenido inicial de las secciones.
+- Creado: docs/Bitacora_UIUX_2026-12-16.txt
+  Se registra el alcance, los cambios, las validaciones, los pendientes y las
+  incongruencias de esta etapa.
+
+No se modificaron otros archivos del proyecto en esta entrega.
+
+
+7. PRÓXIMOS PASOS RECOMENDADOS
+
+1. Validar visualmente esta direccion con el equipo de FORAJ y recopilar
+   correcciones de contenido y marca.
+2. Confirmar el Manual, mision, vision, valores, comision directiva, contacto y
+   datos de voluntariado.
+3. Completar la fundacion Django antes de tratar la maqueta como una pagina
+   servida por la aplicacion.
+4. Convertir la pagina independiente en plantillas reutilizables y separar los
+   archivos estaticos.
+5. Implementar los contenidos y funcionalidades del README por etapas,
+   empezando por eventos, convocatoria y contacto.
+6. Revisar privacidad, accesibilidad, seguridad y moderacion antes de habilitar
+   formularios, cuentas, participacion anonima o debate publico.
+7. Ejecutar las pruebas y validaciones de la aplicacion una vez que exista una
+   configuracion Django comprobable.
+
+
+8. ALCANCE DE ESTA BITACORA
+
+Esta bitacora describe los cambios efectuados en la primera propuesta visual y
+las brechas visibles frente a los documentos disponibles. No constituye una
+confirmacion de contenido institucional ni una especificacion final de
+funcionalidades. Los elementos marcados como provisionales deben ser revisados
+por el equipo antes de su publicacion.
+
+
+9. CONTINUACION — NAVEGACION Y HOME CONCEPTUAL
+
+Fecha y hora: 16 de diciembre de 2026, 23:51:51 (UTC-03:00)
+Requisito de referencia: brief de navegacion principal y Home compartido en la
+conversacion. Especificacion guardada en
+docs/Especificaciones_FORAJ_Web.txt, seccion 7.
+
+9.1. Cambios realizados en templates/base.html
+
+- Se simplifico la cabecera y se retiro la franja de lema situada antes de la
+  navegacion.
+- La barra de navegacion conserva el identificador FORAJ y cambia el descriptor
+  a "ORGANIZACION JUVENIL".
+- Se agregaron los seis destinos solicitados, en el orden indicado:
+  Inicio, Nosotros, Eventos, Voluntariado, Debate y Preguntas.
+- En escritorio los enlaces se muestran en una fila horizontal; en telefonos
+  se ocultan tras el boton desplegable ya implementado. El menu mantiene sus
+  atributos aria-expanded y aria-label, y se cierra al elegir una opcion.
+- El hero ahora utiliza "FORAJ.", "De jovenes para jovenes.", el lema
+  "Hablamos el mismo idioma, construimos el mismo futuro." y el boton
+  "Conoce FORAJ".
+- Se organizo el contenido principal siguiendo la secuencia del brief:
+  proximo evento y actividades regionales, accesos rapidos, presentacion de la
+  organizacion y Debate.
+- El bloque de eventos presenta "Proximamente", "Proximo evento" y
+  "Estamos preparando nuevas actividades." Las tarjetas regionales indican
+  que la informacion se publicara cuando este confirmada.
+- Se agrego "Explora FORAJ" con accesos a Nosotros, Eventos, Voluntariado y
+  Debate. Se agrego tambien una tarjeta informativa de Preguntas para que el
+  destino de navegacion tenga un punto de llegada mientras no exista una
+  seccion/pagina dedicada.
+- La presentacion institucional se reescribio con los tres conceptos de la
+  identidad visual: juventud, oratoria y union. Se aclara que la presentacion
+  institucional completa esta pendiente.
+- Se agrego un bloque de Debate con una indicacion "Proximamente"; no se
+  habilitaron temas, comentarios, cuentas ni participacion anonima.
+- El pie ahora incluye FORAJ, "De jovenes para jovenes", redes sociales y
+  contacto marcados "Proximamente", un enlace a informacion institucional y la
+  nota "Wireframe conceptual. No es todavia el diseno definitivo."
+- No se inventaron fechas, zonas, redes sociales ni datos de contacto.
+
+9.2. Estado y limites de los destinos
+
+- Inicio, Nosotros, Eventos y Debate conducen a sus secciones de la maqueta.
+- Voluntariado y Preguntas conducen a tarjetas informativas dentro de
+  "Explora FORAJ"; no hay aun paginas independientes, formulario de
+  voluntariado ni servicio de preguntas frecuentes.
+- Las actividades regionales son una tarjeta provisional; no hay eventos
+  activos, zonas ni enlaces externos confirmados.
+- Los datos de redes sociales y contacto siguen pendientes, por eso se
+  muestran como no disponibles en vez de enlaces ficticios.
+- La maqueta sigue dentro de templates/base.html como documento independiente;
+  no se ha conectado a rutas o vistas Django.
+
+9.3. Verificaciones de esta etapa
+
+- Se abrio la plantilla actualizada en navegador.
+- Se comprobo el orden de las secciones y la presencia de las seis opciones
+  esperadas en la navegacion.
+- Se verifico que todos los enlaces internos apunten a identificadores
+  existentes y que no haya identificadores duplicados.
+- Se probo el menu movil: abre, permite seleccionar "Preguntas" y se cierra
+  luego de la navegacion.
+- Se comprobo el ancho de pagina a 1440, 900, 768, 700 y 390 px de viewport;
+  no se detecto desbordamiento horizontal en esas medidas.
+- La revision visual se hizo en el navegador; aun no reemplaza pruebas en
+  dispositivos reales ni una auditoria de accesibilidad.
+
+
+10. CONTINUACION — SECCIONES INTERNAS, UX Y SISTEMA DE DISENO
+
+Fecha y hora: 16 de diciembre de 2026, 23:55:56 (UTC-03:00)
+Requisito de referencia: brief "2.3. Diseno de las secciones internas",
+"2.4. Experiencia de usuario" y "3. Sistema de diseno".
+Especificacion guardada en docs/Especificaciones_FORAJ_Web.txt, seccion 8.
+
+10.1. Cambios realizados en templates/base.html
+
+- Se amplio la navegacion compartida con Buscador y se crearon secciones
+  internas para Nosotros, Eventos, Voluntariado, Debate, Preguntas y Buscador.
+  Todas siguen usando el mismo encabezado, tipografias, paleta, tarjetas,
+  botones y pie de pagina de la maqueta.
+- En Nosotros se agregaron espacios para Mision, Vision, Valores, Comision
+  directiva y Manual. Sus textos oficiales no se inventaron: se indican como
+  pendientes de validacion.
+- En Eventos se agrego una nota de calendario, actividades y detalles, con el
+  cronograma marcado como pendiente de confirmacion.
+- En Voluntariado se agregaron el estado "por confirmar", pendientes para
+  requisitos y tiempo de respuesta, y una vista previa del formulario.
+- El formulario de voluntariado valida localmente los campos requeridos y el
+  formato del correo electronico. Su mensaje confirma que no envia ni guarda
+  datos; no existe conexion con Django, base de datos o Instagram.
+- En Debate se agregaron espacios para temas/publicaciones y participacion,
+  un aviso de moderacion y privacidad, y un boton deshabilitado hasta que se
+  confirme el funcionamiento y las reglas.
+- En Preguntas se agregaron preguntas frecuentes estaticas y un espacio de
+  contacto pendiente de confirmacion.
+- Se incorporo un buscador que filtra localmente enlaces organizados en las
+  categorias Organizacion, Actividades, Participacion y Ayuda. La busqueda
+  ignora diferencias de mayusculas y acentos; no consulta fuentes externas.
+- Se incluyeron estados de sin resultados y mensajes de validacion, etiquetas
+  asociadas a campos, anuncios accesibles de estado, foco visible y texto de
+  privacidad en el formulario y en Debate.
+- El sistema visual sigue usando blanco calido #FFFDF7, amarillo #FDCB35,
+  naranja #F47721 y carbon #242424; Montserrat en titulos, Poppins en texto,
+  botones y tarjetas con bordes moderados, y media queries responsive.
+
+10.2. Validaciones realizadas
+
+- Se reviso la nueva plantilla en navegador y se verifico que todos los enlaces
+  internos apunten a identificadores existentes, sin identificadores
+  duplicados.
+- Se comprobo el menu adaptable en escritorio y movil.
+- Se probaron anchos de viewport de 1440, 900, 768, 700 y 390 px, sin
+  desbordamiento horizontal.
+- Se comprobo que el formulario vacio es invalido y que el formulario con
+  nombre y correo de prueba muestra el mensaje local explicito de no envio/no
+  almacenamiento.
+- Se verifico el filtrado del buscador, la categoria de resultados y el estado
+  sin coincidencias.
+- Se comprobo que el acordeon de preguntas pueda abrirse.
+- Se comprobaron estructura de etiquetas HTML y ausencia de espacios finales
+  en los archivos actualizados; git diff --check paso.
+
+10.3. Pendientes y limites
+
+- Las secciones comparten una plantilla HTML y navegacion por anclas; no son
+  paginas Django independientes porque el repositorio aun no tiene rutas ni
+  vistas funcionales.
+- El Manual, los textos oficiales de mision/vision/valores y los datos de la
+  comision directiva siguen pendientes.
+- No se confirmaron requisitos de voluntariado, periodo de respuesta, estado
+  abierto/cerrado ni el formulario oficial. Por eso se muestra "por confirmar"
+  y no se presenta la convocatoria como abierta o cerrada.
+- La validacion del formulario es solo una demostracion en el navegador; no se
+  recogen, transmiten ni persisten inscripciones.
+- No hay temas o publicaciones reales, participacion, moderacion operativa,
+  autenticacion ni controles de privacidad de backend para Debate.
+- Las respuestas FAQ y los enlaces del buscador son contenido estatico de
+  muestra; el buscador solo filtra la informacion incluida en esta pagina.
+- No se agregaron datos de contacto ni enlaces de redes sociales porque no
+  fueron proporcionados.
+- La accesibilidad se mejoro con etiquetas, foco y estados, pero todavia falta
+  una auditoria formal con lector de pantalla y dispositivos reales.
+- Los estilos y scripts permanecen incrustados en templates/base.html. Falta
+  extraerlos a archivos estaticos y conectar la interfaz con una aplicacion
+  Django configurada.
+
+
+11. CONTINUACION — SECCIONES INTERNAS Y UX
+
+Fecha y hora: 16 de diciembre de 2026, 23:55:56 (UTC-03:00)
+Requisito de referencia: brief de las secciones Nosotros, Eventos,
+Voluntariado, Debate, Preguntas y Buscador; reglas de UX y decisiones iniciales
+del sistema de diseno. Especificacion guardada en
+docs/Especificaciones_FORAJ_Web.txt, seccion 8.
+
+11.1. Contenido y componentes agregados
+
+- Se amplio la navegacion compartida con un acceso a Buscador. Los destinos
+  internos mantienen la misma cabecera, pie y variables visuales.
+- Nosotros ahora incluye tarjetas pendientes para Mision, Vision, Valores,
+  Comision directiva y Manual, ademas de los pilares generales de FORAJ.
+- Eventos incluye una nota de calendario, una tarjeta de proximo evento y otra
+  de actividades regionales. El cronograma y los detalles no se dan por
+  confirmados.
+- Voluntariado presenta estado "por confirmar", requisitos y tiempo de
+  respuesta pendientes, y una vista previa de formulario con campos etiquetados
+  de nombre y correo.
+- El formulario utiliza validacion nativa del navegador. La demostracion
+  intercepta el envio local y avisa que los datos no se enviaron ni guardaron.
+  Los campos no tienen nombres de envio y no hay destino backend.
+- Debate incluye areas de temas/publicaciones y participacion, una advertencia
+  sobre moderacion y datos personales, y un boton deshabilitado hasta que se
+  defina la experiencia real.
+- Preguntas incluye un acordeon estatico de tres preguntas y una tarjeta para
+  el canal de contacto, que queda pendiente.
+- Buscador agrupa enlaces de la maqueta en Organizacion, Actividades,
+  Participacion y Ayuda. El filtro funciona en el navegador, ignora mayusculas
+  y acentos y anuncia cuando no encuentra coincidencias.
+- El sistema mantiene los colores #FFFDF7, #FDCB35, #F47721 y #242424,
+  Montserrat/Poppins, botones con bordes moderados y tarjetas claras con bordes
+  suaves. Se conserva el diseno responsive y se agregan estados de foco,
+  etiquetas accesibles y mensajes anunciados.
+
+11.2. Pruebas de interaccion y responsive
+
+- Se comprobo el menu y la navegacion a Buscador desde el menu movil.
+- Se verifico que todos los enlaces internos tengan destino y que no existan
+  identificadores repetidos.
+- Se probaron viewports de 1440, 900, 768, 700, 390, 360 y 320 px. Tras
+  estabilizar el viewport, no hubo desbordamiento horizontal en el documento.
+- Se comprobo que el formulario vacio no sea valido y que nombre/correo de
+  prueba active un mensaje de demostracion sin enviar o guardar datos.
+- Se comprobo una busqueda con coincidencias ignorando acentos y una consulta
+  sin resultados.
+- Se comprobo la apertura de una pregunta frecuente.
+- El parser del navegador reconocio la plantilla; queda pendiente la
+  comprobacion automatizada de Django porque el proyecto aun no tiene rutas ni
+  configuracion funcional.
+
+11.3. Pendientes
+
+- Las secciones son bloques navegables dentro de una sola plantilla, no paginas
+  independientes con URLs/rutas Django.
+- Mision, vision, valores, Manual y comision directiva necesitan contenido
+  oficial.
+- El formulario es demostrativo y solo incluye nombre y correo como ejemplo.
+  Deben confirmarse los campos y el formulario de Instagram antes de recopilar
+  datos reales.
+- El estado de convocatoria permanece "por confirmar". Falta determinar y
+  mostrar si esta abierta o cerrada y las consecuencias de cada estado.
+- El calendario, actividades regionales y detalles esperan datos confirmados.
+- El debate no tiene temas, publicaciones, autenticacion, anonimato, moderacion
+  ni controles de privacidad operativos. Las reglas deben aprobarse antes de
+  aceptar participacion.
+- Las respuestas de preguntas frecuentes son provisionales y el canal de
+  contacto aun no se conoce.
+- El buscador solo filtra enlaces presentes en el prototipo; no busca en
+  documentos, eventos, posts o contenido del backend.
+- Falta realizar una auditoria formal de contraste y accesibilidad con
+  tecnologias de asistencia y dispositivos reales.
+
+
+13. DIRECCION CREATIVA Y SISTEMA DE MARCA
+
+Fecha y hora: 17 de diciembre de 2026, 00:01:34 (UTC-03:00)
+Requisito de referencia: direccion creativa aprobada, sistema conceptual de
+logotipo, colores, tipografia y arquitectura de navegacion.
+Especificacion guardada en docs/Especificaciones_FORAJ_Web.txt, seccion 9.
+
+13.1. Cambios realizados
+
+- Se crearon tres propuestas SVG originales y editables:
+  - static/brand/foraj-principal.svg: marca completa con FORAJ y descriptor
+    ORGANIZACION JUVENIL.
+  - static/brand/foraj-isotipo.svg: icono F dentro de un globo de dialogo,
+    con tres marcas de voz; se referencia como favicon.
+  - static/brand/foraj-alternativo.svg: marca clara para fondos oscuros con
+    descriptor DE JOVENES.
+- La propuesta combina dialogo, la inicial F y marcas de voces diversas. Es un
+  concepto visual de trabajo, no el logotipo definitivo ni una copia de las
+  referencias compartidas.
+- Se reemplazo el identificador tipografico anterior por la marca principal en
+  la cabecera y la alternativa en el footer.
+- Se mantuvieron ambos lemas en la presentacion: "De jovenes para jovenes" y
+  "Hablamos el mismo idioma, construimos el mismo futuro".
+- La portada conserva una distribucion equilibrada entre texto e ilustracion.
+- Se ajusto la navegacion a Inicio, Conocenos, Eventos, Voluntariado, Debate,
+  Preguntas frecuentes y Buscar. El acceso Buscar permanece en la barra y el
+  campo usa el texto "Buscar en FORAJ...".
+- Se agrego una nota visible indicando que el concepto de marca no es final y
+  que los valores HEX son aproximaciones que deben verificarse con el Manual.
+
+13.2. Validaciones realizadas
+
+- Se comprobo en navegador que carguen las dos marcas usadas como imagen y que
+  tengan texto alternativo.
+- Se verifico la navegacion horizontal en escritorio y adaptable en telefono.
+- Se probaron anchos de 1440, 900, 800, 768, 740, 700 y 390 px, sin
+  desbordamiento horizontal.
+- Se verifico que el acceso Buscar lleve al campo global de busqueda de la
+  maqueta.
+
+13.3. Pendientes
+
+- Solicitar aprobacion visual del equipo antes de tratar alguna variante como
+  logotipo oficial.
+- Contrastar los colores digitales con el Manual y los valores Pantone.
+- Los SVG se usan con rutas relativas para la vista previa; migrar a referencias
+  del sistema estatico de Django al configurar el proyecto.
+- La busqueda solo indexa enlaces de la maqueta.
+- El panel administrativo independiente y sus permisos por rol no se
+  implementaron: faltan el proyecto Django, autenticacion y autorizacion.
+- Montserrat y Poppins se cargan desde Google Fonts con alternativas; falta
+  confirmar si las fuentes remotas son aceptables para despliegue.
+
+
+14. IMPLEMENTACION DEL PROMPT MAESTRO — BASE DJANGO MODULAR
+
+Fecha y hora: 17 de diciembre de 2026, 00:06:31 (UTC-03:00)
+Requisito de referencia: "FORAJ WEB — PROMPT MAESTRO DE DESARROLLO",
+version 0.1-alpha, identidad, arquitectura, UI/UX, calidad, documentacion y
+alcance.
+
+14.1. Fundacion tecnica
+
+- Se reemplazo el manage.py marcador por el lanzador estandar de Django.
+- Se creo el proyecto de configuracion en config/ con settings, URLs, ASGI y
+  WSGI.
+- Se creo apps.site como modulo para vistas y URLs de las paginas publicas.
+  Se eligio una sola app para esta alpha, en lugar de crear apps sin modelos ni
+  responsabilidades independientes.
+- La configuracion usa SQLite por defecto y permite configurar otra base con
+  DATABASE_URL. PostgreSQL queda previsto, no se presenta como backend ya
+  aprovisionado.
+- Se conservaron archivos marcadores preexistentes que no eran necesarios
+  reemplazar.
+- Django Admin se monto en /admin/, separado del sitio publico y con
+  autenticacion integrada. No existen aun modelos de negocio ni grupos/roles
+  personalizados.
+
+14.2. Plantillas, estilos e interacciones
+
+- Se convirtio templates/base.html en una plantilla compartida con bloques de
+  Django y herencia; las paginas publicas ahora viven en templates/site/.
+- Se extrajeron componentes comunes a templates/includes/ para navegacion,
+  footer, hero y encabezados.
+- Se separaron estilos en static/css/variables.css, base.css, layout.css,
+  components.css y responsive.css.
+- Se separaron interacciones en static/js/navigation.js, search.js y
+  volunteer-form.js.
+- Se adaptaron las secciones a rutas Django independientes: inicio,
+  nosotros, eventos, voluntariado, debate, preguntas y buscar.
+- Se mantienen como prototipos locales el filtrado del buscador y la
+  validacion de formulario. No se conectan a servicios, no guardan datos ni
+  envian informacion personal.
+- Se dejaron sin inventar mision, vision, valores oficiales, directiva,
+  Manual, contacto, eventos y requisitos no proporcionados.
+- Las tres variantes SVG previas siguen siendo conceptos; el brief maestro
+  indica utilizar el logotipo existente como referencia. En los materiales
+  revisados no se encontro el archivo original, por lo que queda pendiente
+  solicitarlo y revisar las propuestas contra ese recurso antes de adoptarlas.
+
+14.3. Documentacion creada o actualizada
+
+- Se actualizo README.md con el estado v0.1-alpha, instalacion local,
+  configuracion, rutas, estructura y enlaces a documentos.
+- Se crearon docs/arquitectura/arquitectura.md,
+  docs/diseno/identidad_visual.md, docs/diseno/diseno_ui_ux.md,
+  docs/requisitos/requisitos_funcionales.md y
+  docs/manuales/instalacion.md.
+- La documentacion registra las limitaciones funcionales, las decisiones
+  modulares, las aproximaciones cromaticas y las piezas de marca pendientes de
+  aprobacion.
+
+14.4. Verificaciones realizadas
+
+- .\.venv\Scripts\python.exe manage.py check: correcto, sin problemas.
+- .\.venv\Scripts\python.exe manage.py test apps.site: 2 pruebas correctas;
+  las rutas publicas se renderizaron y la ruta de Admin respondio segun lo
+  esperado.
+- Al ejecutar inicialmente las pruebas se vio un aviso de WhiteNoise porque
+  se activaba en desarrollo sin carpeta staticfiles recolectada. Se retiro el
+  middleware del modo DEBUG y se conserva habilitado solo fuera de DEBUG.
+- La migracion local inicial de Django se completo para admin, auth,
+  contenttypes y sessions.
+
+14.5. Pendientes e incongruencias
+
+- Se debe obtener el logotipo original/Manual institucional y validar las
+  versiones SVG conceptuales previas. Ninguna debe tratarse como oficial.
+- La instalacion desde cero siguiendo el manual todavia no se ha repetido en
+  un entorno limpio.
+- PostgreSQL puede seleccionarse con DATABASE_URL, pero no se ha probado contra
+  un servidor real ni se ha provisionado una base.
+- El panel Admin es el de Django; faltan modelos y permisos por rol acordes a
+  las futuras necesidades de FORAJ.
+- La busqueda es en memoria del navegador y el formulario de voluntariado no
+  envia datos. Debate no tiene cuentas, publicaciones ni moderacion.
+- No se hizo auditoria formal con lector de pantalla, pruebas de contraste
+  instrumentadas ni una matriz de dispositivos reales.
+- Los datos y contenido institucional marcados como pendientes necesitan
+  confirmacion antes de una publicacion oficial.
+
+
+15. VALIDACION FINAL EN NAVEGADOR
+
+Fecha y hora: 17 de diciembre de 2026, 00:12:55 (UTC-03:00)
+
+- Se inicio Django localmente y se comprobaron las paginas servidas por HTTP.
+- En movil (viewport 414 px), el menu aparece como boton, abre la lista de
+  siete destinos y expone el estado expandido.
+- En escritorio (viewport 1280 px), el boton movil se oculta y los siete
+  enlaces de navegacion se muestran en linea.
+- Se verifico la carga de las cinco hojas CSS, las dos marcas SVG usadas y el
+  JavaScript de navegacion desde /static/.
+- Se abrio la ruta del buscador y se comprobo que al escribir "historia" los
+  resultados se filtran en la categoria esperada.
+- El navegador mostro correctamente el Home y la pagina Nosotros; las pruebas
+  Django cubren el renderizado de todas las rutas publicas.
+- La prueba automatizada completa sigue siendo la suite acotada de dos tests
+  de apps.site, junto con manage.py check. No sustituye una auditoria real de
+  accesibilidad ni pruebas en dispositivos fisicos.
+
+12. PREFERENCIA DE REGISTRO DE TAREAS
+
+Fecha y hora: 17 de diciembre de 2026, 00:00:12 (UTC-03:00)
+
+- Registrar cada tarea realizada en esta bitacora, con un resumen de cambios,
+  verificaciones y pendientes cuando corresponda.
+- Usar fecha completa y hora local en formato HH:MM:SS, indicando la zona
+  horaria UTC-03:00.
+- Mantener segundos en cada entrada nueva; no reducir la marca temporal a
+  solamente hora y minuto.
+
+
+17. REVISION INTEGRAL: ORM, SEGURIDAD Y PREPARACION DE V0.1-ALPHA
+
+Fecha y hora: 17 de diciembre de 2026, 00:36:36 (UTC-03:00)
+Requisito de referencia: revision integral de arquitectura, SQLite/ORM,
+ciberseguridad, permisos, dependencias, respaldos, pruebas e informe final.
+
+17.1. Error reportado en la plantilla
+
+- Se inspecciono templates/base.html y se comprobo que `{% load static %}`,
+  `{% block %}` y `{% include %}` forman parte de una plantilla Django valida.
+- El fragmento literal aparece al abrir el archivo por `file://`, porque el
+  navegador no ejecuta Django en ese modo. Se agrego esta explicacion a README
+  y al manual de instalacion; no se cambio la herencia correcta de plantillas.
+- Verificacion HTTP posterior: Home y Voluntariado respondieron 200; el HTML
+  del Home no contiene etiquetas `{%` sin procesar. Voluntariado no incluye un
+  formulario activo.
+
+17.2. Arquitectura y persistencia
+
+- Se mantuvo apps.site para presentacion publica y se agrego apps.content como
+  app de dominio para contenido editorial, evitando reconstruir el proyecto o
+  crear apps vacias.
+- Se implementaron cuatro modelos ORM independientes en apps/content/models.py:
+  Event, VolunteerOpportunity, FrequentlyAskedQuestion e InstitutionalContent.
+- Event contiene nombre, descripcion, fecha/hora, ubicacion, estado proximo/
+  finalizado/cancelado, imagen opcional y estado de publicacion.
+- VolunteerOpportunity contiene nombre, descripcion, requisitos, inscripcion
+  abierta/cerrada, fecha de publicacion y estado de publicacion.
+- FrequentlyAskedQuestion contiene pregunta, respuesta, categoria, fecha de
+  creacion y estado de publicacion.
+- InstitutionalContent contiene titulo, descripcion, categoria, borrador/
+  publicado y fecha de actualizacion.
+- Las entidades no tienen relaciones foraneas porque no se identifico una
+  relacion de dominio necesaria. No se crearon campos personales ni registros
+  ficticios persistentes.
+- Se agregaron choices, validators de longitud, restricciones CHECK e indices.
+- Los ModelForms de Admin validan en el servidor; las futuras escrituras ORM
+  deben llamar full_clean() explicitamente porque Django no lo hace por defecto
+  en save().
+- Las paginas publicas consultan el ORM y solo presentan registros publicados.
+  Los borradores no se exponen.
+- Migraciones: apps/content/migrations/0001_initial.py y
+  0002_alter_volunteeropportunity_published_at.py; aplicadas a SQLite.
+- `DATABASE_URL` conserva la posibilidad de usar PostgreSQL con los mismos
+  modelos; no se aprovisiono ni se probo servidor PostgreSQL real.
+
+17.3. Django Admin y control de acceso
+
+- Los cuatro modelos se registraron en apps/content/admin.py.
+- apps/content/roles.py crea/sincroniza los grupos Administrador, Editor
+  institucional y Moderador al migrar.
+- Administrador recibe CRUD solo de los modelos de contenido; Editor puede
+  crear/ver/cambiar, pero no borrar; Moderador solo puede ver FAQ.
+- Los grupos no asignan `is_staff`. La cuenta necesita autorizacion explicita.
+  La gestion de usuarios/grupos se reserva al superusuario.
+- Usuario público no requiere cuenta/grupo y solo accede a vistas de lectura.
+- Pruebas confirman acceso del Editor, denegacion a staff sin permiso,
+  redireccion de anonimos y restriccion de borrado.
+
+17.4. Seguridad y privacidad
+
+- Se agrego .env.example y se confirmo que .env, db.sqlite3, media/ y
+  staticfiles/ no se versionan.
+- En produccion se exige DEBUG=false, clave larga/aleatoria y ALLOWED_HOSTS
+  explicita y sin wildcard. HTTPS redirect y cookies Secure son los valores
+  predeterminados fuera de DEBUG.
+- HSTS queda en cero hasta verificar HTTPS. No se habilitaron subdominios ni
+  preload; `check --deploy` informa W005/W021 al probar un ano de HSTS. Con
+  HSTS en cero se espera W004.
+- Se habilitaron CSP de Django 6.1 con script-src self y sin unsafe-inline,
+  CSRF, X-Content-Type-Options, Referrer-Policy y X-Frame-Options DENY.
+- `django.security` registra advertencias; no se agregaron contrasenas ni
+  cuerpos de formularios a los logs.
+- Las vistas publicas aceptan GET/HEAD; POST responde 405. El buscador limita
+  `q` a 120 caracteres y se mantiene autoescape de plantillas.
+- Se retiro el formulario demostrativo de voluntariado para no pedir datos
+  personales sin finalidad/proceso confirmados. No se crearon endpoints
+  publicos de escritura ni de carga.
+- La imagen de evento solo se carga desde Admin. Se permiten JPG/JPEG, PNG y
+  WebP; se validan extension, formato detectado coincidente, decodificacion,
+  maximo 5 MiB y 40 megapixeles. SVG se rechaza; la carga se guarda bajo
+  MEDIA_ROOT/event_images/AAAA/MM/.
+- No se implemento rate limiting Django: no hay formularios publicos. Antes
+  de exponer Admin, limitar `/admin/login/` en reverse proxy/WAF.
+- La prueba de login comprueba que el error no diferencia usuario inexistente
+  de contrasena incorrecta.
+
+17.5. Dependencias y documentacion
+
+- requirements.txt ahora fija Django 6.1.4, django-environ 0.14.0, Pillow
+  13.0.0, psycopg[binary] 3.3.10 y WhiteNoise 6.12.0.
+- Se retiraron python-dotenv y django-crispy-forms/crispy-bootstrap5 por no ser
+  usados.
+- `pip-audit` 2.10.1 no encontro vulnerabilidades conocidas en los requisitos
+  el 17/12/2026; `pip check` no encontro dependencias rotas.
+- README, arquitectura, UI/UX, requisitos e instalacion se actualizaron.
+- Se crearon docs/base_datos/modelo_datos.md,
+  docs/base_datos/diccionario_datos.md, docs/seguridad/politica_seguridad.md,
+  docs/seguridad/modelo_permisos.md y
+  docs/seguridad/checklist_seguridad.md.
+- Instalacion explica uso correcto de runserver, migraciones, respaldo y
+  restauracion de SQLite y media.
+
+17.6. Pruebas y verificaciones
+
+- `python manage.py check`: sin problemas.
+- `python manage.py makemigrations --check --dry-run`: no hay migraciones
+  pendientes.
+- `python manage.py migrate --noinput`: aplico migraciones; grupos de contenido
+  generados.
+- `python manage.py test apps.content apps.site`: 20 pruebas correctas.
+  Incluyen CRUD ORM, Admin, roles, CSRF, login no enumerable, POST publico
+  rechazado, escape HTML, headers, publicacion, formulario ModelForm e imagenes.
+- `python manage.py check --deploy`: con DEBUG=false, hosts/clave temporales y
+  HSTS de un ano, solo W005/W021 intencionales por subdominios/preload.
+- `pip-audit -r requirements.txt`: no encontro vulnerabilidades conocidas.
+- `pip check`: sin dependencias incompatibles.
+- Smoke test HTTP: Home y Voluntariado 200, CSP y headers presentes, sin tags
+  Django crudos y sin formulario publico de voluntariado.
+- `git diff --check`: sin errores de whitespace.
+
+17.7. Riesgos y pendientes de produccion
+
+- PostgreSQL y el despliegue no se probaron en infraestructura real.
+- Falta configurar dominio, TLS, reverse proxy, rate limiting, media seguro y
+  HSTS; subdominios/preload requieren validacion especifica.
+- No se realizo pentest, auditoria externa, prueba de restauracion real ni
+  auditoria de accesibilidad completa.
+- No hay foro, cuentas publicas, solicitudes de voluntariado ni moderacion
+  funcional; no deben habilitarse sin requisitos, privacidad y protecciones.
+- El contenido institucional y el logotipo original necesitan aprobacion.
+- El resultado de pip-audit es una consulta puntual, no una garantia contra
+  vulnerabilidades futuras.
+
+
+16. DOCUMENTACION DETALLADA DE LOS CAMBIOS DE LA VERSION DJANGO
+
+Fecha y hora: 17 de diciembre de 2026, 00:16:01 (UTC-03:00)
+Motivo: registrar de forma detallada los archivos, responsabilidades,
+comportamientos, pruebas y limites de la implementacion v0.1-alpha.
+Esta entrada documenta cambios ya hechos; no representa nuevas funcionalidades
+ni confirma contenido institucional.
+
+16.1. Archivos de entrada y configuracion
+
+- manage.py: reemplaza el marcador previo por el punto de entrada de comandos
+  Django (check, test, migrate, runserver y createsuperuser, entre otros).
+- config/__init__.py: declara el paquete de configuracion.
+- config/settings.py: registra las apps de Django y apps.site; configura
+  middleware, plantillas, contexto HTTP, idioma espanol, zona horaria
+  America/Argentina/Buenos_Aires, rutas de archivos estaticos y media, SQLite
+  predeterminado y lectura opcional de DATABASE_URL/.env.
+- config/settings.py: usa DJANGO_DEBUG, DJANGO_SECRET_KEY y
+  DJANGO_ALLOWED_HOSTS. En desarrollo permite una clave local no apta para
+  produccion; cuando DEBUG es falso, exige DJANGO_SECRET_KEY.
+- config/settings.py: agrega WhiteNoise solo fuera de DEBUG para que los
+  archivos recolectados puedan servirse en despliegues. El middleware no se
+  carga en desarrollo.
+- config/urls.py: combina la ruta de Django Admin en /admin/ y las rutas de
+  apps.site.
+- config/asgi.py y config/wsgi.py: exponen los puntos de entrada ASGI y WSGI.
+- .gitignore: ignora el resultado de collectstatic en staticfiles/ para no
+  versionar archivos construidos.
+- Se conservaron los archivos TEXTO.txt preexistentes en sus directorios.
+
+16.2. Aplicacion publica apps.site
+
+- apps/__init__.py y apps/site/__init__.py: hacen importables los paquetes.
+- apps/site/apps.py: declara la configuracion de la app site.
+- apps/site/urls.py: define el namespace site y las rutas publicas:
+  /, /nosotros/, /eventos/, /voluntariado/, /debate/, /preguntas/ y /buscar/.
+- apps/site/views.py: selecciona las plantillas y datos de presentacion
+  apropiados para cada ruta; la busqueda inicial funciona como contenido
+  estatico/local y no consulta la base de datos.
+- apps/site/tests.py: comprueba las respuestas/renderizado de las paginas
+  publicas y el comportamiento de acceso/redireccion de Admin.
+- No se crearon modelos de dominio: eventos, convocatorias, contenido, usuarios
+  publicos y debate no tienen persistencia propia en esta alpha.
+
+16.3. Plantillas Django
+
+- templates/base.html: define el esqueleto HTML comun, metadatos, recursos CSS
+  y JS, regiones compartidas y bloques de herencia.
+- templates/includes/navbar.html: renderiza el logo SVG, el menu adaptable y
+  siete destinos publicos; establece aria-current para la ruta activa.
+- templates/includes/footer.html: reutiliza lema, marca, enlaces y estados
+  provisionales de contacto/redes.
+- templates/includes/hero.html: concentra el hero de inicio y sus mensajes.
+- templates/includes/page_heading.html: concentra encabezados de seccion.
+- templates/site/home.html: inicio con ambos lemas, agenda marcada
+  proximamente, accesos rapidos, presentacion y participacion.
+- templates/site/nosotros.html: espacios de historia, mision, vision, valores,
+  directiva, equipo y Manual; los contenidos ausentes quedan explicitamente
+  pendientes.
+- templates/site/eventos.html: calendario y actividades en estado pendiente de
+  confirmacion.
+- templates/site/voluntariado.html: informacion y formulario demostrativo con
+  convocatoria/requisitos pendientes.
+- templates/site/debate.html: presenta el espacio futuro e indica que no esta
+  habilitado para publicaciones o participacion.
+- templates/site/preguntas.html: preguntas y contacto de caracter informativo,
+  sin envio ni sistema de respuestas dinamico.
+- templates/site/buscador.html: campo de busqueda y resultados de ejemplo
+  ordenados por Organizacion, Actividades, Participacion y Ayuda.
+- Todas las plantillas de seccion extienden base.html; no duplican el documento
+  completo.
+
+16.4. Recursos estaticos
+
+- static/css/variables.css: tokens de color, tipografia y medidas compartidas.
+- static/css/base.css: normalizacion, tipografia, elementos base y foco.
+- static/css/layout.css: contenedores, distribucion y composicion de bloques.
+- static/css/components.css: navegacion, botones, tarjetas, formularios,
+  calendario, busqueda y componentes de pagina.
+- static/css/responsive.css: cambios de disposicion y menu para tablet/movil,
+  con puntos de corte a 980 px, 760 px y 420 px.
+- static/js/navigation.js: abre/cierra el menu movil, actualiza aria-expanded,
+  cierra al navegar o pulsar Escape y devuelve foco al boton.
+- static/js/search.js: filtra las categorias locales de resultados y actualiza
+  los estados de coincidencia/sin resultados en el navegador.
+- static/js/volunteer-form.js: aplica validacion de demostracion y aclara que
+  no se envia ni se guarda la informacion.
+- static/brand/foraj-principal.svg, foraj-isotipo.svg y
+  foraj-alternativo.svg: variantes vectoriales conceptuales. No son un logo
+  aprobado; deben cotejarse con el original cuando se reciba.
+
+16.5. Documentacion de producto y operacion
+
+- README.md: resume estado, requisitos, arranque local, rutas, configuracion y
+  estructura de carpetas.
+- docs/Especificaciones_FORAJ_Web.txt: conserva requisitos y briefs previos y
+  agrega el alcance del prompt maestro y el estado de implementacion.
+- docs/arquitectura/arquitectura.md: describe estructura, responsabilidades,
+  rutas y decisiones tecnicas.
+- docs/diseno/identidad_visual.md: registra paleta, tipografia, aplicaciones
+  y estado provisional de la marca.
+- docs/diseno/diseno_ui_ux.md: explica navegacion, secciones, accesibilidad,
+  responsive y limites de las interacciones.
+- docs/requisitos/requisitos_funcionales.md: diferencia lo implementado de lo
+  planeado y de lo excluido en v0.1-alpha.
+- docs/manuales/instalacion.md: documenta entorno, instalacion, comandos,
+  migraciones, Admin, variables y archivos estaticos.
+- docs/Bitacora_UIUX_2026-12-16.txt: mantiene el historial cronologico,
+  incluyendo esta entrada y marcas de tiempo con segundos UTC-03.
+
+16.6. Validaciones y estado de ejecucion
+
+- manage.py check: finaliza sin problemas.
+- manage.py test apps.site: dos pruebas pasan, sin el aviso inicial de
+  WhiteNoise observado antes de condicionar el middleware.
+- manage.py migrate --noinput: aplica las migraciones incluidas de admin, auth,
+  contenttypes y sessions en la base local SQLite.
+- Navegador en 414 px: boton de menu visible; al abrirlo aparecen los siete
+  destinos y el boton comunica el estado expandido.
+- Navegador en 1280 px: el boton movil se oculta y los siete destinos quedan
+  en una fila visible.
+- Se cargan desde /static/ cinco hojas CSS, las dos marcas usadas por las
+  plantillas y navigation.js.
+- La consulta "historia" en /buscar/ filtra la categoria esperada.
+- git diff --check no detecta errores de whitespace.
+- Estas comprobaciones no equivalen a probar una instalacion limpia, a
+  conectar PostgreSQL ni a realizar auditoria formal de accesibilidad.
+
+16.7. Pendientes que no deben confundirse con funcionalidades existentes
+
+- Solicitar el logotipo original y contrastar cualquier SVG propuesto con ese
+  archivo y el Manual oficial antes de adoptarlo.
+- Confirmar nombres, cargos, mision, vision, valores, eventos, regiones,
+  requisitos de voluntariado, contacto y enlaces sociales.
+- Diseñar el procesamiento y la proteccion de datos antes de recopilar
+  inscripciones.
+- Implementar almacenamiento y gestion administrativa solo cuando se definan
+  los modelos y permisos; por ahora Admin es el componente estandar de Django.
+- Configurar y probar PostgreSQL en un entorno real antes de considerarlo base
+  activa.
+- Definir reglas, moderacion, privacidad y autenticacion antes de habilitar
+  debate o cuentas publicas.
+- Reemplazar el filtrado local por busqueda conectada si se aprueba un indice
+  global.
+- Ejecutar instalacion desde cero, pruebas de contraste, lector de pantalla y
+  pruebas en dispositivos/navegadores objetivo.
+
+18. CIERRE DE JORNADA — CONSOLIDACION FORAJ WEB V0.1-ALPHA
+
+Fecha y hora de cierre: 2026-12-17 00:40:34.258 (UTC-03:00).
+Estado: tarea concluida por hoy. Se consolida en esta entrada lo implementado,
+verificado y pendiente en la revision integral solicitada. No se afirma que la
+plataforma este lista para produccion.
+
+18.1. Problema de plantillas Django
+
+- Se investigaron las etiquetas `{% load static %}`, `{% block %}` y
+  `{% include %}` que aparecian como texto en pantalla.
+- La sintaxis de `templates/base.html` es propia de Django. El problema ocurre
+  cuando se abre el archivo HTML directamente mediante `file://`, sin que el
+  motor de plantillas procese las instrucciones.
+- Se documento que la pagina debe ejecutarse con Django y verificarse mediante
+  una URL HTTP local; no se reescribio ni se elimino sintaxis valida para
+  ocultar el sintoma.
+
+18.2. Arquitectura y persistencia
+
+- Se mantuvo una estructura modular Django, sin reconstruir el proyecto desde
+  cero ni concentrar la pagina en un HTML monolitico.
+- `config/` contiene ajustes y rutas del proyecto; `apps.site` atiende las
+  paginas publicas; `apps.content` agrupa los modelos, validadores, permisos,
+  administracion y pruebas del contenido institucional.
+- Se implementaron cuatro modelos ORM independientes: eventos, oportunidades
+  de voluntariado, preguntas frecuentes y contenido institucional. No se
+  inventaron relaciones entre ellos al no existir una relacion de negocio
+  confirmada.
+- Se crearon y aplicaron las migraciones `0001_initial` y
+  `0002_alter_volunteeropportunity_published_at` para SQLite en desarrollo.
+- No se cargaron registros ficticios permanentes: los datos de prueba se crean
+  en las pruebas automatizadas.
+- Las vistas publicas consultan contenido publicado y no aceptan escrituras
+  publicas; las operaciones de contenido se reservan al Django Admin.
+
+18.3. Administracion, seguridad y privacidad
+
+- Se registraron los modelos en Django Admin y se prepararon grupos de
+  Administrador, Editor institucional y Moderador con permisos diferenciados.
+  Los grupos no reciben `is_staff` automaticamente y no se habilito un panel
+  administrativo publico.
+- Se externalizo la configuracion sensible mediante variables de entorno y se
+  incluyo `.env.example`; no se agregaron credenciales reales al repositorio.
+- Se mantuvieron CSRF y el escape automatico de plantillas; se prepararon
+  configuraciones de produccion para `DEBUG`, hosts, HTTPS y cookies, junto
+  con CSP y cabeceras HTTP de proteccion.
+- Se valido la carga de imagenes desde administracion por formato, extension,
+  tamano y dimensiones. SVG se rechaza; la infraestructura aun debe limitar el
+  cuerpo total de solicitudes y servir medios sin ejecucion.
+- Se retiro el formulario publico demostrativo de voluntariado: no se deben
+  solicitar datos personales hasta definir finalidad, tratamiento, retencion
+  y protecciones.
+- No existe limitacion de solicitudes para formularios publicos porque no hay
+  formularios de escritura publicos habilitados. El acceso a `/admin/login/`
+  requiere rate limiting en proxy inverso o WAF antes de exponerse en internet.
+
+18.4. Documentacion y mantenimiento
+
+- Se actualizaron README, arquitectura, instalacion, identidad visual, UI/UX
+  y requisitos funcionales.
+- Se documentaron el modelo y diccionario de datos, la politica de seguridad,
+  el modelo de permisos y el checklist de seguridad.
+- El manual incluye instrucciones locales y orientacion para respaldar y
+  restaurar SQLite.
+- Se revisaron las dependencias directas, se retiraron paquetes sin uso y se
+  documentaron versiones fijadas. `pip-audit` se utilizo en el entorno local
+  para la revision; no se agrego como dependencia de la aplicacion.
+- Se conservaron los pendientes sobre el logotipo original, el contenido
+  institucional aprobado, el diseno definitivo, accesibilidad y funcionalidades
+  futuras.
+
+18.5. Verificaciones registradas
+
+- `python manage.py check`: correcto.
+- Migraciones de Django aplicadas; comprobacion de migraciones pendientes:
+  correcta.
+- Suite automatizada: 20 pruebas correctas, incluyendo modelos, permisos,
+  vistas de solo lectura, CSRF, validacion de imagenes, escape de contenido y
+  cabeceras.
+- `pip check`: no detecto dependencias incompatibles.
+- `pip-audit`: no encontro vulnerabilidades conocidas en los requisitos
+  revisados en esta ejecucion; este resultado no garantiza ausencia de riesgos
+  futuros.
+- `manage.py check --deploy`: quedan advertencias relacionadas con no habilitar
+  HSTS para subdominios y preload. No se activaron esas opciones sin confirmar
+  HTTPS y todos los subdominios de produccion.
+- `git diff --check`: correcto.
+- La verificacion de la pagina debe hacerse por HTTP con el servidor Django;
+  abrir el archivo de plantilla como `file://` no es una prueba valida del
+  procesamiento de plantillas.
+
+18.6. Pendientes antes de produccion y siguientes versiones
+
+- Definir dominio, `ALLOWED_HOSTS`, secretos de produccion, terminacion TLS y
+  proxies de confianza; habilitar HSTS solo despues de comprobar HTTPS y
+  subdominios.
+- Configurar rate limiting en el inicio de sesion de Admin.
+- Probar PostgreSQL, despliegue de medios y restauracion de respaldos en un
+  entorno de ensayo. PostgreSQL esta previsto, pero no se probo una conexion
+  real en esta tarea.
+- Solicitar y validar el logotipo oficial, y aprobar los contenidos
+  institucionales y los datos de contacto.
+- Definir privacidad y moderacion antes de habilitar inscripciones, cuentas o
+  debate publico.
+- Realizar pruebas de accesibilidad con teclado y lector de pantalla, pruebas
+  en navegadores/dispositivos objetivo y una revision externa antes de publicar.
+- Para v0.2-alpha, priorizar estas tareas operativas antes de ampliar las
+  funcionalidades publicas.
+
+18.7. Cierre
+
+Queda registrada la revision integral de arquitectura, SQLite/ORM, permisos,
+seguridad inicial, dependencias, documentacion y pruebas de FORAJ Web v0.1-alpha.
+La base queda preparada para continuar su desarrollo, con los limites y riesgos
+anteriores explicitamente pendientes. Terminamos por hoy; no se ejecutan mas
+cambios en esta jornada.

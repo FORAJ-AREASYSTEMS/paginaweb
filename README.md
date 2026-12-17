@@ -1,101 +1,105 @@
-# paginaweb
-Aca vamos a ir desarrollando la pagina web
-PAGINA PARA FRENTE DE ORATORIA Y ARGUMENTACION JUVENIL
+# FORAJ Web
 
-PALETA DE COLORES: blanco (puede ser un blanco más cremoso/hueso, no especifico para darles esa libertad), AMARILLO 123 C, NARANJA 1585 CP. 
+Plataforma institucional del Frente de Oratoria y Argumentación Juvenil.
 
-Tipografía: Monserrat o Poppins  — Puede variar para titulos con el fin de llamar la atención. 
+**Estado:** v0.1-alpha. Django sirve las páginas públicas y mantiene una base
+SQLite de desarrollo para contenido institucional. No existe registro público,
+envío de inscripciones, foro ni almacenamiento de datos personales de visitantes.
 
-_______
+## Requisitos
 
-SECCIONES
+- Python 3.14.11 (entorno verificado).
+- Dependencias fijadas en `requirements.txt` (Django 6.1.4).
+- SQLite para desarrollo; PostgreSQL queda preparado por `DATABASE_URL`.
 
-I) Home 🏠 —> Debe tener:
+## Ejecución local en Windows
 
-* Banner principal: El nombre y nuestro slogan (De jovenes para jóvenes) o nuestro lema (Hablamos el mismo idioma, construimos el mismo futuro) 
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+python manage.py migrate
+python manage.py runserver
+```
 
-* Nuestro proximo evento 
-* ⁠Los eventos activos de la zona (pueden vincularla a la pagina que hizo Pehu de modelos) 
-* ⁠Rapido acceso de todas las secciones (aunque puede también estar en formato barra) 
-* ⁠Un espacio de debate (donde pongamos alguna topico reciente y todos puedan debatir desde anonimato o desde un user)
+Abrí `http://127.0.0.1:8000/`. **No abras `templates/base.html` directamente
+con `file://`**: es una plantilla Django; el navegador mostrará literalmente
+las etiquetas `{% ... %}` porque no hay un motor Django procesándolas.
 
-II. SOBRE NOSOTROS 🧑‍🧑‍🧒 —> Debe tener:
+Para validar cambios:
 
-* Misión, visión y valores (los encuentran en el Manual)
-* ⁠Un acceso directo al Manual 
-* ⁠Comisión directiva 
-* ⁠Si pueden añadir un espacio donde puedan añadir tarjetas de presentación personalizables para los voluntarios estaría buenísimooo (no sé si es posible pero estaría re lindo)
+```powershell
+python manage.py check
+python manage.py test apps.content apps.site
+python manage.py makemigrations --check --dry-run
+```
 
-III. NUESTROS EVENTOS ‼️ —> Debe tener:
+`python manage.py check --deploy` requiere configuración de producción; las
+advertencias HSTS se mantienen hasta confirmar que HTTPS y todos los subdominios
+están preparados.
 
-* Cronograma estipulado (a ver en la reunión directiva del martes)
-* ⁠Como no tenemos nada seguro, reemplacen esto con algún “próximamente” 
+## Rutas
 
-IV. INSCRIPCIONES AL VOLUNTARIADO 📢 —> Debe tener:
+- `/` — Inicio, con próximo evento publicado cuando exista.
+- `/nosotros/` — Contenido institucional publicado.
+- `/eventos/` — Eventos publicados.
+- `/voluntariado/` — Convocatorias publicadas; no solicita datos personales.
+- `/debate/` — Presentación del espacio futuro; no admite publicaciones.
+- `/preguntas/` — Preguntas publicadas.
+- `/buscar/` — Buscador inicial de secciones locales.
+- `/admin/` — Django Admin autenticado para administrar contenido.
 
-* Formulario de Inscripción (el que está en instagram) 
-* ⁠Reiterar el manual
-* ⁠Lista de requisitos (A ver) 
-* ⁠Información general (el periodo en el que tarda una respuesta) 
-* ⁠Un cartel donde diga si hay periodo de inscripción activo o no (y en que cambia) 
+El contenido nuevo permanece como borrador/no publicado hasta que una persona
+autorizada lo publique en Admin.
 
-V. PREGUNTAS FREQUENTES ❓ —> Deben tener: 
+## Configuración segura
 
-* FQA: Espacio habierto para que pongan preguntas y respuestas (a modo de foro) 
-* ⁠Canal directo de comunicación (numero del Secretario General) 
+`.env.example` sirve como plantilla local y no contiene secretos. `.env`,
+SQLite, medios y `staticfiles/` están excluidos de Git.
 
-Y una barra de búsqueda. Todo lo que sean fotos y videos ya vamos a irlos poniendo a medida aue tengamos
+Variables principales:
 
-FORAJ Web
-Roadmap de desarrollo 2026–2027
-Planificación corregida
+- `DJANGO_DEBUG`: `true` para desarrollo; en producción debe ser `false`.
+- `DJANGO_SECRET_KEY`: necesaria en producción; se exige una clave larga y
+  aleatoria.
+- `DJANGO_ALLOWED_HOSTS`: obligatoria cuando `DEBUG=false`.
+- `DJANGO_CSRF_TRUSTED_ORIGINS`: solo los orígenes HTTPS de confianza que
+  realmente se utilicen.
+- `DATABASE_URL`: por defecto, SQLite en `db.sqlite3`; puede apuntar a
+  PostgreSQL.
+- Variables `DJANGO_SECURE_*`: redirección HTTPS, cookies seguras y HSTS.
 
-Versión 0.1 — ALPHA Foundation
+La configuración de HTTPS depende también del reverse proxy o servidor. No
+actives HSTS ni `SECURE_PROXY_SSL_HEADER` hasta verificar el dominio, el proxy y
+sus cabeceras.
 
-Diciembre 2026 – Enero 2027
-- Análisis de requisitos.
-- Arquitectura del sistema.
-- Configuración de GitHub.
-- Estructura de carpetas.
-- Identidad visual.
-- Diseño inicial UI/UX.
-  
-  Versión 0.2 — ALPHA Prototype
-Enero – Febrero 2027
-- Home.
-- Sobre nosotros.
-- Eventos.
-- Inscripciones.
-- Preguntas frecuentes.
-- Buscador inicial.
-- Diseño responsive.
-  
-  Versión 0.8 — BETA Functional
-Febrero – Marzo 2027
-- Backend con Django.
-- Base de datos PostgreSQL.
-- Formularios funcionales.
-- Panel administrativo.
-- Gestión de eventos.
-- Gestión de voluntarios.
-- Administración de inscripciones.
-  
-  Versión 0.9 — RELEASE CANDIDATE
-Marzo – Abril 2027
-- Foro de debate.
-- Usuarios y autenticación.
-- Participación anónima.
-- Sistema de moderación.
-- Seguridad y privacidad.
-- Pruebas integrales.
-- Corrección de errores.
-  
-  LANZAMIENTO
-  Versión 1.0 — STABLE Official Release
-Abril – Mayo 2027
-- Integración definitiva.
-- Optimización.
-- Pruebas finales.
-- Incorporación de fotografías y videos.
-- Documentación.
-- Despliegue y publicación oficial.
+## Estructura
+
+- `config/`: settings, rutas, middleware y configuración de seguridad.
+- `apps/site/`: páginas públicas de solo lectura.
+- `apps/content/`: cuatro modelos, validadores de imagen, permisos, Admin,
+  migraciones y pruebas.
+- `templates/`: base heredada, componentes y plantillas de páginas.
+- `static/`: CSS, JavaScript de navegación/búsqueda y SVG conceptuales.
+- `media/`: imágenes de eventos cargadas desde Admin en desarrollo.
+- `docs/`: arquitectura, diseño, requisitos, seguridad, base de datos,
+  instalación y bitácora.
+
+## Documentación
+
+- [Arquitectura](docs/arquitectura/arquitectura.md)
+- [Modelo de datos](docs/base_datos/modelo_datos.md)
+- [Diccionario de datos](docs/base_datos/diccionario_datos.md)
+- [Política de seguridad](docs/seguridad/politica_seguridad.md)
+- [Modelo de permisos](docs/seguridad/modelo_permisos.md)
+- [Checklist de seguridad](docs/seguridad/checklist_seguridad.md)
+- [Identidad visual](docs/diseno/identidad_visual.md)
+- [Diseño UI/UX](docs/diseno/diseno_ui_ux.md)
+- [Requisitos funcionales](docs/requisitos/requisitos_funcionales.md)
+- [Instalación, respaldo y recuperación](docs/manuales/instalacion.md)
+- [Especificaciones y briefs](docs/Especificaciones_FORAJ_Web.txt)
+- [Bitácora](docs/Bitacora_UIUX_2026-12-16.txt)
+
+Las variantes SVG de marca son conceptos provisionales; falta cotejarlas con el
+logotipo original y el Manual institucional.

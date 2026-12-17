@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Voluntariado | FORAJ{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    {% include "includes/page_heading.html" with eyebrow="Voluntariado" title="Sumate a participar." intro="Estamos preparando la convocatoria y el formulario oficial." %}
+    <div class="volunteer-grid">
+      <section class="state-panel" aria-labelledby="volunteer-state">
+        <h2 id="volunteer-state">Convocatorias</h2>
+        {% for opportunity in opportunities %}
+          <article class="detail-card">
+            <span class="status">Inscripción {{ opportunity.get_registration_status_display|lower }}</span>
+            <h3>{{ opportunity.name }}</h3>
+            <p>{{ opportunity.description|linebreaksbr }}</p>
+            <h4>Requisitos</h4>
+            <p>{{ opportunity.requirements|linebreaksbr }}</p>
+          </article>
+        {% empty %}
+          <span class="status">Estado: por confirmar</span>
+          <p>El período de inscripción todavía no fue confirmado. Actualizaremos el estado cuando la convocatoria esté definida.</p>
+          <h3>Requisitos</h3>
+          <ul>
+            <li>La lista oficial está pendiente de confirmación.</li>
+            <li>El tiempo de respuesta se informará al abrir la convocatoria.</li>
+          </ul>
+        {% endfor %}
+      </section>
+      <aside class="form-card">
+        <h2>Inscripciones</h2>
+        <p>El sitio no solicita ni almacena datos personales. El formulario se habilitará cuando FORAJ confirme su finalidad, los datos necesarios y el proceso de tratamiento.</p>
+        <a class="button" href="{% url 'site:questions' %}">Consultar preguntas</a>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
