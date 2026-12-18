@@ -81,7 +81,8 @@ sus cabeceras.
 - `apps/content/`: cuatro modelos, validadores de imagen, permisos, Admin,
   migraciones y pruebas.
 - `templates/`: base heredada, componentes y plantillas de páginas.
-- `static/`: CSS, JavaScript de navegación/búsqueda y SVG conceptuales.
+- `static/`: CSS, JavaScript, logotipo y formas del paquete FORAJ, más Poppins
+  local para evitar solicitudes de fuentes a terceros.
 - `media/`: imágenes de eventos cargadas desde Admin en desarrollo.
 - `docs/`: arquitectura, diseño, requisitos, seguridad, base de datos,
   instalación y bitácora.
@@ -101,5 +102,6 @@ sus cabeceras.
 - [Especificaciones y briefs](docs/Especificaciones_FORAJ_Web.txt)
 - [Bitácora](docs/Bitacora_UIUX_2026-12-16.txt)
 
-Las variantes SVG de marca son conceptos provisionales; falta cotejarlas con el
-logotipo original y el Manual institucional.
+La portada usa el paquete visual suministrado por FORAJ. Los SVG de marca
+conceptuales de una etapa anterior permanecen sin uso; la paleta y el contenido
+institucional del paquete deben cotejarse con el Manual antes de producción.

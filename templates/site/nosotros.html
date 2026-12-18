@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Conócenos | FORAJ{% endblock %}
 
@@ -32,17 +33,65 @@
         </article>
         <article class="detail-card">
           <h3>Comisión directiva</h3>
-          <p>Integrantes y cargos pendientes de confirmación.</p>
+          <p>Conocé los roles y perfiles del equipo directivo en la sección siguiente.</p>
         </article>
         <article class="detail-card">
           <h3>Equipo y voluntariado</h3>
-          <p>Los perfiles se incorporarán con autorización de las personas y contenido aprobado.</p>
+          <p>El equipo comparte sus experiencias, responsabilidades y perfiles de Instagram.</p>
         </article>
       {% endfor %}
     </div>
+    <section class="team-section" aria-labelledby="team-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Conocé a quienes impulsan FORAJ</p>
+        <h2 id="team-heading">Equipo directivo</h2>
+        <p>Sus propias palabras sobre el trabajo y las ideas que construyen en FORAJ.</p>
+      </div>
+      <div class="team-grid">
+        {% for member in team_members %}
+          <article class="team-card">
+            <header class="team-card__header">
+              <img
+                class="team-card__photo"
+                src="{% static member.photo_path %}"
+                alt="Retrato de {{ member.name }}"
+                width="112"
+                height="112"
+                loading="lazy"
+              >
+              <div>
+                <h3 class="team-card__name">
+                  {{ member.name }}{% if member.nickname %} “{{ member.nickname }}”{% endif %}
+                </h3>
+                <p class="team-card__role">{{ member.role }}</p>
+              </div>
+            </header>
+            <blockquote class="team-card__quote">
+              <p>{{ member.quote|linebreaksbr }}</p>
+            </blockquote>
+            <a
+              class="team-card__instagram"
+              href="https://www.instagram.com/{{ member.instagram_handle }}/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram de {{ member.name }}: @{{ member.instagram_handle }}"
+            >@{{ member.instagram_handle }}</a>
+          </article>
+        {% empty %}
+          <p>Los perfiles del equipo directivo se publicarán cuando estén cargados.</p>
+        {% endfor %}
+      </div>
+    </section>
+    <aside class="team-invitation">
+      <div>
+        <p class="eyebrow">Comisiones FORAJ</p>
+        <h3>Te esperamos en alguna de estas comisiones.</h3>
+      </div>
+      <a href="https://www.instagram.com/foraj.ok/" target="_blank" rel="noopener noreferrer">@foraj.ok</a>
+    </aside>
     <div class="calendar-note">
-      <strong>Manual institucional</strong>
-      <span>El acceso se habilitará cuando se confirme el documento oficial.</span>
+      <strong>Manual de voluntariado</strong>
+      <a href="{% url 'site:volunteer' %}">Conocé el manual y cómo sumarte al equipo.</a>
     </div>
   </div>
 </section>

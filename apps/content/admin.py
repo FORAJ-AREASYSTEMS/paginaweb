@@ -1,10 +1,14 @@
+from django import forms
 from django.contrib import admin
+from django.db import models
 
 from .models import (
     Event,
     FrequentlyAskedQuestion,
     InstitutionalContent,
+    TeamMember,
     VolunteerOpportunity,
+    VolunteerResource,
 )
 
 
@@ -24,6 +28,19 @@ class VolunteerOpportunityAdmin(admin.ModelAdmin):
     list_per_page = 50
 
 
+@admin.register(VolunteerResource)
+class VolunteerResourceAdmin(admin.ModelAdmin):
+    list_display = ("title", "resource_type", "publication_status", "updated_at")
+    list_filter = ("resource_type", "publication_status", "updated_at")
+    search_fields = ("title", "description", "slug")
+    readonly_fields = ("updated_at",)
+    prepopulated_fields = {"slug": ("title",)}
+    formfield_overrides = {
+        models.FileField: {"widget": forms.FileInput},
+    }
+    list_per_page = 50
+
+
 @admin.register(FrequentlyAskedQuestion)
 class FrequentlyAskedQuestionAdmin(admin.ModelAdmin):
     list_display = ("question", "category", "is_published", "created_at")
@@ -39,4 +56,13 @@ class InstitutionalContentAdmin(admin.ModelAdmin):
     list_filter = ("category", "publication_status", "updated_at")
     search_fields = ("title", "description")
     readonly_fields = ("updated_at",)
+    list_per_page = 50
+
+
+@admin.register(TeamMember)
+class TeamMemberAdmin(admin.ModelAdmin):
+    list_display = ("name", "role", "instagram_handle", "display_order", "is_published")
+    list_filter = ("is_published",)
+    search_fields = ("name", "nickname", "role", "instagram_handle", "quote")
+    list_editable = ("display_order", "is_published")
     list_per_page = 50

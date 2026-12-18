@@ -30,14 +30,18 @@ garantía de ausencia de vulnerabilidades.
 ## Capa 3 — Datos y archivos
 
 - SQLite local se excluye de Git; secretos, medios y `staticfiles/` también.
-- Los modelos no recopilan datos personales.
+- No se recopilan datos personales de visitantes. `TeamMember` contiene solo
+  nombres, roles, citas, retratos y cuentas públicas de Instagram de
+  integrantes directivos que el usuario indicó publicar; las filas públicas
+  pasan por el campo `is_published`.
 - La imagen de evento es opcional, solo se carga desde Admin, se limita a 5 MiB
   y se verifica como JPG/JPEG, PNG o WebP mediante Pillow.
 - Se rechazan archivos con extensión no permitida, formato real no permitido,
   extensión/formato discordante o dimensiones por encima del máximo.
 - En producción, aplicar límite de cuerpo en el proxy y servir medios desde una
   ubicación aislada con ejecución deshabilitada y `nosniff`.
-- Las copias deben incluir SQLite y `media/`; consulte el manual de instalación.
+- Las copias deben incluir SQLite y `private_media/`; los retratos del equipo
+  forman parte de los estáticos versionados. Consulte el manual de instalación.
 
 ## Capa 4 — Infraestructura HTTP
 

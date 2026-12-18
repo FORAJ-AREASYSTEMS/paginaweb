@@ -1,11 +1,14 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Inicio | FORAJ{% endblock %}
+{% block body_class %}home-presentation{% endblock %}
 
 {% block content %}
-{% include "includes/hero.html" with heading_start="De jóvenes para" heading_focus="jóvenes." %}
+{% include "includes/hero.html" %}
+{% include "includes/brand_story.html" %}
 
-<section class="section" aria-labelledby="upcoming-title">
+<section class="section" id="home-upcoming" data-section-step aria-labelledby="upcoming-title">
   <div class="container">
     <header class="section-heading">
       <p class="eyebrow">Agenda FORAJ</p>
@@ -44,7 +47,7 @@
   </div>
 </section>
 
-<section class="section section--soft" aria-labelledby="explore-title">
+<section class="section section--soft" id="home-explore" data-section-step aria-labelledby="explore-title">
   <div class="container">
     <header class="section-heading">
       <p class="eyebrow">Explorá FORAJ</p>
@@ -91,30 +94,11 @@
   </div>
 </section>
 
-<section class="section">
-  <div class="container about-preview">
-    <div class="about-art" aria-hidden="true">
-      <div class="about-art__quote">
-        <span>Nuestro lema</span>
-        <p>Hablamos el mismo idioma, construimos el mismo futuro.</p>
-      </div>
-    </div>
-    <div>
-      <p class="eyebrow">Quiénes somos</p>
-      <h2>Un lugar donde cada voz puede aportar.</h2>
-      <p class="section-intro">FORAJ es una organización juvenil que promueve la comunicación, la argumentación y la construcción colectiva. La presentación institucional completa se publicará cuando se confirme su contenido.</p>
-      <div class="section-actions">
-        <a class="button button--light" href="{% url 'site:about' %}">Conocé más <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--soft">
+<section class="section section--soft" id="home-participation" data-section-step aria-labelledby="participation-title">
   <div class="container">
     <header class="section-heading">
       <p class="eyebrow">Participación</p>
-      <h2>Ideas que se construyen en comunidad.</h2>
+      <h2 id="participation-title">Ideas que se construyen en comunidad.</h2>
       <p class="section-intro">Estamos preparando espacios para sumarte y compartir ideas con otras personas jóvenes.</p>
     </header>
     <div class="detail-grid">
@@ -133,4 +117,9 @@
     </div>
   </div>
 </section>
+{% include "includes/section_navigation.html" %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/section_navigation.js' %}" defer></script>
 {% endblock %}

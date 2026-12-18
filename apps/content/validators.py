@@ -1,4 +1,5 @@
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from django.core.exceptions import ValidationError
 from django.core.validators import FileExtensionValidator
@@ -18,6 +19,29 @@ event_image_extension_validator = FileExtensionValidator(
     allowed_extensions=("jpg", "jpeg", "png", "webp"),
     message="Usá una imagen JPG, PNG o WebP.",
 )
+volunteer_pdf_extension_validator = FileExtensionValidator(
+    allowed_extensions=("pdf",),
+    message="Usá un archivo PDF.",
+)
+MAX_VOLUNTEER_PDF_BYTES = 10 * 1024 * 1024
+
+
+def validate_https_url(value):
+    parsed_url = urlsplit(value)
+    if parsed_url.scheme != "https" or not parsed_url.netloc:
+        raise ValidationError("El enlace debe usar HTTPS.")
+
+
+def validate_volunteer_pdf(upload):
+    if upload.size > MAX_VOLUNTEER_PDF_BYTES:
+        raise ValidationError("El PDF no puede superar los 10 MB.")
+
+    try:
+        upload.seek(0)
+        if upload.read(5) != b"%PDF-":
+            raise ValidationError("El contenido del archivo no parece ser un PDF.")
+    finally:
+        upload.seek(0)
 
 
 def validate_event_image(upload):

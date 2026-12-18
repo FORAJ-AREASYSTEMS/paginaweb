@@ -1,55 +1,72 @@
 # Identidad visual FORAJ
 
-## Dirección
+## Dirección adoptada
 
-Estilo mixto, portada equilibrada e identidad juvenil con una presencia
-institucional clara. La composición combina tipografía, geometría, ilustración
-vectorial y espacios amplios.
+La página de inicio incorpora el paquete de diseños y recursos gráficos
+proporcionado para FORAJ en `foraj-assets.zip`. La composición mezcla formas
+geométricas propias, el logotipo del paquete y texto HTML real en seis secciones:
+principal, quiénes somos, origen, misión, objetivo y valores.
 
-Los lemas se presentan juntos:
+Los dos lemas se mantienen:
 
 - De jóvenes para jóvenes.
 - Hablamos el mismo idioma, construimos el mismo futuro.
 
-## Paleta digital provisional
+Las imágenes de diseños completos y los textos exportados como imagen se usan
+solo como referencia; no se muestran como fondo ni sustituyen contenido legible.
 
-| Token | HEX aproximado | Uso |
+## Paleta de la propuesta
+
+| Token | HEX | Uso |
 | --- | --- | --- |
-| Blanco cálido | `#FFFDF7` | Fondo principal |
-| Amarillo | `#FDCB35` | Identidad, fondos y destacados |
-| Naranja | `#F47721` | Acciones, detalles y estados |
-| Carbón | `#242424` | Texto, botones y contraste |
+| Amarillo | `#FFC72C` | Portada, objetivo y valores |
+| Amarillo claro | `#FFDF8A` | Origen |
+| Naranja | `#FF6A13` | Detalles gráficos |
+| Durazno | `#FFBE86` | Formas decorativas |
+| Crema | `#FCF7F1` | Quiénes somos y fondo general |
+| Blanco | `#FFFFFF` | Misión y chips de valores |
+| Marrón | `#4A2512` | Texto y contraste |
+| Naranja de títulos | `#DB5C0F` | Encabezados grandes en fondos claros |
+| Naranja accesible | `#A94309` | Etiquetas pequeñas en fondos claros |
 
-Los HEX son aproximaciones para pantalla, no equivalencias certificadas de
-Pantone 123 C y Pantone 1585 CP. Confirmarlos con el Manual institucional. Evitar
-texto amarillo pequeño sobre blanco; usar carbón o naranja oscuro para texto.
+Esta paleta sustituye en la interfaz los colores digitales provisionales
+anteriores. Es la paleta incluida en el paquete entregado; cualquier
+correspondencia con un Manual o color institucional oficial debe confirmarse
+con FORAJ antes de producción.
+
+Para mantener contraste, los títulos sobre amarillo/amarillo claro y las
+etiquetas sobre fondos amarillos usan marrón `#4A2512`. Las etiquetas pequeñas
+en superficies claras usan `#A94309`, no el naranja original `#DB5C0F`, cuyo
+contraste no es suficiente para texto pequeño. Los valores fueron contrastados
+contra los fondos de estas secciones; esto no reemplaza una auditoría WCAG
+completa.
 
 ## Tipografía
 
-- Montserrat: títulos, encabezados y mensajes principales.
-- Poppins: párrafos, navegación, botones y formularios.
-- Google Fonts se usa en la maqueta con alternativas del sistema; evaluar
-  alojamiento local antes del despliegue si se requiere evitar dependencias
-  remotas.
+Poppins se sirve localmente desde `static/fonts/foraj/` en pesos 400, 600, 700
+y 800, con `font-display: swap`. La interfaz ya no solicita Google Fonts ni
+requiere hosts externos para tipografía. El paquete declara que Poppins está
+bajo OFL; confirmar y conservar la licencia original en la distribución final.
 
-## Sistema conceptual de marca
+## Logotipo y recursos
 
-Las tres variantes SVG de `static/brand/` son conceptos nuevos para revisión,
-no un logotipo oficial:
+- `static/brand/foraj/logo-tarjeta.png`: logo centrado del hero.
+- `static/brand/foraj/logo-principal.png`: logo en navegación, footer y favicon.
+- `static/brand/foraj/decorations/`: formas PNG extraídas del paquete y colocadas
+  con las coordenadas del manifiesto. Son decorativas, no tienen texto alternativo
+  y se reducen en móvil.
+- Los seis valores se presentan como texto HTML en chips CSS blancos para
+  conservar lectura, selección y accesibilidad.
 
-- `foraj-principal.svg`: isotipo y nombre FORAJ con descriptor Organización
-  Juvenil, para fondos claros.
-- `foraj-isotipo.svg`: F dentro de un globo de diálogo con tres marcas de voz,
-  para favicon y espacios reducidos.
-- `foraj-alternativo.svg`: FORAJ / DE JÓVENES en texto claro para fondos oscuros.
-
-El concepto integra comunicación/oratoria mediante el globo, identidad mediante
-la F y diversidad de voces mediante tres marcas. Requiere aprobación del equipo
-y contraste con el logotipo original/Manual antes de adopción definitiva.
+Los SVG conceptuales creados en la etapa anterior se conservan como archivos
+históricos, pero ya no se usan en la interfaz.
 
 ## Componentes visuales
 
-- Botones con radio moderado de 6 px.
-- Tarjetas de fondo claro, bordes suaves y estados de interacción discretos.
-- Formas geométricas y acentos en amarillo/naranja.
-- Estados de foco visibles y movimiento reducido cuando lo solicita el sistema.
+- Las secciones de identidad usan bordes geométricos recortados por su contenedor
+  y mantienen el contenido por encima de las decoraciones.
+- Las llamadas a la acción son redondeadas; las tarjetas y controles de las
+  demás páginas conservan sus rutas y comportamiento.
+- El contenido institucional suministrado se representa como HTML; los enlaces
+  a Nosotros, Eventos y Voluntariado conservan las rutas Django actuales.
+- El diseño incluye reducciones móviles y no anima automáticamente las formas.

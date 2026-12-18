@@ -36,7 +36,7 @@ a:focus-visible,
 summary:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid var(--orange);
+  outline: 3px solid var(--orange-label);
   outline-offset: 4px;
 }
 

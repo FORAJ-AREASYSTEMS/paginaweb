@@ -1,5 +1,6 @@
 from datetime import timedelta
 from io import BytesIO
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
@@ -16,9 +17,17 @@ from .models import (
     Event,
     FrequentlyAskedQuestion,
     InstitutionalContent,
+    TeamMember,
     VolunteerOpportunity,
+    VolunteerResource,
 )
-from .validators import MAX_EVENT_IMAGE_BYTES, validate_event_image
+from .validators import (
+    MAX_EVENT_IMAGE_BYTES,
+    MAX_VOLUNTEER_PDF_BYTES,
+    validate_event_image,
+    validate_volunteer_pdf,
+    volunteer_pdf_extension_validator,
+)
 
 
 class ContentModelTests(TestCase):
@@ -54,14 +63,67 @@ class ContentModelTests(TestCase):
         self.assertEqual(FrequentlyAskedQuestion.objects.get(pk=question.pk), question)
         self.assertEqual(InstitutionalContent.objects.get(pk=content.pk), content)
 
+        resource = VolunteerResource.objects.create(
+            slug="manual-test",
+            title="Manual de prueba",
+            resource_type=VolunteerResource.Type.MANUAL,
+            external_url="https://example.org/manual",
+        )
+        self.assertEqual(VolunteerResource.objects.get(pk=resource.pk), resource)
+        member = TeamMember.objects.create(
+            name="Integrante de prueba",
+            role="Cargo de prueba",
+            quote="Contexto ficticio.",
+            photo_path="brand/foraj/team/integrante-test.png",
+            instagram_handle="integrante_test",
+            display_order=1,
+        )
+        self.assertEqual(TeamMember.objects.get(pk=member.pk), member)
+
         event.delete()
         opportunity.delete()
         question.delete()
         content.delete()
+        resource.delete()
+        member.delete()
         self.assertFalse(Event.objects.exists())
         self.assertFalse(VolunteerOpportunity.objects.exists())
         self.assertFalse(FrequentlyAskedQuestion.objects.exists())
         self.assertFalse(InstitutionalContent.objects.exists())
+        self.assertFalse(VolunteerResource.objects.filter(slug="manual-test").exists())
+        self.assertFalse(TeamMember.objects.filter(name="Integrante de prueba").exists())
+
+    def test_volunteer_pdf_validator_checks_signature_extension_and_size(self):
+        valid_pdf = SimpleUploadedFile(
+            "manual.pdf",
+            b"%PDF-1.7\nexample",
+            content_type="application/pdf",
+        )
+        validate_volunteer_pdf(valid_pdf)
+
+        invalid_pdf = SimpleUploadedFile(
+            "manual.pdf",
+            b"not a PDF",
+            content_type="application/pdf",
+        )
+        with self.assertRaises(ValidationError):
+            validate_volunteer_pdf(invalid_pdf)
+
+        wrong_extension = SimpleUploadedFile(
+            "manual.txt",
+            b"%PDF-1.7\nexample",
+            content_type="application/pdf",
+        )
+        with self.assertRaises(ValidationError):
+            volunteer_pdf_extension_validator(wrong_extension)
+
+        oversized_pdf = SimpleUploadedFile(
+            "manual.pdf",
+            b"%PDF-" + b"x" * MAX_VOLUNTEER_PDF_BYTES,
+            content_type="application/pdf",
+        )
+        with self.assertRaises(ValidationError):
+            validate_volunteer_pdf(oversized_pdf)
 
     def test_invalid_event_status_is_rejected_by_model_and_database(self):
         event = Event(
@@ -188,7 +250,10 @@ class ContentRoleTests(TestCase):
 
         self.assertIn("delete_event", administrator_codenames)
         self.assertIn("add_event", editor_codenames)
+        self.assertIn("add_teammember", editor_codenames)
         self.assertNotIn("delete_event", editor_codenames)
+        self.assertNotIn("delete_teammember", editor_codenames)
+        self.assertIn("delete_teammember", administrator_codenames)
         self.assertEqual(moderator_codenames, {"view_frequentlyaskedquestion"})
 
 
@@ -225,6 +290,36 @@ class PublicAndAdminSecurityTests(TestCase):
         self.assertNotContains(response, "Borrador interno")
         self.assertContains(response, published.title)
         self.assertContains(response, "&lt;script&gt;alert(1)&lt;/script&gt;")
+
+    def test_published_team_profiles_render_with_their_instagram_accounts(self):
+        response = self.client.get(reverse("site:about"))
+        team_members = TeamMember.objects.filter(is_published=True)
+
+        self.assertEqual(team_members.count(), 7)
+        self.assertContains(response, "Equipo directivo")
+        for member in team_members:
+            with self.subTest(member=member.instagram_handle):
+                self.assertContains(response, member.name)
+                self.assertContains(response, member.role)
+                self.assertContains(response, f"@{member.instagram_handle}")
+                self.assertContains(response, member.photo_path)
+
+        self.assertContains(response, "Te esperamos en alguna de estas comisiones")
+        self.assertContains(response, "https://www.instagram.com/foraj.ok/")
+
+    def test_unpublished_team_profiles_are_not_public(self):
+        TeamMember.objects.create(
+            name="Perfil pendiente",
+            role="Cargo pendiente",
+            quote="Texto de prueba.",
+            photo_path="brand/foraj/team/pendiente.png",
+            instagram_handle="perfil_pendiente",
+        )
+
+        response = self.client.get(reverse("site:about"))
+
+        self.assertNotContains(response, "Perfil pendiente")
+        self.assertNotContains(response, "@perfil_pendiente")
 
     def test_draft_events_opportunities_and_questions_are_not_public(self):
         Event.objects.create(
@@ -298,6 +393,19 @@ class PublicAndAdminSecurityTests(TestCase):
 
         add_response = self.client.get(reverse("admin:content_event_add"))
         self.assertEqual(add_response.status_code, 200)
+        resource_add_response = self.client.get(
+            reverse("admin:content_volunteerresource_add")
+        )
+        self.assertEqual(resource_add_response.status_code, 200)
+        team_member_add_response = self.client.get(
+            reverse("admin:content_teammember_add")
+        )
+        self.assertEqual(team_member_add_response.status_code, 200)
+        resource = VolunteerResource.objects.get(slug="volunteer-manual")
+        resource_change_response = self.client.get(
+            reverse("admin:content_volunteerresource_change", args=(resource.pk,))
+        )
+        self.assertEqual(resource_change_response.status_code, 200)
 
         event = Event.objects.create(
             name="Evento de permisos",
@@ -309,6 +417,55 @@ class PublicAndAdminSecurityTests(TestCase):
             reverse("admin:content_event_delete", args=(event.pk,))
         )
         self.assertEqual(delete_response.status_code, 403)
+
+    def test_published_volunteer_resources_render_on_page(self):
+        manual = VolunteerResource.objects.get(slug="volunteer-manual")
+        self.assertEqual(
+            manual.file.name,
+            "private/volunteer_resources/manual-de-foraj.pdf",
+        )
+        with self.assertRaises(ValueError):
+            manual.file.url
+        response = self.client.get(reverse("site:volunteer"))
+
+        self.assertContains(response, "Formulario oficial de inscripción")
+        self.assertContains(response, "https://forms.gle/n59V5xCvTci3gRY6A")
+        self.assertContains(response, "Descargar Manual de voluntarios (PDF)")
+        self.assertContains(response, "Abrir carpeta del manual")
+        self.assertContains(
+            response,
+            reverse("site:volunteer_resource_file", args=(manual.slug,)),
+        )
+
+    def test_published_manual_download_is_an_attachment(self):
+        manual = VolunteerResource.objects.get(slug="volunteer-manual")
+        with patch(
+            "apps.content.storage.PrivateVolunteerStorage.open",
+            return_value=BytesIO(b"%PDF-1.7\napproved manual"),
+        ):
+            response = self.client.get(
+                reverse("site:volunteer_resource_file", args=(manual.slug,))
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "application/pdf")
+        self.assertIn("attachment;", response["Content-Disposition"])
+        self.assertEqual(
+            b"".join(response.streaming_content),
+            b"%PDF-1.7\napproved manual",
+        )
+
+    def test_draft_manual_is_not_publicly_downloadable(self):
+        manual = VolunteerResource.objects.get(slug="volunteer-manual")
+        manual.publication_status = VolunteerResource.PublicationStatus.DRAFT
+        manual.save()
+
+        self.assertEqual(
+            self.client.get(
+                reverse("site:volunteer_resource_file", args=(manual.slug,))
+            ).status_code,
+            404,
+        )
 
     def test_editor_can_create_content_through_admin(self):
         user = get_user_model().objects.create_user(
@@ -336,6 +493,29 @@ class PublicAndAdminSecurityTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertTrue(Event.objects.filter(name="Evento creado desde Admin").exists())
+
+        team_response = self.client.post(
+            reverse("admin:content_teammember_add"),
+            {
+                "name": "Perfil creado por editor",
+                "nickname": "",
+                "role": "Coordinación de prueba",
+                "quote": "Texto aprobado de prueba.",
+                "photo_path": "brand/foraj/team/perfil-editor.png",
+                "instagram_handle": "perfil_editor",
+                "display_order": "8",
+                "is_published": "",
+                "_save": "Guardar",
+            },
+            follow=True,
+        )
+        self.assertEqual(team_response.status_code, 200)
+        self.assertTrue(
+            TeamMember.objects.filter(
+                name="Perfil creado por editor",
+                instagram_handle="perfil_editor",
+            ).exists()
+        )
 
     def test_staff_without_content_permissions_cannot_add_records(self):
         user = get_user_model().objects.create_user(

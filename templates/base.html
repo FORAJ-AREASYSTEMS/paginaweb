@@ -4,21 +4,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffdf7">
+  <meta name="theme-color" content="#FFC72C">
   <meta name="description" content="FORAJ: jóvenes que dialogan, argumentan y construyen un futuro en común.">
   <title>{% block title %}FORAJ — De jóvenes para jóvenes{% endblock %}</title>
-  <link rel="icon" type="image/svg+xml" href="{% static 'brand/foraj-isotipo.svg' %}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'css/variables.css' %}">
-  <link rel="stylesheet" href="{% static 'css/base.css' %}">
-  <link rel="stylesheet" href="{% static 'css/layout.css' %}">
-  <link rel="stylesheet" href="{% static 'css/components.css' %}">
-  <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+  <link rel="icon" type="image/png" href="{% static 'brand/foraj/logo-principal.png' %}">
+  <link rel="stylesheet" href="{% static 'css/fonts.css' %}?v=20261218-1">
+  <link rel="stylesheet" href="{% static 'css/variables.css' %}?v=20261218-1">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20261218-1">
+  <link rel="stylesheet" href="{% static 'css/layout.css' %}?v=20261218-1">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}?v=20261218-1">
+  <link rel="stylesheet" href="{% static 'css/brand-story.css' %}?v=20261218-1">
+  <link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=20261218-1">
   {% block extra_head %}{% endblock %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
   <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
   {% include "includes/navbar.html" %}
   <main id="main-content">

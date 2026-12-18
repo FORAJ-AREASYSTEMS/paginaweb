@@ -669,7 +669,6 @@ Fecha y hora: 17 de diciembre de 2026, 00:00:12 (UTC-03:00)
 - Mantener segundos en cada entrada nueva; no reducir la marca temporal a
   solamente hora y minuto.
 
-
 17. REVISION INTEGRAL: ORM, SEGURIDAD Y PREPARACION DE V0.1-ALPHA
 
 Fecha y hora: 17 de diciembre de 2026, 00:36:36 (UTC-03:00)
@@ -1069,3 +1068,524 @@ seguridad inicial, dependencias, documentacion y pruebas de FORAJ Web v0.1-alpha
 La base queda preparada para continuar su desarrollo, con los limites y riesgos
 anteriores explicitamente pendientes. Terminamos por hoy; no se ejecutan mas
 cambios en esta jornada.
+
+19. NUEVA JORNADA — CIERRE DE PENDIENTES VERIFICABLES
+
+Fecha y hora de esta actualizacion: 2026-12-17 21:25:16.967 (UTC-03:00).
+Objetivo: retomar los pendientes de la seccion 18 y cerrar las verificaciones
+que pueden completarse en el repositorio y en el entorno local disponible.
+Resultado: completado el trabajo local verificable; los requisitos que dependen
+de decisiones institucionales o infraestructura quedan bloqueados y enumerados
+en 19.4. No se declaran como terminados los trabajos que no pudieron probarse.
+
+19.1. Comprobaciones tecnicas repetidas
+
+- Se utilizaron las dependencias del entorno virtual del proyecto
+  (`.venv\Scripts\python.exe`). El Python global de esta consola no tenia Django;
+  no se instalaron paquetes en el entorno global ni se modifico
+  `requirements.txt`.
+- `manage.py check`: correcto, sin problemas.
+- `makemigrations --check --dry-run`: correcto, no hay cambios de modelos sin
+  migracion.
+- `migrate --check`: correcto, no se detectaron migraciones pendientes.
+- Pruebas focalizadas de `apps.content` y `apps.site`: 20 correctas. El mensaje
+  `Forbidden (CSRF token missing.)` aparece en la prueba que comprueba el
+  rechazo de acceso sin token CSRF; la suite termina correctamente.
+- `check --deploy` se ejecuto con valores temporales en el proceso, no con
+  secretos reales. Resultado: solo W005 y W021 por no activar inclusion HSTS de
+  subdominios ni preload. Se conservan deshabilitados hasta validar el dominio
+  y todos sus subdominios por HTTPS.
+- `pip check`: sin dependencias incompatibles.
+- `git diff --check`: correcto.
+- Se retiraron las variables temporales de despliegue al terminar la
+  comprobacion; no se guardaron en archivos.
+
+19.2. Ensayo local de respaldo y restauracion
+
+- Se ejecuto el respaldo SQLite mediante la API `Connection.backup`, se genero
+  una copia de restauracion temporal y se verifico `PRAGMA integrity_check`:
+  resultado `ok`; la copia contenia 15 tablas.
+- Se copio el directorio local `media/` a una ubicacion temporal y se comparo
+  cada archivo por ruta relativa y hash SHA-256. El unico archivo local
+  existente se verifico sin diferencias.
+- Se eliminaron las copias temporales al concluir. La base y los medios
+  originales no se modificaron.
+- Este ensayo confirma el procedimiento local con la SQLite y los medios
+  disponibles; no reemplaza una prueba de recuperacion en infraestructura de
+  produccion ni verifica retencion externa o restauracion ante perdida del
+  equipo.
+
+19.3. Comprobacion HTTP, responsive y teclado
+
+- Se inicio Django temporalmente en `127.0.0.1:8765`, se abrieron Inicio y
+  Nosotros en navegador y se detuvo el servidor de prueba al finalizar.
+- La pagina se proceso por HTTP: no aparecieron etiquetas de plantilla Django
+  sin procesar, no se detectaron imagenes rotas ni imagenes sin atributo `alt`,
+  y el boton de navegacion tenia nombre accesible.
+- En viewport movil de 390 x 844, el primer foco con Tab fue «Saltar al
+  contenido principal». El menu se abrio, expuso los enlaces, y Escape lo
+  cerro devolviendo el foco al boton.
+- En viewport de escritorio de 1440 x 900 la navegacion permanecio visible; en
+  Nosotros, el enlace correspondiente se marco con `aria-current="page"`.
+- Estas pruebas manuales de navegador no equivalen a una auditoria WCAG, a una
+  medicion completa de contraste ni a una prueba con lector de pantalla real.
+
+19.4. Pendientes que no se pueden cerrar sin insumos o infraestructura
+
+Bloqueados por informacion/decision de FORAJ:
+
+- Recibir el archivo oficial del logotipo y el Manual institucional para
+  cotejar las variantes visuales; no reemplazar ni aprobar como definitivo el
+  concepto SVG actual sin esa referencia.
+- Recibir textos aprobados de historia, mision, vision, valores, directiva,
+  eventos, requisitos de voluntariado, contacto y redes. No inventar ni publicar
+  datos institucionales o personales.
+- Acordar finalidad, aviso de privacidad, tratamiento y retencion de datos
+  antes de activar formularios de inscripcion, cuentas o debate publico.
+
+Bloqueados por el entorno de despliegue:
+
+- No se encontro un servidor PostgreSQL escuchando en `127.0.0.1:5432`; no fue
+  posible probar conexion, migraciones ni consultas en PostgreSQL. Hace falta
+  un servicio de ensayo y una URL/credenciales proporcionadas de forma segura.
+- No se proporcionaron dominio ni datos de TLS, proxy inverso o proveedor de
+  alojamiento. Por eso no se configuraron redireccion HTTPS final, cabecera de
+  proxy confiable ni HSTS con subdominios/preload.
+- El rate limiting de `/admin/login/` sigue siendo una tarea del proxy/WAF.
+  Para aplicar y validar una regla real se necesita conocer el proxy o
+  proveedor escogido; no se agrego una imitacion a nivel de aplicacion sin
+  esos requisitos.
+- El servidor de medios, limite de peticion, respaldos externos y recuperacion
+  de produccion requieren configurar un entorno de ensayo.
+- La evaluacion con lector de pantalla, pruebas en dispositivos/navegadores
+  objetivo y auditoria externa de seguridad/accesibilidad no se pueden
+  certificar solo con el entorno local utilizado.
+
+19.5. Estado de cierre
+
+Quedan completados los pendientes que podian verificarse localmente: checks de
+Django y migraciones, 20 pruebas automatizadas, ensayo de respaldo/restauracion
+SQLite, copia de medios verificada por SHA-256 y comprobacion HTTP/responsive/
+teclado de las rutas abiertas en navegador. No se cambio codigo de aplicacion
+durante esta jornada; se agrego este registro a la bitacora.
+
+La v0.1-alpha queda lista para continuar en desarrollo, pero no se declara lista
+para produccion. Para cerrar los bloqueos restantes, el siguiente paso requiere
+el logotipo/manual y contenidos oficiales, mas la definicion del dominio,
+alojamiento/proxy y acceso a un PostgreSQL de ensayo. Hasta recibir esos
+insumos, activar esas opciones supondria inventar datos o afirmar pruebas no
+realizadas.
+
+20. INTEGRACION DEL PAQUETE VISUAL FORAJ
+
+Fecha y hora: 2026-12-17 21:47:26.114 (UTC-03:00).
+Origen: `C:\Users\santi\Downloads\foraj-assets.zip`; se leyo primero
+`LEEME.txt`, `PROMPT_USO.md`, `paleta_colores.json`, `textos.json` y el
+manifiesto de assets. La implementacion siguio las indicaciones del paquete sin
+reconstruir ni reemplazar la aplicacion Django.
+
+20.1. Diseños y contenido incorporados
+
+- La portada ahora presenta, en orden, Hero, Quienes somos, Nuestro origen,
+  Mision, Objetivo y Valores. Los seis bloques usan las formas, proporciones,
+  colores y posiciones porcentuales del paquete.
+- El hero centra `logo-tarjeta.png`, muestra «¿Qué es FORAJ?», el nombre
+  completo de la organizacion, ambos lemas y `@foraj.ok`.
+- La navegacion, el pie, el favicon y el hero usan los logotipos PNG
+  suministrados. Los seis valores se presentan como texto HTML en chips CSS,
+  no como imagen con texto.
+- El contenido de estas secciones se transcribio del `textos.json` del usuario;
+  no se rasterizo. Su exactitud institucional y legal todavia debe ser aprobada
+  por FORAJ antes de publicarse como informacion definitiva.
+- Se conservan despues de las seis secciones la agenda dinamica, los accesos
+  rapidos y la participacion. Los enlaces a Nosotros, Eventos y Voluntariado,
+  las rutas existentes y sus vistas no se reemplazaron.
+
+20.2. Recursos seleccionados y decisiones tecnicas
+
+- Se copiaron a `static/brand/foraj/` 20 PNG: dos variantes de logotipo y las
+  18 formas decorativas usadas en las secciones. No se copiaron como recursos
+  del sitio las capturas completas de diseno ni las imagenes de textos.
+- Se copiaron los cuatro WOFF2 Poppins (400, 600, 700 y 800) a
+  `static/fonts/foraj/`. `static/css/fonts.css` los sirve localmente con
+  `font-display: swap`; se quitaron las referencias a Google Fonts y se ajusto
+  CSP para fuentes, estilos y conexiones propias.
+- Se agregaron `static/css/brand-story.css` y
+  `templates/includes/brand_story.html`; se actualizaron `hero.html`,
+  `home.html`, `base.html`, los includes de navbar/footer y los CSS del sistema.
+  Los estilos viejos del hero y su ilustracion generada se retiraron para no
+  dejar dos sistemas visuales superpuestos.
+- La interfaz adopta la paleta del paquete. Se usan marron en texto sobre
+  amarillo y etiquetas oscuras en superficies claras para preservar contraste;
+  las formas son decorativas (`alt=""`, `aria-hidden`) y se cargan de forma
+  diferida. En movil se reducen sus anchos al 42 por ciento de la composicion
+  de escritorio. No se agregaron animaciones.
+- Los SVG conceptuales previos permanecen en el repositorio como archivos sin
+  referencia desde la interfaz; no se usan como marca actual.
+- Se actualizaron README, Especificaciones, Identidad visual y UI/UX para
+  registrar el paquete, sus decisiones y las verificaciones.
+
+20.3. Verificaciones
+
+- `manage.py check`: sin problemas.
+- `makemigrations --check --dry-run`: sin cambios de modelo.
+- `manage.py test apps.content apps.site`: 21 pruebas correctas. Se agrego
+  una prueba para el orden de las seis secciones y presencia del contenido
+  real en HTML.
+- `findstatic`: encontro el logotipo principal, la tarjeta del hero, una forma,
+  los cuatro pesos de Poppins y el CSS nuevo.
+- `pip check` y `git diff --check`: correctos.
+- Navegador en viewports 390 x 844 y 1440 x 900: secciones en orden, sin
+  desbordamiento horizontal, Poppins cargado, 21/21 imagenes cargadas tras
+  recorrer la pagina, ninguna imagen sin atributo `alt`, cero solicitudes a
+  Google Fonts y cero errores de consola.
+- En movil, el menu siguio abriendo y Escape lo cierra; las rutas existentes
+  permanecen. El servidor temporal de verificacion se detuvo al terminar.
+
+20.4. Pendientes
+
+- Confirmar con el Manual institucional que la paleta y el logotipo del ZIP son
+  los aprobados para publicacion.
+- Validar los textos factuales/legalmente relevantes del `textos.json` antes
+  de usarlos como informacion institucional definitiva.
+- El ZIP indica que Poppins usa licencia OFL, pero no incluye un archivo de
+  licencia completo. Obtener y conservar el aviso OFL junto con los binarios
+  antes de distribuir.
+- La comprobacion visual y de teclado es inicial; no sustituye pruebas con
+  lector de pantalla ni auditoria WCAG en dispositivos reales.
+
+El diseno queda integrado y verificado localmente. Los pendientes anteriores
+son de aprobacion institucional, licencia y auditoria; no se declara una
+validacion legal de contenidos ni una certificacion de accesibilidad.
+
+21. AJUSTE RESPONSIVE DE LA CABECERA Y NAVEGACION
+
+Fecha y hora: 2026-12-17 21:54:43.042 (UTC-03:00).
+Motivo: la captura compartida muestra el logotipo ocupando demasiado alto y
+los enlaces de navegacion superiores demasiado pequenos.
+
+21.1. Cambios realizados
+
+- Se hizo fluido el alto de la cabecera y el tamano del logotipo con CSS
+  `clamp()`, evitando dimensiones fijas grandes en monitores amplios.
+- Los enlaces de escritorio ahora usan tipografia Poppins de 14 a 16 px,
+  peso 600 y un area vertical de al menos 44 px. En anchos intermedios se
+  mantienen entre 13 y 15 px.
+- El boton de menu movil mide 48 x 48 px, su icono aumento a 24 px y los
+  enlaces desplegados tienen un alto minimo de 48 px.
+- El menu cambia a modo compacto bajo 860 px. Al ampliar el zoom, el viewport
+  CSS se reduce y aplica el mismo breakpoint de forma automatica; no se agrego
+  deteccion JavaScript del nivel de zoom.
+- Se versionaron las URLs de hojas de estilo con `?v=20261217-3` para evitar
+  que la pagina mantenga en cache reglas anteriores, causa compatible con las
+  dimensiones desproporcionadas observadas en la captura.
+- Se actualizo la guia UI/UX sobre tamanos, objetivos tactiles y comportamiento
+  de la navegacion responsive.
+
+21.2. Verificaciones
+
+- Browser a 1366 px: cabecera 83 px, logo 71 px, texto de menu 14.343 px y
+  enlaces de 44 px; no se observo desbordamiento horizontal.
+- A 900 px, el menu horizontal permanece legible (13.5 px) sin desbordamiento.
+- A 850 px, se muestra el boton movil de 48 px; al abrirlo, los enlaces son
+  visibles.
+- Estas medidas prueban los breakpoints mediante cambios de viewport; no se
+  automatizo un porcentaje concreto del control de zoom del navegador.
+- `manage.py check`: correcto; 21 pruebas correctas; `findstatic` encontro los
+  CSS responsive; `git diff --check`: correcto.
+
+La cabecera queda ajustada para pantallas grandes, intermedias y moviles. Para
+que la pestaña previamente abierta cargue la version nueva, recargarla; los
+URLs versionados obligan a solicitar las hojas actualizadas.
+
+22. COMPLETANDO LAS ESPECIFICACIONES DE CABECERA
+
+Fecha y hora: 2026-12-17 21:56:09.761 (UTC-03:00).
+
+22.1. Cambios realizados
+
+- Se completo en `docs/Especificaciones_FORAJ_Web.txt` la seccion 13 sobre
+  dimensionamiento responsive de la cabecera, accesibilidad de los controles,
+  breakpoint del menu compacto y comportamiento esperado al cambiar el zoom.
+- Se consignaron las medidas revisadas a 1366, 900 y 850 px, la version de
+  cache `v=20261217-3` y la limitacion de que no se automatizo un porcentaje
+  especifico de zoom.
+
+22.2. Verificaciones
+
+- `git diff --check`: correcto.
+- Sitio local: respuesta HTTP 200; la plantilla sirve las siete hojas de
+  estilo con la version `v=20261217-3`.
+- La suite Django y `manage.py check` constan como correctos en la entrada 21;
+  esta actualizacion solo modifica documentacion.
+
+23. NAVEGACION ANTERIOR Y SIGUIENTE POR SECCIONES
+
+Fecha y hora: 2026-12-17 23:04:26.156 (UTC-03:00).
+
+23.1. Cambios realizados
+
+- Se agregaron dos botones flotantes, "Seccion anterior" y "Seccion siguiente",
+  unicamente en la portada. Permiten recorrer las secciones sin desplazarse
+  manualmente; el desplazamiento normal continua disponible.
+- Los controles recorren las nueve secciones de contenido y el pie de pagina.
+  Se deshabilitan al llegar al primer o ultimo destino.
+- El avance usa desplazamiento suave y respeta la preferencia del sistema para
+  reducir movimiento. En escritorio los botones quedan a la derecha; en
+  pantallas de hasta 860 px se ubican juntos en la parte inferior, con un area
+  tactil de 48 por 48 px.
+- Se creo el include `templates/includes/section_navigation.html` y la logica
+  independiente `static/js/section_navigation.js`; los destinos usan el
+  atributo `data-section-step`.
+- Se versionaron las hojas de estilo como `v=20261217-4`, se documentaron los
+  controles en `docs/diseno/diseno_ui_ux.md` y se agrego una prueba de su
+  disponibilidad exclusiva en Inicio.
+
+23.2. Verificaciones
+
+- `manage.py check`: correcto.
+- `manage.py test apps.site`: 4 pruebas correctas.
+- Navegador de escritorio: el control anterior inicia deshabilitado; avanzar
+  ubica "Quiénes somos" bajo la cabecera y retroceder vuelve al hero.
+- Navegador movil a 390 px: controles en fila, 48 por 48 px y a 14 px del
+  borde inferior.
+- Se confirmaron diez destinos, incluyendo el pie institucional.
+- `git diff --check`: correcto.
+
+24. PRESENTACION DE UNA SECCION POR PANTALLA
+
+Fecha y hora: 2026-12-17 23:09:03.760 (UTC-03:00).
+
+24.1. Cambios realizados
+
+- Se ajusto el comportamiento solicitado: Inicio ya no presenta todas sus
+  secciones una debajo de otra. La navegacion muestra un unico destino a la
+  vez y las flechas anterior/siguiente cambian el contenido visible.
+- Los botones se deshabilitan en los extremos; el destino activo se marca
+  como paso actual y se anuncia mediante una region `aria-live`.
+- Cada destino ocupa como minimo el alto disponible bajo la cabecera. Si su
+  contenido no entra en el viewport (en especial en movil), se puede desplazar
+  dentro de esa seccion sin mostrar las secciones vecinas.
+- Se mantiene el diseno responsive y se reserva espacio para que los controles
+  fijos no tapen el contenido en pantallas pequenas. La version de cache CSS
+  paso a `v=20261217-5`; se actualizo la guia UI/UX.
+
+24.2. Verificaciones
+
+- `manage.py check`: correcto; `manage.py test apps.site`: 4 pruebas correctas;
+  `git diff --check`: correcto.
+- En navegador, solo un destino queda visible antes y despues de avanzar o
+  retroceder; se recorrieron los diez destinos hasta el pie institucional y
+  el boton siguiente quedo deshabilitado al final.
+- A 390 x 844 px, el hero ocupa 768 px bajo la cabecera de 69 px; los botones
+  quedan en fila junto al borde inferior. Captura visual revisada.
+
+25. RECORDATORIO SOBRE EL REGISTRO DE TAREAS
+
+Fecha y hora: 2026-12-17 23:12:57.791 (UTC-03:00).
+
+- El usuario solicita que cada tarea realizada se agregue siempre al final de
+  esta bitacora, con fecha, hora, minutos y segundos.
+- Mantener este registro cronologico como ultimo paso de cada tarea; no dejar
+  los cambios documentados unicamente en otros archivos.
+
+26. RECURSOS OFICIALES DE VOLUNTARIADO
+
+Fecha y hora: 2026-12-17 23:30:34.367 (UTC-03:00)
+Solicitud: incorporar el Manual de Voluntarios FORAJ, su carpeta de Google
+Drive y el formulario oficial de inscripción a la experiencia del sitio y a
+la base de datos.
+
+26.1. Base de datos y administración
+
+- Se creó el modelo `VolunteerResource` en `apps/content/models.py`, con
+  identificador, título, descripción, tipo de recurso, URL externa, archivo,
+  estado de publicación y fecha de actualización.
+- Se generó la migración `0003_volunteerresource`. La migración registra el
+  Manual como borrador con el enlace de Drive y la ruta del PDF, y el
+  formulario como publicado con su URL oficial.
+- La base guarda la referencia del archivo; el PDF binario no se incrusta en
+  SQLite. Se copió a
+  `private_media/private/volunteer_resources/manual-de-foraj.pdf` y se verificó
+  la coincidencia SHA-256 con el original recibido.
+- Se agregó la administración del modelo en Django Admin y permisos para el
+  rol de Editor institucional.
+- Se establecieron restricciones de tipo/estado y de existencia de al menos
+  un enlace o un archivo. Los enlaces aceptan HTTPS y los PDF se limitan a
+  10 MiB con validación de extensión y firma `%PDF-`.
+
+26.2. Publicación y privacidad
+
+- La página de Voluntariado muestra el formulario publicado como enlace
+  externo, abierto en otra pestaña. El formulario es gestionado por Google
+  Forms y este sitio no recibe ni almacena sus respuestas.
+- El PDF contiene datos de contacto; por eso el Manual y su carpeta de Drive
+  permanecen como borrador y no se muestran en la página pública hasta que el
+  equipo revise y apruebe explícitamente su publicación.
+- El PDF queda fuera de `MEDIA_ROOT`, en almacenamiento privado sin URL
+  pública, y `private_media/` se agregó a `.gitignore`. No se incluyó el
+  documento en el repositorio.
+- Se actualizaron la guía de instalación/respaldo, la arquitectura y el
+  diccionario/modelo de datos. Se documentó la copia y recuperación de
+  `private_media/`.
+
+26.3. Verificaciones
+
+- `manage.py makemigrations --check --dry-run`: sin cambios pendientes.
+- `manage.py migrate --check`: migraciones aplicadas.
+- `manage.py check`: sin problemas.
+- `manage.py test apps.content apps.site`: 24 pruebas correctas, incluidas
+  validaciones del PDF, acceso del editor en Admin y publicación condicional
+  de recursos.
+- Se comprobó que la base contiene el Manual con la ruta privada y el
+  formulario publicado; el PDF existe en almacenamiento privado.
+- Una solicitud a la ruta pública `/media/...` del PDF respondió 404. La URL
+  del archivo privado no se genera.
+- `git diff --check`: correcto. `git check-ignore` confirmó que el PDF está
+  excluido del repositorio.
+
+26.4. Pendientes
+
+- Revisar el Manual y confirmar qué datos de contacto pueden publicarse antes
+  de cambiar su estado de borrador, también en la carpeta de Drive.
+- Confirmar que el formulario de Google está abierto y que su aviso de
+  privacidad informa adecuadamente sobre los datos que recopila y su uso.
+- No se realizó un análisis antimalware del PDF; la validación de firma y
+  extensión no demuestra que un documento esté libre de contenido activo.
+- En despliegues nuevos se debe transferir el binario por un canal seguro y
+  respaldar `private_media/` junto con la base de datos, manteniéndolo fuera de
+  las rutas públicas del servidor.
+
+27. PUBLICACIÓN DEL MANUAL Y ACTUALIZACIÓN DE CONTACTO
+
+Fecha y hora: 2026-12-17 23:41:48.163 (UTC-03:00)
+Solicitud: publicar el Manual PDF oficial en Voluntariado, agregar GitHub e
+Instagram como enlaces de contacto y mostrar en la parte superior la versión
+0.1-alpha en desarrollo.
+
+27.1. Cambios realizados
+
+- Se aprobó y publicó el recurso "Manual de Voluntarios FORAJ" y el enlace a
+  su carpeta oficial de Drive mediante la migración `0004_publish_volunteer_manual`.
+- La página de Voluntariado ahora muestra un botón para descargar el PDF y un
+  enlace a la carpeta de Drive.
+- El PDF sigue almacenado fuera de `MEDIA_ROOT` y sin URL directa. La descarga
+  pasa por una vista Django que solo entrega archivos asociados a recursos
+  publicados y los envía como adjunto.
+- Se agregó en la cabecera la etiqueta "v0.1-alpha · En desarrollo" junto a
+  la marca.
+- El pie ahora enlaza el repositorio de GitHub y el Instagram oficial, marcado
+  como canal de contacto.
+- Se actualizaron la documentación de arquitectura, instalación y modelo de
+  datos; se incrementó la versión de caché de CSS.
+
+27.2. Verificaciones
+
+- Migración `0004_publish_volunteer_manual` aplicada a la base SQLite local.
+- `manage.py makemigrations --check --dry-run`: sin cambios pendientes.
+- `manage.py check`: sin problemas.
+- `manage.py test apps.content apps.site`: 26 pruebas correctas, incluidas
+  descarga como adjunto y denegación de descarga cuando el recurso está en
+  borrador.
+- En el navegador local se comprobó la presencia de la versión, el formulario,
+  el Manual, la carpeta de Drive y ambos enlaces de contacto.
+- Descarga HTTP local: estado 200, tipo `application/pdf`, disposición
+  `attachment` y firma `%PDF-`.
+- `git diff --check`: correcto.
+
+28. CONTRASTE DEL BOTÓN DE DESCARGA DEL MANUAL
+
+Fecha y hora: 2026-12-17 23:44:06.915 (UTC-03:00)
+Solicitud: hacer blancas las letras del botón "Descargar Manual de voluntarios
+(PDF)", que se veían oscuras sobre el fondo naranja.
+
+28.1. Cambios realizados
+
+- Se limitó el color de texto oscuro de los enlaces dentro del bloque del
+  Manual a enlaces que no sean botones; el botón de descarga conserva el color
+  blanco cálido definido por el sistema de diseño.
+- Se incrementó la versión de caché CSS a `v=20261217-7` para que el navegador
+  cargue el estilo actualizado.
+
+28.2. Verificaciones
+
+- En el navegador local, el botón muestra texto blanco cálido
+  (`rgb(252, 247, 241)`) sobre fondo carbón (`rgb(74, 37, 18)`).
+- `git diff --check`: correcto.
+
+29. EQUIPO DIRECTIVO EN CONÓCENOS
+
+Fecha y hora: 2026-12-18 01:06:58.769 (UTC-03:00)
+Solicitud: integrar en Conócenos el material de `foraj_web.zip`, con el
+contexto, cargo y usuario de Instagram de cada persona a cargo.
+
+29.1. Material y contenido integrados
+
+- Se revisó el índice del ZIP sin extraerlo completo y se validaron las siete
+  fotos circulares PNG elegidas (214–226 px). Solo esos retratos se copiaron a
+  `static/brand/foraj/team/`.
+- Se agregaron los perfiles de Antonella Mariani, Diego Naselli, Tiziano
+  Gioglio, Bautista Ferrer (“Pehu”), Lourdes Langer, Julieta Campana y Facundo
+  Oulton, con sus cargos, citas originales, usuarios y enlaces individuales a
+  Instagram.
+- Se creó `TeamMember` y se cargaron los siete registros publicados mediante
+  las migraciones `0005_teammember` y `0006_seed_team_members`. El equipo
+  institucional puede administrar sus perfiles desde Django Admin.
+- Conócenos ahora presenta una grilla adaptable con retratos, contexto,
+  accesibilidad y enlaces de contacto; también incorpora la invitación a las
+  comisiones y el usuario institucional `@foraj.ok`.
+- Se cambió el texto previo del Manual institucional por un acceso vigente a
+  Voluntariado. Se actualizaron arquitectura, diseño, requisitos, modelo y
+  política de privacidad.
+
+29.2. Verificaciones
+
+- `manage.py makemigrations --check --dry-run`: sin cambios pendientes.
+- `manage.py check`: correcto.
+- `manage.py test apps.content apps.site`: 28 pruebas aprobadas, incluida la
+  administración y publicación de perfiles.
+- Se compararon los siete registros de la base con sus archivos `datos.json`;
+  nombres, cargos, citas y cuentas coinciden.
+- En navegador, las siete imágenes cargan; la grilla usa dos columnas en
+  escritorio, una en móvil y no produce desbordamiento horizontal.
+- `git diff --check`: correcto.
+
+29.3. Pendientes
+
+- Las fotos del ZIP son de baja resolución, aunque se muestran a un tamaño
+  reducido; se pueden reemplazar por originales de mayor calidad cuando estén
+  disponibles.
+- Misión, visión, valores y otros textos institucionales todavía requieren
+  confirmación antes de publicarse.
+
+30. CIERRE DE JORNADA — MEJORAS Y PRÓXIMOS PASOS
+
+Fecha y hora: 2026-12-18 01:09:33.837 (UTC-03:00)
+
+Aspectos a mejorar:
+
+- Sustituir los retratos actuales de baja resolución por originales nítidos y
+  revisar periódicamente que cargos y usuarios de Instagram sigan vigentes.
+- Completar y validar la historia, misión, visión y valores oficiales antes
+  de publicarlos.
+- Revisar el aviso de privacidad y los datos solicitados por el formulario
+  externo; definir responsables y retención de respuestas.
+- Hacer una revisión de accesibilidad con teclado, lector de pantalla y
+  dispositivos reales, además de volver a comprobar contraste y responsive.
+- Al desplegar, transferir de forma segura `private_media/`, comprobar el
+  respaldo/restauración y mantener el archivo fuera de rutas estáticas
+  públicas.
+
+Futuras etapas sugeridas:
+
+- **v0.2-alpha:** cargar eventos y convocatorias reales desde Admin, mostrar
+  estados vigentes y confirmar la información institucional pendiente.
+- **v0.8-beta:** evaluar PostgreSQL, mejorar el buscador para consultar el
+  contenido persistido y definir un flujo de inscripción con privacidad clara.
+- **v0.9-rc:** diseñar autenticación, permisos y moderación antes de habilitar
+  debate o contenido enviado por usuarios.
+- **v1.0:** realizar pruebas integrales de seguridad, accesibilidad,
+  rendimiento, respaldos y recuperación en un entorno de despliegue.
+
+Jornada cerrada. Los puntos anteriores quedan como recomendaciones, no como
+funcionalidades implementadas en esta sesión.

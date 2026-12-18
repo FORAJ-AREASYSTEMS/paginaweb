@@ -1,9 +1,20 @@
-from django.core.validators import FileExtensionValidator, MaxLengthValidator
+from django.core.validators import (
+    FileExtensionValidator,
+    MaxLengthValidator,
+    RegexValidator,
+)
 from django.db import models
 from django.db.models import Q
 from django.utils import timezone
 
-from .validators import event_image_extension_validator, validate_event_image
+from .storage import PrivateVolunteerStorage
+from .validators import (
+    event_image_extension_validator,
+    validate_event_image,
+    validate_https_url,
+    validate_volunteer_pdf,
+    volunteer_pdf_extension_validator,
+)
 
 
 class Event(models.Model):
@@ -80,6 +91,54 @@ class VolunteerOpportunity(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class VolunteerResource(models.Model):
+    class Type(models.TextChoices):
+        MANUAL = "manual", "Manual"
+        REGISTRATION = "registration", "Formulario de inscripción"
+
+    class PublicationStatus(models.TextChoices):
+        DRAFT = "draft", "Borrador"
+        PUBLISHED = "published", "Publicado"
+
+    slug = models.SlugField(max_length=80, unique=True)
+    title = models.CharField(max_length=180)
+    description = models.CharField(max_length=500, blank=True)
+    resource_type = models.CharField(max_length=12, choices=Type.choices)
+    external_url = models.URLField(blank=True, validators=[validate_https_url])
+    file = models.FileField(
+        upload_to="private/volunteer_resources/",
+        blank=True,
+        storage=PrivateVolunteerStorage(),
+        validators=[volunteer_pdf_extension_validator, validate_volunteer_pdf],
+    )
+    publication_status = models.CharField(
+        max_length=9,
+        choices=PublicationStatus.choices,
+        default=PublicationStatus.DRAFT,
+    )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("resource_type", "title")
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(resource_type__in=("manual", "registration")),
+                name="content_volres_valid_type",
+            ),
+            models.CheckConstraint(
+                condition=Q(publication_status__in=("draft", "published")),
+                name="content_volres_valid_status",
+            ),
+            models.CheckConstraint(
+                condition=~Q(external_url="") | ~Q(file=""),
+                name="content_volres_has_location",
+            ),
+        ]
+
+    def __str__(self):
+        return self.title
 
 
 class FrequentlyAskedQuestion(models.Model):
@@ -171,3 +230,29 @@ class InstitutionalContent(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class TeamMember(models.Model):
+    name = models.CharField(max_length=120)
+    nickname = models.CharField(max_length=50, blank=True)
+    role = models.CharField(max_length=180)
+    quote = models.TextField(validators=[MaxLengthValidator(4_000)])
+    photo_path = models.CharField(max_length=180)
+    instagram_handle = models.CharField(
+        max_length=30,
+        unique=True,
+        validators=[
+            RegexValidator(
+                regex=r"^[A-Za-z0-9._]+$",
+                message="Ingresá un nombre de usuario de Instagram válido.",
+            ),
+        ],
+    )
+    display_order = models.PositiveSmallIntegerField(default=0)
+    is_published = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ("display_order", "name")
+
+    def __str__(self):
+        return self.name

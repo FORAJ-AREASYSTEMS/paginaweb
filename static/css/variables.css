@@ -1,13 +1,19 @@
 :root {
   color-scheme: light;
-  --paper: #fffdf7;
-  --ink: #242424;
-  --muted: #65625d;
-  --yellow: #fdcb35;
-  --orange: #f47721;
-  --line: #e9e4d8;
-  --soft: #f7f3e8;
-  --heading: "Montserrat", "Arial", sans-serif;
+  --paper: #fcf7f1;
+  --white: #ffffff;
+  --ink: #4a2512;
+  --muted: #715748;
+  --yellow: #ffc72c;
+  --yellow-light: #ffdf8a;
+  --orange: #ff6a13;
+  --orange-heading: #db5c0f;
+  --orange-label: #a94309;
+  --peach: #ffbe86;
+  --arc-beige: #e6b060;
+  --line: #e6d9c9;
+  --soft: #ffdf8a;
+  --heading: "Poppins", "Arial", sans-serif;
   --body: "Poppins", "Arial", sans-serif;
   --wrap: 1160px;
 }

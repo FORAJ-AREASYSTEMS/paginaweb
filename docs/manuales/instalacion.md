@@ -22,7 +22,10 @@ python manage.py runserver
 
 Abrir `http://127.0.0.1:8000/`; Admin está en
 `http://127.0.0.1:8000/admin/`. `migrate` crea las tablas de contenido y los
-grupos de permisos. Asignar `is_staff` y un grupo a cada cuenta desde Admin.
+grupos de permisos, publica el formulario y el Manual de voluntariado, y carga
+los siete perfiles directivos suministrados. Sus retratos están incluidos en
+`static/brand/foraj/team/`. Asignar `is_staff` y un grupo a cada cuenta desde
+Admin.
 
 ### Sobre el fragmento `{% load static %}` visible
 
@@ -88,8 +91,17 @@ python manage.py collectstatic
 WhiteNoise sirve `staticfiles/` con DEBUG desactivado. Los medios no se sirven
 por Django en producción: usar almacenamiento aislado o servidor dedicado,
 deshabilitar ejecución, configurar `X-Content-Type-Options: nosniff` y un límite
-de carga de cuerpo de 6 MiB o menor en el proxy. El validador del modelo impone
-5 MiB por imagen.
+de carga de cuerpo de 12 MiB o menor en el proxy. Los validadores limitan las
+imágenes a 5 MiB y los PDF a 10 MiB.
+
+El PDF del Manual no se incluye en Git porque contiene datos de contacto.
+Después de recibirlo por un canal seguro, guardarlo como
+`private_media/private/volunteer_resources/manual-de-foraj.pdf`. La base
+contiene la ruta del archivo; `PrivateVolunteerStorage` no genera una URL
+pública y el archivo queda fuera de `MEDIA_ROOT`. La página de Voluntariado
+ofrece su descarga como adjunto a través de una vista Django que solo entrega
+recursos publicados. Mantener `private_media/` fuera de cualquier ruta estática
+del servidor; respaldarla de forma protegida junto con la base de datos.
 
 ## Copia de seguridad SQLite
 
@@ -104,9 +116,10 @@ New-Item -ItemType Directory -Path $backupRoot -Force | Out-Null
 $env:FORAJ_DB_BACKUP = Join-Path $backupRoot "db.sqlite3"
 python -c "import os,sqlite3; source=sqlite3.connect('db.sqlite3'); target=sqlite3.connect(os.environ['FORAJ_DB_BACKUP']); source.backup(target); target.close(); source.close()"
 if (Test-Path .\media) { Copy-Item .\media (Join-Path $backupRoot "media") -Recurse -Force }
+if (Test-Path .\private_media) { Copy-Item .\private_media (Join-Path $backupRoot "private_media") -Recurse -Force }
 ```
 
-Si `media/` no existe, no hay imágenes que copiar. La ruta de respaldo queda
+Si `media/` no existe, no hay archivos que copiar. La ruta de respaldo queda
 fuera del repositorio; proteger su acceso y cifrarla cuando salga del equipo.
 
 ## Recuperación SQLite
@@ -115,8 +128,9 @@ fuera del repositorio; proteger su acceso y cifrarla cuando salga del equipo.
 2. Preservar el archivo de base de datos actual antes de reemplazarlo.
 3. Copiar el `db.sqlite3` verificado desde `foraj-backups` a la raíz del
    proyecto.
-4. Restaurar la carpeta `media/` correspondiente desde `foraj-backups`; las
-   rutas de imágenes se guardan en la base y los ficheros deben coincidir.
+4. Restaurar `media/` y `private_media/` correspondientes desde
+   `foraj-backups`; las rutas de archivos se guardan en la base y los ficheros
+   deben coincidir.
 5. Ejecutar `python manage.py migrate` y `python manage.py check`.
 6. Iniciar el servidor y verificar páginas/Admin antes de reabrir edición.
 

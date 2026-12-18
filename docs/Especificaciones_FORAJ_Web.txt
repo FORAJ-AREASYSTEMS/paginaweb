@@ -582,3 +582,49 @@ permisos, pruebas, dependencias y respaldos.
 - Falta ejercicio de restauracion, revision de accesibilidad y revision
   externa/pentest antes de produccion.
 - El contenido institucional y el logotipo original necesitan confirmacion.
+
+12. ACTUALIZACION DE IDENTIDAD VISUAL — PAQUETE FORAJ
+
+- El 17 de diciembre de 2026 se recibio `foraj-assets.zip`, con un prompt de
+  implementacion, logotipo, seis diseños completos de referencia, formas
+  transparentes, textos, paleta y fuentes Poppins.
+- La portada ahora presenta seis secciones consecutivas en el orden de los
+  diseños: Hero, Quienes somos, Nuestro origen, Mision, Objetivo y Valores.
+- Se adoptan los colores del paquete: amarillo #FFC72C, amarillo claro #FFDF8A,
+  naranja #FF6A13, durazno #FFBE86, crema #FCF7F1, blanco #FFFFFF y marron
+  #4A2512. El naranja #DB5C0F se reserva para encabezados grandes en superficies
+  claras; etiquetas y texto sobre fondos amarillos usan colores oscuros para
+  mejorar contraste.
+- Se usa el logotipo provisto en el hero, la navegacion, el pie y el favicon.
+  Las formas de `02_formas_extraidas` se posicionan usando coordenadas del
+  manifiesto; los seis valores se presentan como texto HTML en chips CSS.
+- Los diseños completos y las imagenes de textos quedan como referencia y no
+  se usan como fondos ni como sustituto de texto accesible.
+- Poppins se sirve desde archivos locales; la interfaz ya no solicita fuentes a
+  Google Fonts y la CSP solo permite recursos propios para estilos, fuentes y
+  conexiones.
+- Se mantienen las rutas Django, la navegacion, las consultas ORM de eventos y
+  los accesos actuales a Nosotros, Eventos y Voluntariado.
+- Verificacion posterior: `manage.py check` correcto, migraciones sin cambios,
+  21 pruebas correctas. Navegador probado a 390 y 1440 px; seis secciones
+  visibles en orden, sin desbordamiento horizontal, las 21 imagenes cargan y
+  Poppins local esta disponible. La navegacion movil abre/cierra con teclado.
+- El paquete no contiene un archivo de licencia separado para las fuentes;
+  conservar/verificar la licencia OFL original antes de distribuir. Confirmar
+  la exactitud de la informacion institucional del archivo `textos.json` y la
+  paleta con el Manual antes del despliegue.
+
+13. AJUSTE DE CABECERA, NAVEGACION Y ZOOM
+
+- Se aplico dimension fluida a la cabecera y al logo mediante `clamp()`.
+- Los enlaces superiores de escritorio tienen 14-16 px, peso 600 y area minima
+  de 44 px; en tablets quedan en 13-15 px.
+- El menu compacto se activa por debajo de 860 px. En pantallas tactiles, el
+  control mide 48 px y los enlaces desplegados tienen 48 px de alto.
+- El zoom del navegador cambia el viewport CSS y, con el, activa los mismos
+  breakpoints responsive. La comprobacion simulo anchos de 1366, 900 y 850 px;
+  no se automatizo el porcentaje de zoom del navegador.
+- Las hojas CSS usan `?v=20261217-3` para invalidar archivos anteriores en
+  cache. Comprobacion visual: a 1366 px no hubo overflow; a 900 px la
+  navegacion horizontal se mantuvo legible; a 850 px se abrio el menu movil.
+- `manage.py check` y 21 pruebas: correctos.

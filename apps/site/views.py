@@ -1,4 +1,5 @@
-from django.shortcuts import render
+from django.http import FileResponse
+from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 from django.views.decorators.http import require_safe
 
@@ -6,7 +7,9 @@ from apps.content.models import (
     Event,
     FrequentlyAskedQuestion,
     InstitutionalContent,
+    TeamMember,
     VolunteerOpportunity,
+    VolunteerResource,
 )
 
 
@@ -37,7 +40,15 @@ def about(request):
     content = InstitutionalContent.objects.filter(
         publication_status=InstitutionalContent.PublicationStatus.PUBLISHED,
     )
-    return _render_page(request, "nosotros", {"institutional_content": content})
+    team_members = TeamMember.objects.filter(is_published=True)
+    return _render_page(
+        request,
+        "nosotros",
+        {
+            "institutional_content": content,
+            "team_members": team_members,
+        },
+    )
 
 
 @require_safe
@@ -49,10 +60,30 @@ def events(request):
 @require_safe
 def volunteer(request):
     opportunities = VolunteerOpportunity.objects.filter(is_published=True)
+    resources = VolunteerResource.objects.filter(
+        publication_status=VolunteerResource.PublicationStatus.PUBLISHED,
+    )
     return _render_page(
         request,
         "voluntariado",
-        {"opportunities": opportunities},
+        {"opportunities": opportunities, "resources": resources},
+    )
+
+
+@require_safe
+def volunteer_resource_file(request, slug):
+    resource = get_object_or_404(
+        VolunteerResource.objects.filter(
+            publication_status=VolunteerResource.PublicationStatus.PUBLISHED,
+        ).exclude(file=""),
+        slug=slug,
+    )
+    filename = resource.file.name.rsplit("/", 1)[-1]
+    return FileResponse(
+        resource.file.open("rb"),
+        as_attachment=True,
+        filename=filename,
+        content_type="application/pdf",
     )
 
 

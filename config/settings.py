@@ -146,16 +146,14 @@ SECURE_CSP = {
     "base-uri": [CSP.SELF],
     "connect-src": [
         CSP.SELF,
-        "https://fonts.googleapis.com",
-        "https://fonts.gstatic.com",
     ],
-    "font-src": [CSP.SELF, "https://fonts.gstatic.com"],
+    "font-src": [CSP.SELF],
     "form-action": [CSP.SELF],
     "frame-ancestors": [CSP.NONE],
     "img-src": [CSP.SELF],
     "object-src": [CSP.NONE],
     "script-src": [CSP.SELF],
-    "style-src": [CSP.SELF, "https://fonts.googleapis.com"],
+    "style-src": [CSP.SELF],
 }
 
 proxy_ssl_header = env("DJANGO_SECURE_PROXY_SSL_HEADER", default="")

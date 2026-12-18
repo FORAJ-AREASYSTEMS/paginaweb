@@ -28,9 +28,11 @@ templates/
   site/
 static/
   brand/
+    foraj/team/            (approved director portraits)
   css/
   js/
-media/                    (local uploads; ignored by Git)
+media/                    (event images; ignored by Git)
+private_media/            (private volunteer files; ignored by Git)
 docs/
   arquitectura/
   base_datos/
@@ -46,13 +48,15 @@ docs/
   estáticos.
 - `apps/site/`: páginas públicas GET/HEAD. No realiza escrituras ni acepta
   formularios públicos.
-- `apps/content/`: persistencia ORM de eventos, convocatorias, FAQ y contenido
-  institucional; registro de Django Admin, validación de imágenes, roles,
-  migraciones y pruebas.
+- `apps/content/`: persistencia ORM de eventos, convocatorias, recursos de
+  voluntariado, FAQ, contenido institucional y perfiles del equipo directivo;
+  registro de Django Admin, validación de archivos, roles, migraciones y pruebas.
 - `templates/base.html`: documento HTML compartido, procesado por Django y
   extendido desde las plantillas de página.
 - `templates/includes/`: navegación, pie, hero y títulos reutilizables.
 - `templates/site/`: presentación de páginas y de contenido publicado.
+- `static/brand/foraj/team/`: retratos entregados por FORAJ para los perfiles
+  institucionales.
 - `static/css/`: variables, base, layout, componentes y reglas responsive.
 - `static/js/`: interacciones de navegación y filtrado local del buscador.
 - `media/`: raíz local de medios cargados por personal autorizado; no es una
@@ -65,14 +69,21 @@ para usuarios o foro porque no hay cuentas públicas ni moderación operativa.
 ## Rutas y datos
 
 Las páginas `/`, `/nosotros/`, `/eventos/`, `/voluntariado/`, `/debate/`,
-`/preguntas/` y `/buscar/` son de solo lectura. Eventos, oportunidades, FAQ y
-contenido institucional solo se consultan públicamente cuando están publicados.
-La edición se realiza por Django Admin en `/admin/`.
+`/preguntas/` y `/buscar/` son de solo lectura. Eventos, oportunidades, FAQ,
+recursos de voluntariado y contenido institucional solo se consultan
+públicamente cuando están publicados. La edición se realiza por Django Admin
+en `/admin/`.
+
+El PDF del Manual se conserva fuera de `MEDIA_ROOT` y no tiene URL de
+almacenamiento. Solo se entrega como descarga adjunta mediante una vista Django
+cuando el registro está publicado.
 
 SQLite es el motor local predeterminado. `DATABASE_URL` permite configurar
 PostgreSQL sin cambiar los modelos; las migraciones y restricciones se gestionan
 con Django ORM. Las imágenes de evento son opcionales y se almacenan bajo
-`media/event_images/YYYY/MM/`.
+`media/event_images/YYYY/MM/`. Los documentos de voluntariado se almacenan
+bajo `private_media/private/volunteer_resources/`, mediante almacenamiento
+sin URL pública y fuera de `MEDIA_ROOT`.
 
 ## Seguridad de configuración
 
@@ -93,7 +104,8 @@ con Django ORM. Las imágenes de evento son opcionales y se almacenan bajo
    definidos.
 2. No permitir que visitantes cambien contenido institucional.
 3. Mantener validación del lado del servidor y no confiar en JavaScript.
-4. No incorporar datos personales hasta definir finalidad, minimización,
-   consentimiento, retención y responsables.
+4. No recopilar datos personales de visitantes sin finalidad, minimización,
+   consentimiento, retención y responsables definidos. Los datos públicos de
+   integrantes solo se muestran con autorización institucional explícita.
 5. Migrar a PostgreSQL mediante `DATABASE_URL` y migraciones, y verificar
    compatibilidad antes del despliegue.

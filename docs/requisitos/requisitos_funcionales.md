@@ -6,12 +6,12 @@
 - Mantener una estructura compartida mediante herencia de plantillas.
 - Navegar entre Inicio, Conócenos, Eventos, Voluntariado, Debate, Preguntas y
   Buscar.
-- Administrar eventos, oportunidades de voluntariado, FAQ y contenido
-  institucional con Django ORM y Admin.
+- Administrar eventos, oportunidades de voluntariado, FAQ, contenido
+  institucional y perfiles del equipo directivo con Django ORM y Admin.
 - Mostrar públicamente solo registros marcados como publicados.
 - Filtrar localmente los enlaces del buscador por categoría.
-- Mantener las rutas públicas en modo lectura; el sitio no solicita datos
-  personales ni recibe inscripciones.
+- Mantener las rutas públicas en modo lectura; el sitio no recopila datos
+  personales de visitantes ni recibe las respuestas del formulario externo.
 - Ofrecer Django Admin en `/admin/`, con autenticación integrada.
 - Aplicar grupos de permisos de contenido y restricciones de publicación.
 
@@ -20,6 +20,8 @@
 - Inicio: lemas, próximo evento, agenda regional, accesos, presentación y
   participación.
 - Conócenos: historia, misión, visión, valores, directiva, perfiles y Manual.
+- Los perfiles directivos publican nombre, cargo, cita, retrato y enlace al
+  usuario de Instagram aportados por FORAJ.
 - Eventos: calendario/listado, actividades y estado.
 - Voluntariado: información, requisitos, inscripción y estado de convocatoria.
 - Debate: temas, publicaciones y participación.

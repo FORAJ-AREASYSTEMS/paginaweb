@@ -1,17 +1,17 @@
 {% load static %}
-<footer class="site-footer">
+<footer class="site-footer" data-section-step>
   <div class="container footer-inner">
     <div class="footer-brand">
       <a class="brand" href="{% url 'site:home' %}" aria-label="FORAJ, volver al inicio">
-        <img class="brand-logo" src="{% static 'brand/foraj-alternativo.svg' %}" alt="FORAJ, de jóvenes">
+        <img class="brand-logo" src="{% static 'brand/foraj/logo-principal.png' %}" alt="FORAJ">
       </a>
       <p class="footer-tagline">De jóvenes para jóvenes. Hablamos el mismo idioma, construimos el mismo futuro.</p>
     </div>
     <ul class="footer-links" aria-label="Información institucional y contacto">
-      <li><span>Redes sociales · Próximamente</span></li>
-      <li><span>Contacto · Próximamente</span></li>
+      <li><a href="https://github.com/FORAJ-AREASYSTEMS/paginaweb" target="_blank" rel="noopener noreferrer">Código en GitHub</a></li>
+      <li><a href="https://www.instagram.com/foraj.ok/" target="_blank" rel="noopener noreferrer">Instagram · Contacto</a></li>
       <li><a href="{% url 'site:about' %}">Información institucional</a></li>
     </ul>
-    <p class="footer-note">Concepto visual inicial, todavía sin logotipo definitivo. Los valores HEX son aproximaciones que deben contrastarse con el Manual institucional.</p>
+    <p class="footer-note">Identidad visual y recursos gráficos proporcionados por FORAJ.</p>
   </div>
 </footer>

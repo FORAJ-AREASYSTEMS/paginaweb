@@ -5,8 +5,10 @@ from django.dispatch import receiver
 CONTENT_MODELS = (
     "event",
     "volunteeropportunity",
+    "volunteerresource",
     "frequentlyaskedquestion",
     "institutionalcontent",
+    "teammember",
 )
 
 ROLE_PERMISSIONS = {

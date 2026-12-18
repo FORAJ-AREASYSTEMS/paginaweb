@@ -63,6 +63,8 @@ db.sqlite3
 db.sqlite3-journal
 staticfiles/
 media/
+private_media/
+private_media/
 
 # Flask stuff:
 instance/

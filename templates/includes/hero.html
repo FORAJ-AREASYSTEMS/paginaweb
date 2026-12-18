@@ -1,20 +1,15 @@
-<section class="hero" aria-labelledby="home-title">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow">FORAJ.</p>
-      <h1 id="home-title">{{ heading_start }} <span>{{ heading_focus }}</span></h1>
-      <p class="hero-lead">Hablamos el mismo idioma, construimos el mismo futuro.</p>
-      <a class="button" href="{% url 'site:about' %}">Conocé FORAJ <span class="arrow" aria-hidden="true">→</span></a>
-      <p class="hero-note">Organización juvenil</p>
-    </div>
-    <div class="hero-art" role="img" aria-label="Ilustración geométrica de voces que dialogan">
-      <div class="hero-art__disc"></div>
-      <span class="hero-art__label hero-art__label--top">Ideas que se encuentran</span>
-      <div class="hero-art__bubble">
-        <span class="hero-art__quote" aria-hidden="true">“ ”</span>
-        <p>Hablamos.<br><strong>Nos escuchamos.</strong></p>
-      </div>
-      <span class="hero-art__label hero-art__label--bottom">Construimos en comunidad</span>
-    </div>
+{% load static %}
+<section class="identity-section identity-section--hero" id="identity-hero" data-section-step aria-labelledby="home-title">
+  <img class="identity-decoration identity-decoration--hero-flower" src="{% static 'brand/foraj/decorations/principal__flor_naranja_esquina.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <img class="identity-decoration identity-decoration--hero-arcs" src="{% static 'brand/foraj/decorations/principal__arcos_beige_esquina.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <img class="identity-decoration identity-decoration--hero-dot" src="{% static 'brand/foraj/decorations/principal__punto_naranja.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <img class="identity-decoration identity-decoration--hero-circle" src="{% static 'brand/foraj/decorations/principal__circulo_durazno_grande.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <div class="identity-content identity-hero__content">
+    <img class="identity-hero__logo" src="{% static 'brand/foraj/logo-tarjeta.png' %}" width="330" height="285" alt="FORAJ" fetchpriority="high">
+    <h1 id="home-title">¿Qué es FORAJ?</h1>
+    <p class="identity-kicker identity-hero__subtitle">Frente de Oratoria y Argumentación Juvenil</p>
+    <p class="identity-hero__tagline">De jóvenes para jóvenes. Hablamos el mismo idioma, construimos el mismo futuro.</p>
+    <a class="button identity-button" href="{% url 'site:about' %}">Conocé FORAJ <span class="arrow" aria-hidden="true">→</span></a>
   </div>
+  <p class="identity-hero__handle">@foraj.ok</p>
 </section>

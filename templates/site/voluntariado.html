@@ -5,7 +5,7 @@
 {% block content %}
 <section class="section">
   <div class="container">
-    {% include "includes/page_heading.html" with eyebrow="Voluntariado" title="Sumate a participar." intro="Estamos preparando la convocatoria y el formulario oficial." %}
+    {% include "includes/page_heading.html" with eyebrow="Voluntariado" title="Sumate a participar." intro="Conocé las oportunidades y accedé a los recursos oficiales para participar." %}
     <div class="volunteer-grid">
       <section class="state-panel" aria-labelledby="volunteer-state">
         <h2 id="volunteer-state">Convocatorias</h2>
@@ -29,7 +29,24 @@
       </section>
       <aside class="form-card">
         <h2>Inscripciones</h2>
-        <p>El sitio no solicita ni almacena datos personales. El formulario se habilitará cuando FORAJ confirme su finalidad, los datos necesarios y el proceso de tratamiento.</p>
+        <p>El formulario se gestiona en una plataforma externa. Antes de enviarlo, revisá qué información solicita y las condiciones de uso del servicio.</p>
+        {% for resource in resources %}
+          {% if resource.resource_type == "registration" and resource.external_url %}
+            <a class="button" href="{{ resource.external_url }}" target="_blank" rel="noopener noreferrer">{{ resource.title }}</a>
+          {% endif %}
+        {% endfor %}
+        {% for resource in resources %}
+          {% if resource.resource_type == "manual" %}
+            <section class="resource-link">
+              <h3>{{ resource.title }}</h3>
+              {% if resource.description %}<p>{{ resource.description }}</p>{% endif %}
+              {% if resource.file %}
+                <a class="button" href="{% url 'site:volunteer_resource_file' resource.slug %}">Descargar Manual de voluntarios (PDF)</a>
+              {% endif %}
+              {% if resource.external_url %}<a href="{{ resource.external_url }}" target="_blank" rel="noopener noreferrer">Abrir carpeta del manual</a>{% endif %}
+            </section>
+          {% endif %}
+        {% endfor %}
         <a class="button" href="{% url 'site:questions' %}">Consultar preguntas</a>
       </aside>
     </div>

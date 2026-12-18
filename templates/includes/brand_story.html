@@ -1,0 +1,65 @@
+{% load static %}
+<section class="identity-section identity-section--who" id="identity-who" data-section-step aria-labelledby="identity-who-title">
+  <img class="identity-decoration identity-decoration--who-circle" src="{% static 'brand/foraj/decorations/quienes__circulo_amarillo_grande.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <img class="identity-decoration identity-decoration--who-dot" src="{% static 'brand/foraj/decorations/quienes__punto_naranja.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <img class="identity-decoration identity-decoration--who-arcs" src="{% static 'brand/foraj/decorations/quienes__arcos_amarillos_grandes.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <div class="identity-content">
+    <p class="identity-kicker">Quiénes somos</p>
+    <h2 id="identity-who-title">Una iniciativa de jóvenes, para jóvenes</h2>
+    <p class="identity-copy">Somos una Organización de la Sociedad Civil socioeducativa y juvenil, en proceso de constituirse como Asociación Civil sin fines de lucro. Una iniciativa ciudadana e independiente, creada por jóvenes para mejorar su comunidad: buscamos impacto educativo y participación democrática, no ganancias.</p>
+    <a class="button identity-button" href="{% url 'site:about' %}">Conocé más <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="identity-section identity-section--origin" id="identity-origin" data-section-step aria-labelledby="identity-origin-title">
+  <img class="identity-decoration identity-decoration--origin-bar" src="{% static 'brand/foraj/decorations/origen__rectangulo_naranja_redondeado.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <img class="identity-decoration identity-decoration--origin-circle" src="{% static 'brand/foraj/decorations/origen__circulo_amarillo_esquina.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <img class="identity-decoration identity-decoration--origin-arcs" src="{% static 'brand/foraj/decorations/origen__arcos_beige_esquina.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <div class="identity-content">
+    <p class="identity-kicker">Nuestro origen</p>
+    <h2 id="identity-origin-title">Nació en una escuela</h2>
+    <p class="identity-copy">Muchos jóvenes no se animan a participar en clase ni en eventos de debate, y su criterio se ve limitado por las redes y la presión social. Un grupo de chicos detectó el problema y decidió tomar acción: crear espacios donde jóvenes líderes ayuden a otros a ampliar su oratoria y fundamentar sus ideas.</p>
+  </div>
+</section>
+
+<section class="identity-section identity-section--mission" id="identity-mission" data-section-step aria-labelledby="identity-mission-title">
+  <img class="identity-decoration identity-decoration--mission-flower" src="{% static 'brand/foraj/decorations/mision__flor_amarilla.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <img class="identity-decoration identity-decoration--mission-circle" src="{% static 'brand/foraj/decorations/mision__circulo_amarillo_claro.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <img class="identity-decoration identity-decoration--mission-dot" src="{% static 'brand/foraj/decorations/mision__punto_durazno.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <img class="identity-decoration identity-decoration--mission-orange-flower" src="{% static 'brand/foraj/decorations/mision__flor_naranja.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <div class="identity-content">
+    <p class="identity-kicker">Misión</p>
+    <h2 id="identity-mission-title">Debatir con respeto</h2>
+    <p class="identity-copy">Organizar espacios de debate donde se incentiven las relaciones estudiantiles sanas, el intercambio entre escuelas y localidades, y la libre expresión en un marco organizado y de respeto mutuo.</p>
+  </div>
+</section>
+
+<section class="identity-section identity-section--objective" id="identity-objective" data-section-step aria-labelledby="identity-objective-title">
+  <img class="identity-decoration identity-decoration--objective-circle" src="{% static 'brand/foraj/decorations/objetivo__circulo_amarillo_claro.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <img class="identity-decoration identity-decoration--objective-dot" src="{% static 'brand/foraj/decorations/objetivo__punto_naranja.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <div class="identity-content">
+    <p class="identity-kicker identity-kicker--on-yellow">Objetivo</p>
+    <h2 id="identity-objective-title">Jóvenes con voz y argumentos</h2>
+    <p class="identity-copy">Promover la participación ciudadana, el intercambio cultural y el desarrollo de habilidades de oratoria y argumentación en jóvenes, mediante actividades socioeducativas y debates interdisciplinarios locales y regionales.</p>
+    <a class="button identity-button" href="{% url 'site:events' %}">Explorá las actividades <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="identity-section identity-section--values" id="identity-values" data-section-step aria-labelledby="identity-values-title">
+  <img class="identity-decoration identity-decoration--values-dot" src="{% static 'brand/foraj/decorations/valores__punto_naranja.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <img class="identity-decoration identity-decoration--values-circle" src="{% static 'brand/foraj/decorations/valores__circulo_durazno_grande.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <div class="identity-content identity-values__content">
+    <p class="identity-kicker identity-kicker--on-yellow">Valores</p>
+    <h2 id="identity-values-title">Ideas que construimos en comunidad</h2>
+    <ul class="identity-values">
+      <li>Integridad, respeto y empatía</li>
+      <li>Responsabilidad individual y colectiva</li>
+      <li>Variedad de pensamiento</li>
+      <li>Democracia</li>
+      <li>Empoderamiento juvenil entre pares</li>
+      <li>Participación ciudadana</li>
+    </ul>
+    <p class="identity-values__closing">Hoy te necesitamos para hacer un cambio.</p>
+    <a class="button identity-button" href="{% url 'site:volunteer' %}">Conocé el voluntariado <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>
