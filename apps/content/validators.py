@@ -27,8 +27,19 @@ MAX_VOLUNTEER_PDF_BYTES = 10 * 1024 * 1024
 
 
 def validate_https_url(value):
-    parsed_url = urlsplit(value)
-    if parsed_url.scheme != "https" or not parsed_url.netloc:
+    try:
+        parsed_url = urlsplit(value)
+        hostname = parsed_url.hostname
+        parsed_url.port
+    except ValueError as error:
+        raise ValidationError("El enlace debe ser una URL HTTPS válida.") from error
+
+    if (
+        parsed_url.scheme != "https"
+        or not hostname
+        or parsed_url.username
+        or parsed_url.password
+    ):
         raise ValidationError("El enlace debe usar HTTPS.")
 
 

@@ -2,11 +2,13 @@
 
 ## Alcance
 
-La app Django `apps.content` mantiene el contenido institucional en SQLite para
-desarrollo. Se usa ORM y migraciones estándar para facilitar PostgreSQL
-posteriormente. No se almacenan datos personales de visitantes; `TeamMember`
-incluye datos públicos de integrantes directivos proporcionados para su
-publicación institucional.
+Las apps Django `apps.content` y `apps.debate` mantienen contenido institucional
+y conversaciones moderadas en SQLite para desarrollo. Se usa ORM y migraciones
+estándar para facilitar PostgreSQL posteriormente. Los formularios de Debate no
+solicitan datos de contacto ni identidad legal; guardan el seudónimo y los
+aportes enviados, que deben moderarse por si alguien incluye datos personales.
+`TeamMember` incluye datos públicos de integrantes directivos proporcionados
+para su publicación institucional.
 
 ## Entidades
 
@@ -17,13 +19,16 @@ VolunteerResource
 FrequentlyAskedQuestion
 InstitutionalContent
 TeamMember
+DebateTopic
+DebatePost
+DebateReport
 ```
 
-Son entidades independientes porque en este alcance no existe una relación
-funcional que requiera clave foránea. No se inventan relaciones entre eventos,
-zonas o publicaciones. `TeamMember` conserva únicamente la información pública
-de los integrantes directivos proporcionada para esta sección; no guarda datos
-de visitantes.
+Los modelos editoriales son independientes porque no hay una relación
+funcional confirmada entre ellos. Debate sí contiene relaciones explícitas
+entre tema, aporte, respuesta y reporte. No se inventan relaciones entre
+eventos, zonas o publicaciones. `TeamMember` conserva únicamente la información
+pública de los integrantes directivos proporcionada para esta sección.
 
 | Modelo | Tabla por defecto | Propósito |
 | --- | --- | --- |
@@ -33,8 +38,21 @@ de visitantes.
 | `FrequentlyAskedQuestion` | `content_frequentlyaskedquestion` | Pregunta, respuesta y categoría |
 | `InstitutionalContent` | `content_institutionalcontent` | Contenido editorial con estado de publicación |
 | `TeamMember` | `content_teammember` | Perfil publicado de integrantes del equipo directivo |
+| `DebateTopic` | `debate_debatetopic` | Consigna temática con estado borrador/abierto/cerrado |
+| `DebatePost` | `debate_debatepost` | Aporte o respuesta, pendiente hasta moderación |
+| `DebateReport` | `debate_debatereport` | Reporte de un aporte publicado, sin datos del reportante |
 
 El detalle de campos y reglas está en [Diccionario de datos](diccionario_datos.md).
+
+La app `apps.debate` agrega `DebateTopic`, `DebatePost` y `DebateReport`.
+El conjunto `apps/debate/data/onu_members.json` es un dataset ODbL versionado,
+no una tabla modificable por visitantes. Consultar también
+`docs/debate/paises_onu.md` para procedencia y licencia.
+
+Django aporta además `User`, `Group`, `Permission`, sesiones y el registro de
+cambios de Django Admin. Django Axes añade tablas de intentos de login que
+contienen datos operativos de seguridad. No se creó perfil personalizado ni
+usuario público.
 
 ## Reglas de publicación
 
@@ -47,8 +65,11 @@ El detalle de campos y reglas está en [Diccionario de datos](diccionario_datos.
   nombres de usuario de Instagram incluidos en el material entregado.
 - Las FAQ solo se muestran si `is_published=True`.
 - El contenido institucional solo se muestra con `publication_status=published`.
-- Las páginas públicas consultan los modelos mediante QuerySets ORM y aceptan
-  únicamente GET/HEAD. No hay endpoints públicos de creación o edición.
+- Los temas solo se muestran en estado abierto o cerrado; los aportes solo son
+  visibles en estado publicado. Aportes y reportes comienzan pendientes.
+- Las páginas públicas usan QuerySets ORM. El resto del sitio acepta GET/HEAD;
+  Debate agrega POST CSRF-protegido para aportar y reportar, sin publicación
+  automática.
 - El contenido creado en Django Admin comienza como no publicado/borrador.
 
 ## Validación y restricciones
@@ -84,6 +105,18 @@ El detalle de campos y reglas está en [Diccionario de datos](diccionario_datos.
 - `0005_teammember` y `0006_seed_team_members`: crean el modelo de perfiles y
   agregan los siete cargos, citas, cuentas de Instagram y rutas de fotografía
   suministrados en `foraj_web.zip`.
+- `0007_remove_institutionalcontent_content_inst_valid_category_and_more`:
+  agrega la categoría institucional `objective`.
+- `0008_seed_official_institutional_content`: publica Historia, Misión,
+  Objetivo general, Valores y Ejes estratégicos transcritos/adaptados del
+  Manual oficial; no inventa una Visión.
+- `debate.0001_initial`: crea temas, aportes y reportes con índices y estados
+  restringidos.
+- `debate.0002_seed_open_topics`: carga dos preguntas iniciales de conversación,
+  sin publicar respuestas de ejemplo.
+- `debate.0003`: cambia las claves foráneas de Debate a `PROTECT` para evitar
+  borrar por cascada discusiones o reportes.
+- `axes.*`: crea y actualiza el almacenamiento de intentos de login.
 - `post_migrate` crea/actualiza los grupos de permisos de contenido.
 
 Comandos:

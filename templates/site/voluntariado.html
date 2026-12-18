@@ -3,52 +3,60 @@
 {% block title %}Voluntariado | FORAJ{% endblock %}
 
 {% block content %}
-<section class="section">
+<section class="section" data-section-step>
   <div class="container">
     {% include "includes/page_heading.html" with eyebrow="Voluntariado" title="Sumate a participar." intro="Conocé las oportunidades y accedé a los recursos oficiales para participar." %}
-    <div class="volunteer-grid">
-      <section class="state-panel" aria-labelledby="volunteer-state">
-        <h2 id="volunteer-state">Convocatorias</h2>
-        {% for opportunity in opportunities %}
-          <article class="detail-card">
-            <span class="status">Inscripción {{ opportunity.get_registration_status_display|lower }}</span>
-            <h3>{{ opportunity.name }}</h3>
-            <p>{{ opportunity.description|linebreaksbr }}</p>
-            <h4>Requisitos</h4>
-            <p>{{ opportunity.requirements|linebreaksbr }}</p>
-          </article>
-        {% empty %}
+
+    <div class="volunteer-content-grid">
+      {% for opportunity in opportunities %}
+        <article class="detail-card volunteer-opportunity">
+          <span class="status">Inscripción {{ opportunity.get_registration_status_display|lower }}</span>
+          <h2>{{ opportunity.name }}</h2>
+          <p>{{ opportunity.description|linebreaksbr }}</p>
+          <h3>Requisitos</h3>
+          <p>{{ opportunity.requirements|linebreaksbr }}</p>
+        </article>
+      {% empty %}
+        <article class="state-panel">
           <span class="status">Estado: por confirmar</span>
+          <h2>Convocatoria en preparación.</h2>
           <p>El período de inscripción todavía no fue confirmado. Actualizaremos el estado cuando la convocatoria esté definida.</p>
           <h3>Requisitos</h3>
           <ul>
             <li>La lista oficial está pendiente de confirmación.</li>
             <li>El tiempo de respuesta se informará al abrir la convocatoria.</li>
           </ul>
-        {% endfor %}
-      </section>
-      <aside class="form-card">
-        <h2>Inscripciones</h2>
-        <p>El formulario se gestiona en una plataforma externa. Antes de enviarlo, revisá qué información solicita y las condiciones de uso del servicio.</p>
-        {% for resource in resources %}
-          {% if resource.resource_type == "registration" and resource.external_url %}
+        </article>
+      {% endfor %}
+
+      {% for resource in resources %}
+        {% if resource.resource_type == "registration" and resource.external_url %}
+          <aside class="form-card volunteer-resource-card">
+            <p class="eyebrow">Formulario de inscripción</p>
+            <h2>{{ resource.title }}</h2>
+            <p>El formulario se gestiona en una plataforma externa. Antes de enviarlo, revisá qué información solicita y las condiciones de uso del servicio.</p>
             <a class="button" href="{{ resource.external_url }}" target="_blank" rel="noopener noreferrer">{{ resource.title }}</a>
-          {% endif %}
-        {% endfor %}
-        {% for resource in resources %}
-          {% if resource.resource_type == "manual" %}
-            <section class="resource-link">
-              <h3>{{ resource.title }}</h3>
-              {% if resource.description %}<p>{{ resource.description }}</p>{% endif %}
-              {% if resource.file %}
-                <a class="button" href="{% url 'site:volunteer_resource_file' resource.slug %}">Descargar Manual de voluntarios (PDF)</a>
-              {% endif %}
-              {% if resource.external_url %}<a href="{{ resource.external_url }}" target="_blank" rel="noopener noreferrer">Abrir carpeta del manual</a>{% endif %}
-            </section>
-          {% endif %}
-        {% endfor %}
-        <a class="button" href="{% url 'site:questions' %}">Consultar preguntas</a>
-      </aside>
+          </aside>
+        {% endif %}
+        {% if resource.resource_type == "manual" %}
+          <aside class="form-card volunteer-resource-card">
+            <p class="eyebrow">Material oficial</p>
+            <h2>{{ resource.title }}</h2>
+            {% if resource.description %}<p>{{ resource.description }}</p>{% endif %}
+            {% if resource.file %}
+              <a class="button" href="{% url 'site:volunteer_resource_file' resource.slug %}">Descargar Manual de voluntarios (PDF)</a>
+            {% endif %}
+            {% if resource.external_url %}<a href="{{ resource.external_url }}" target="_blank" rel="noopener noreferrer">Abrir carpeta del manual</a>{% endif %}
+          </aside>
+        {% endif %}
+      {% endfor %}
+
+      <article class="detail-card volunteer-questions-card">
+        <p class="eyebrow">¿Tenés preguntas?</p>
+        <h2>Encontrá respuestas antes de sumarte.</h2>
+        <p>Consultá la información disponible sobre participación, requisitos y actividades.</p>
+        <a class="button" href="{% url 'site:questions' %}">Consultar preguntas frecuentes</a>
+      </article>
     </div>
   </div>
 </section>

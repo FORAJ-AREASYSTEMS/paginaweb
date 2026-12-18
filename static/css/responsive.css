@@ -22,10 +22,37 @@
 }
 
 @media (max-width: 860px) {
-  .home-presentation [data-section-step]:not([hidden]) {
+  .section-presentation [data-section-step]:not([hidden]) {
+    height: calc(100vh - 76px);
+    height: calc(100svh - 76px);
+    padding-bottom: max(86px, calc(env(safe-area-inset-bottom) + 72px));
+  }
+
+  .home-presentation .identity-section--hero[data-section-step]:not([hidden]) {
     min-height: calc(100vh - 76px);
     min-height: calc(100svh - 76px);
-    padding-bottom: max(86px, calc(env(safe-area-inset-bottom) + 72px));
+  }
+
+  .home-presentation .identity-step-group[data-section-step]:not([hidden]),
+  .home-presentation .home-community-step[data-section-step]:not([hidden]) {
+    min-height: calc(100vh - 76px);
+    min-height: calc(100svh - 76px);
+  }
+
+  .home-presentation .identity-step-group[data-section-step]:not([hidden]),
+  .home-presentation .home-community-step[data-section-step]:not([hidden]) {
+    grid-template-columns: 1fr;
+  }
+
+  .home-presentation .identity-step-group .identity-section {
+    min-height: 0;
+    padding: 38px 20px;
+  }
+
+  .section-presentation main > .section[data-section-step]:not([hidden]),
+  .section-presentation .site-footer[data-section-step]:not([hidden]) {
+    min-height: calc(100vh - 76px);
+    min-height: calc(100svh - 76px);
   }
 
   .section-navigation {
@@ -143,6 +170,16 @@
   .team-grid {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  .about-team-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+
+  .faq-category-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .team-invitation {

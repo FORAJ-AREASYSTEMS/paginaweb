@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ topic.title }} | Debate FORAJ{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/debate.css' %}?v=20261218-1">{% endblock %}
+
+{% block content %}
+<section class="section" data-section-step>
+  <div class="container debate-topic-page">
+    <p class="eyebrow"><a href="{% url 'site:debate' %}">Debate Internacional</a> · {{ topic.get_category_display }}</p>
+    <h1>{{ topic.title }}</h1>
+    <p class="debate-topic-prompt">{{ topic.prompt }}</p>
+    <p class="debate-topic-status">Estado: {{ topic.get_status_display }}</p>
+    <p class="debate-safe-note">Dialogá con respeto y argumentos. No incluyas insultos, acoso, discriminación ni información personal. Cada aporte se revisa antes de publicarse.</p>
+
+    {% if messages %}
+      <div class="debate-messages" role="status">
+        {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+      </div>
+    {% endif %}
+
+    <section class="debate-post-form-card" aria-labelledby="post-form-title">
+      <h2 id="post-form-title">Sumar un aporte</h2>
+      {% if topic.status == "open" %}
+        <form method="post" action="{% url 'site:debate_topic' topic.slug %}" class="debate-post-form">
+          {% csrf_token %}
+          {{ form.website }}
+          {% if not reply_parent_id %}{{ form.non_field_errors }}{% endif %}
+          <div class="field">
+            <label for="{{ form.author_alias.id_for_label }}">{{ form.author_alias.label }}</label>
+            {{ form.author_alias }}
+            {{ form.author_alias.errors }}
+          </div>
+          <div class="field">
+            <label for="{{ form.body.id_for_label }}">{{ form.body.label }}</label>
+            {{ form.body }}
+            {{ form.body.errors }}
+          </div>
+          <p class="form-note">Usá un seudónimo. No solicitamos correo, nombre legal ni otros datos de contacto.</p>
+          <button class="button" type="submit">Enviar para revisión</button>
+        </form>
+      {% else %}
+        <p>Este debate está cerrado y ya no recibe aportes.</p>
+      {% endif %}
+    </section>
+
+    <section class="debate-posts" aria-labelledby="posts-title">
+      <h2 id="posts-title">Aportes publicados</h2>
+      {% if posts %}
+        {% for post in posts %}
+          <article class="debate-post-card">
+            <header><strong>{{ post.author_alias }}</strong><time datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|date:"d/m/Y H:i" }}</time></header>
+            <p>{{ post.body|linebreaksbr }}</p>
+            <details class="debate-post-actions">
+              <summary>Responder o reportar</summary>
+              {% if topic.status == "open" %}
+                <form method="post" action="{% url 'site:debate_topic' topic.slug %}" class="debate-inline-form">
+                  {% csrf_token %}
+                  <input type="hidden" name="parent" value="{{ post.pk }}">
+                  {% if reply_parent_id == post.pk %}
+                    {{ reply_form.non_field_errors }}
+                    <div class="field">
+                      <label for="{{ reply_form.author_alias.id_for_label }}">{{ reply_form.author_alias.label }}</label>
+                      {{ reply_form.author_alias }}
+                      {{ reply_form.author_alias.errors }}
+                    </div>
+                    <div class="field">
+                      <label for="{{ reply_form.body.id_for_label }}">{{ reply_form.body.label }}</label>
+                      {{ reply_form.body }}
+                      {{ reply_form.body.errors }}
+                    </div>
+                  {% else %}
+                    <div class="field">
+                    <label for="reply-alias-{{ post.pk }}">Nombre o seudónimo</label>
+                      <input id="reply-alias-{{ post.pk }}" name="reply-author_alias" maxlength="40" required>
+                  </div>
+                  <div class="field">
+                    <label for="reply-body-{{ post.pk }}">Tu respuesta</label>
+                      <textarea id="reply-body-{{ post.pk }}" name="reply-body" maxlength="2000" rows="3" required></textarea>
+                  </div>
+                {% endif %}
+                  <button class="button button-small" type="submit">Enviar respuesta</button>
+                </form>
+              {% endif %}
+              <form method="post" action="{{ report_url }}" class="debate-inline-form">
+                {% csrf_token %}
+                <input type="hidden" name="post" value="{{ post.pk }}">
+                <div class="field">
+                  <label for="report-reason-{{ post.pk }}">Motivo del reporte</label>
+                  <select id="report-reason-{{ post.pk }}" name="reason" required>
+                    {% for value, label in report_form.fields.reason.choices %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                  </select>
+                </div>
+                <button class="button button--light button-small" type="submit">Reportar aporte</button>
+                {% if report_post_id == post.pk %}{{ report_form.errors }}{% endif %}
+              </form>
+            </details>
+            {% if post.published_replies %}
+              <div class="debate-replies">
+                {% for reply in post.published_replies %}
+                  <article class="debate-reply-card">
+                    <header><strong>{{ reply.author_alias }}</strong><time datetime="{{ reply.created_at|date:'c' }}">{{ reply.created_at|date:"d/m/Y H:i" }}</time></header>
+                    <p>{{ reply.body|linebreaksbr }}</p>
+                  </article>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </article>
+        {% endfor %}
+      {% else %}
+        <p class="debate-notice">Todavía no hay aportes publicados. Podés iniciar la conversación; el equipo los revisará antes de mostrarlos.</p>
+      {% endif %}
+    </section>
+  </div>
+</section>
+{% endblock %}

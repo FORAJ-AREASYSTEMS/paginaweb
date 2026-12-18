@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ country.name_es }} | Países ONU | FORAJ{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/debate.css' %}?v=20261218-1">{% endblock %}
+
+{% block content %}
+<section class="section" data-section-step>
+  <div class="container">
+    <p class="eyebrow"><a href="{% url 'site:debate_countries' %}">Países ONU</a> · {{ country.region_es }}</p>
+    <div class="debate-country-profile">
+      <img class="debate-flag debate-flag-large" src="{% static country.flag_path %}" alt="Bandera de {{ country.name_es }}" width="96" height="72">
+      <div>
+        <p class="eyebrow">Estado miembro de las Naciones Unidas</p>
+        <h1>{{ country.name_es }}</h1>
+        <p>{{ country.official_name_es }}</p>
+        <p>Integra los 193 Estados miembros de la ONU. Esta ficha resume datos geográficos disponibles y no representa una posición institucional de FORAJ.</p>
+      </div>
+    </div>
+
+    <dl class="debate-facts-grid">
+      <div><dt>Capital</dt><dd>{{ country.capital|default:"No disponible en la fuente" }}</dd></div>
+      <div><dt>Región</dt><dd>{{ country.region_es }}{% if country.subregion_es %} · {{ country.subregion_es }}{% endif %}</dd></div>
+      <div><dt>Idiomas registrados</dt><dd>{{ country.languages_text|default:"No disponible en la fuente" }}</dd></div>
+      <div><dt>Moneda</dt><dd>{{ country.currencies_text|default:"No disponible en la fuente" }}</dd></div>
+      <div><dt>Superficie</dt><dd>{% if country.area_km2 %}{{ country.area_km2|floatformat:0 }} km²{% else %}No disponible en la fuente{% endif %}</dd></div>
+      <div><dt>Coordenadas</dt><dd>{% if country.coordinates %}{{ country.coordinates|join:", " }}{% else %}No disponibles en la fuente{% endif %}</dd></div>
+      <div><dt>Países limítrofes</dt><dd>{{ country.borders_text|default:"Sin fronteras terrestres o dato no disponible" }}</dd></div>
+    </dl>
+    <p class="debate-source-note">Los idiomas corresponden a los registrados por la fuente de datos; no necesariamente indican estatus jurídico oficial.</p>
+
+    <div class="debate-country-news">
+      <div class="debate-section-heading">
+        <div><p class="eyebrow">Fuentes periodísticas</p><h2>Noticias de medios de {{ country.name_es }}</h2></div>
+        <a href="{% url 'site:debate_news' %}?country={{ country.code }}">Ver más noticias <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="debate-source-note">GDELT informa el país de origen del medio; no confirma que la noticia trate sobre este país.</p>
+      {% if news_error %}
+        <p class="debate-notice" role="status">No se pudieron consultar noticias ahora.</p>
+      {% elif articles %}
+        {% if news_stale %}<p class="debate-notice" role="status">El proveedor limita consultas; estos son los últimos titulares guardados y no necesariamente están actualizados.</p>{% endif %}
+        <ul class="debate-news-list">
+          {% for article in articles %}
+            <li class="debate-news-item">
+              <p class="debate-news-meta">{{ article.domain }}</p>
+              <a class="debate-news-title" href="{{ article.url }}" target="_blank" rel="noopener noreferrer">{{ article.title }}</a>
+              <time datetime="{{ article.published_at|date:'c' }}">{{ article.published_at|date:"d/m/Y H:i" }}</time>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="debate-notice">No se encontraron titulares de medios de este país en la consulta más reciente.</p>
+      {% endif %}
+    </div>
+    <p class="debate-source-note">Fuente de datos: mledoze/countries, ODbL 1.0. La información puede estar incompleta o desactualizada; consultá fuentes oficiales para decisiones importantes.</p>
+  </div>
+</section>
+{% endblock %}

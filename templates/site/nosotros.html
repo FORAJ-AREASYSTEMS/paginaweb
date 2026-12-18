@@ -4,95 +4,85 @@
 {% block title %}Conócenos | FORAJ{% endblock %}
 
 {% block content %}
-<section class="section">
+<section class="section" data-section-step>
   <div class="container">
-    {% include "includes/page_heading.html" with eyebrow="Nosotros" title="Una organización joven para dialogar y construir." intro="Estamos reuniendo la información institucional aprobada para compartir la historia y el propósito de FORAJ." %}
-    <div class="detail-grid">
-      {% for item in institutional_content %}
-        <article class="detail-card">
-          <p class="eyebrow">{{ item.get_category_display }}</p>
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.description|linebreaksbr }}</p>
-        </article>
+    {% include "includes/page_heading.html" with eyebrow="Nosotros" title="Una organización joven para dialogar y construir." intro="Conocé la historia, la misión, los objetivos y los valores que guían a FORAJ." %}
+    <div class="institutional-content-grid">
+      {% for item in institutional_content|slice:":3" %}
+        {% include "includes/institutional_card.html" with item=item %}
       {% empty %}
-        <article class="detail-card">
-          <h3>Historia</h3>
+        <article class="detail-card institutional-step-card">
+          <h2>Una organización de jóvenes</h2>
           <p>La reseña institucional se incorporará cuando el equipo confirme el texto.</p>
         </article>
-        <article class="detail-card">
-          <h3>Misión</h3>
+        <article class="detail-card institutional-step-card">
+          <h2>La misión de FORAJ</h2>
           <p>Texto oficial pendiente de revisión con el Manual institucional.</p>
         </article>
-        <article class="detail-card">
-          <h3>Visión</h3>
-          <p>Texto oficial pendiente de revisión con el Manual institucional.</p>
-        </article>
-        <article class="detail-card">
-          <h3>Valores</h3>
+        <article class="detail-card institutional-step-card">
+          <h2>Lo que nos guía</h2>
           <p>Se publicarán los valores institucionales confirmados por FORAJ.</p>
-        </article>
-        <article class="detail-card">
-          <h3>Comisión directiva</h3>
-          <p>Conocé los roles y perfiles del equipo directivo en la sección siguiente.</p>
-        </article>
-        <article class="detail-card">
-          <h3>Equipo y voluntariado</h3>
-          <p>El equipo comparte sus experiencias, responsabilidades y perfiles de Instagram.</p>
         </article>
       {% endfor %}
     </div>
-    <section class="team-section" aria-labelledby="team-heading">
+  </div>
+</section>
+
+{% if institutional_content|length > 3 or not has_vision %}
+  <section class="section" data-section-step>
+    <div class="container">
+      <header class="section-heading">
+        <p class="eyebrow">Identidad institucional</p>
+        <h2>Principios y ejes estratégicos</h2>
+      </header>
+      <div class="institutional-content-grid">
+        {% for item in institutional_content|slice:"3:" %}
+          {% include "includes/institutional_card.html" with item=item %}
+        {% endfor %}
+
+        {% if not has_vision %}
+          <article class="detail-card institutional-step-card">
+            <h2>Visión institucional</h2>
+            <p>La visión institucional queda pendiente de confirmación oficial.</p>
+          </article>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% for member_group in team_member_groups %}
+  <section class="section" data-section-step>
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Conocé a quienes impulsan FORAJ</p>
+        <h2{% if forloop.first %} id="team-heading"{% endif %}>Equipo directivo</h2>
+        {% if forloop.first %}
+          <p>Sus propias palabras sobre el trabajo y las ideas que construyen en FORAJ.</p>
+        {% endif %}
+      </div>
+      <div class="team-grid about-team-grid">
+        {% for member in member_group %}
+          {% include "includes/team_member_card.html" with member=member %}
+        {% endfor %}
+      </div>
+      {% if forloop.last %}
+        {% include "includes/team_resources.html" %}
+      {% endif %}
+    </div>
+  </section>
+{% empty %}
+  <section class="section" data-section-step>
+    <div class="container">
       <div class="section-heading">
         <p class="eyebrow">Conocé a quienes impulsan FORAJ</p>
         <h2 id="team-heading">Equipo directivo</h2>
-        <p>Sus propias palabras sobre el trabajo y las ideas que construyen en FORAJ.</p>
       </div>
-      <div class="team-grid">
-        {% for member in team_members %}
-          <article class="team-card">
-            <header class="team-card__header">
-              <img
-                class="team-card__photo"
-                src="{% static member.photo_path %}"
-                alt="Retrato de {{ member.name }}"
-                width="112"
-                height="112"
-                loading="lazy"
-              >
-              <div>
-                <h3 class="team-card__name">
-                  {{ member.name }}{% if member.nickname %} “{{ member.nickname }}”{% endif %}
-                </h3>
-                <p class="team-card__role">{{ member.role }}</p>
-              </div>
-            </header>
-            <blockquote class="team-card__quote">
-              <p>{{ member.quote|linebreaksbr }}</p>
-            </blockquote>
-            <a
-              class="team-card__instagram"
-              href="https://www.instagram.com/{{ member.instagram_handle }}/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram de {{ member.name }}: @{{ member.instagram_handle }}"
-            >@{{ member.instagram_handle }}</a>
-          </article>
-        {% empty %}
-          <p>Los perfiles del equipo directivo se publicarán cuando estén cargados.</p>
-        {% endfor %}
-      </div>
-    </section>
-    <aside class="team-invitation">
-      <div>
-        <p class="eyebrow">Comisiones FORAJ</p>
-        <h3>Te esperamos en alguna de estas comisiones.</h3>
-      </div>
-      <a href="https://www.instagram.com/foraj.ok/" target="_blank" rel="noopener noreferrer">@foraj.ok</a>
-    </aside>
-    <div class="calendar-note">
-      <strong>Manual de voluntariado</strong>
-      <a href="{% url 'site:volunteer' %}">Conocé el manual y cómo sumarte al equipo.</a>
+      <article class="detail-card institutional-step-card">
+        <p>Los perfiles del equipo directivo se publicarán cuando estén cargados.</p>
+      </article>
+      {% include "includes/team_resources.html" %}
     </div>
-  </div>
-</section>
+  </section>
+{% endfor %}
 {% endblock %}

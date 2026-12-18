@@ -1,10 +1,14 @@
 # Diccionario de datos
 
-Los nombres físicos usan el prefijo Django `content_`. Los campos no indicados
-como opcionales son obligatorios. Los perfiles de `TeamMember` contienen
+Los modelos institucionales usan el prefijo Django `content_`; los modelos de
+participación usan `debate_`. Django también mantiene sus tablas de usuarios,
+grupos, permisos, sesiones y acciones administrativas. Django Axes registra
+intentos de autenticación para limitar abuso. Los campos no indicados como
+opcionales son obligatorios. Los perfiles de `TeamMember` contienen
 nombres, cargos, citas, fotos y cuentas públicas de Instagram de integrantes
-directivos autorizados para esta sección; no se recopilan datos personales de
-visitantes.
+directivos autorizados para esta sección. Los modelos de Debate no guardan
+correo, nombre legal ni IP de participantes, pero sí el seudónimo y los textos
+enviados; deben revisarse por si contienen información personal.
 
 ## `content_event` — `Event`
 
@@ -79,11 +83,16 @@ visitantes ni preguntas personales.
 | `id` | BigAutoField | Clave primaria |
 | `title` | CharField(180) | Obligatorio |
 | `description` | TextField | Obligatorio; máximo 20.000 caracteres |
-| `category` | CharField(12) | Historia, misión, visión, valores, directiva, Manual u otro; CHECK |
+| `category` | CharField(12) | Historia, misión, objetivo, visión, valores, directiva, Manual u otro; CHECK |
 | `publication_status` | CharField(9) | `draft` o `published`; CHECK; por defecto `draft` |
 | `updated_at` | DateTimeField | Se actualiza al guardar |
 
 Índice: (`publication_status`, `category`).
+
+La migración `0008_seed_official_institutional_content` carga desde el Manual
+aprobado Historia, Misión, Objetivo general, Valores y Ejes estratégicos. No
+define Visión porque el documento no aporta una declaración identificada como
+tal.
 
 ## `content_teammember` — `TeamMember`
 
@@ -102,3 +111,67 @@ visitantes ni preguntas personales.
 La migración inicial carga los siete perfiles publicados confirmados por FORAJ.
 Los retratos se sirven desde `static/brand/foraj/team/`; el usuario de
 Instagram se enlaza bajo el dominio fijo `instagram.com`.
+
+## `debate_debatetopic` — `DebateTopic`
+
+| Campo | Tipo | Regla |
+| --- | --- | --- |
+| `id` | BigAutoField | Clave primaria |
+| `title` | CharField(180) | Título del tema |
+| `slug` | SlugField(180) | Identificador único de URL |
+| `prompt` | TextField | Pregunta abierta; máximo 2.000 caracteres |
+| `category` | CharField(24) | Categoría temática; CHECK |
+| `status` | CharField(6) | `draft`, `open` o `closed`; CHECK |
+| `created_at` | DateTimeField | Fecha de creación |
+| `published_at` | DateTimeField | Opcional; fecha de publicación |
+
+El público solo accede a temas abiertos o cerrados; solo los temas abiertos
+aceptan aportes. Editores institucionales pueden administrar temas desde Admin.
+
+## `debate_debatepost` — `DebatePost`
+
+| Campo | Tipo | Regla |
+| --- | --- | --- |
+| `id` | BigAutoField | Clave primaria |
+| `topic` | ForeignKey | Tema correspondiente; `PROTECT`, no se borra un tema con aportes |
+| `parent` | ForeignKey(self) | Opcional; respuesta a una intervención raíz; `PROTECT` |
+| `author_alias` | CharField(40) | Seudónimo requerido; no es una identidad verificada |
+| `body` | TextField | Aporte; máximo 2.000 caracteres |
+| `status` | CharField(9) | `pending`, `published` o `rejected`; CHECK |
+| `created_at` | DateTimeField | Fecha de creación |
+| `updated_at` | DateTimeField | Se actualiza al guardar |
+
+Las publicaciones anónimas empiezan como `pending`. Solo personal Moderador
+puede cambiar su estado en Admin. La validación del modelo limita respuestas al
+mismo tema y un solo nivel. Índice: (`topic`, `status`, `created_at`).
+
+## `debate_debatereport` — `DebateReport`
+
+| Campo | Tipo | Regla |
+| --- | --- | --- |
+| `id` | BigAutoField | Clave primaria |
+| `post` | ForeignKey | Aporte reportado; `PROTECT`, preserva reportes |
+| `reason` | CharField(20) | Motivo predefinido; CHECK |
+| `status` | CharField(9) | `open`, `reviewed` o `dismissed`; CHECK |
+| `created_at` | DateTimeField | Fecha de envío |
+| `reviewed_at` | DateTimeField | Opcional; fecha de revisión |
+
+No registra cuenta, nombre, correo, IP ni texto libre del reportante. Índice:
+(`status`, `created_at`).
+
+## Tablas de autenticación y control de abuso
+
+Django usa el modelo `AUTH_USER_MODEL` nativo, con credenciales, estado y
+permisos estándar. Las tablas `auth_group`, `auth_permission` y sus tablas de
+unión administran roles; `django_admin_log` registra operaciones de Admin.
+Django Axes registra fallos necesarios para el límite temporal por IP. Esta
+información no es contenido de Debate y su acceso/retención debe restringirse.
+No se declara un modelo de perfil o de participantes.
+
+## Dataset local de países ONU
+
+`apps/debate/data/onu_members.json` es un archivo de datos, no una tabla ORM.
+Contiene 193 Estados miembros y conserva atribución y licencia ODbL 1.0; los
+observadores no se agregan como miembros. Consultar
+`docs/debate/paises_onu.md` para los campos, fuentes y procedimiento de
+actualización.

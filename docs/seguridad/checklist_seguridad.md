@@ -15,7 +15,8 @@
       `unsafe-inline`, `unsafe-eval` ni comodines.
 - [ ] Ejecutar `collectstatic`; servir `media/` desde almacenamiento aislado,
       sin ejecución y con límite de carga en proxy de 6 MiB o menor.
-- [ ] Configurar rate limiting para `/admin/login/` en el proxy/WAF.
+- [ ] Verificar el bloqueo de Django Axes para `/admin/login/` y configurar
+      rate limiting adicional en el proxy/WAF.
 - [ ] Crear usuarios staff individualizados y asignar grupo de mínimo
       privilegio; no compartir cuentas.
 - [ ] Preparar copia de SQLite/medios y comprobar restauración en entorno de
@@ -29,7 +30,7 @@
 python manage.py check
 python manage.py makemigrations --check --dry-run
 python manage.py migrate --check
-python manage.py test apps.content apps.site
+python manage.py test apps.content apps.debate apps.security apps.site
 python manage.py check --deploy
 python -m pip check
 .\.venv\Scripts\pip-audit.exe -r requirements.txt
@@ -40,15 +41,12 @@ por defecto de desarrollo no es válida para despliegue y generará advertencias
 Configurar variables temporales de producción en el entorno de la consola antes
 de ejecutarlo.
 
-En la comprobación realizada con `DEBUG=false`, hosts y clave temporales y un
-año de HSTS, solo quedaron W005 y W021 porque no se activaron inclusión de
-subdominios ni preload. Se dejan pendientes a propósito. Si HSTS está en cero,
-W004 también es esperado; no habilitar HSTS hasta que HTTPS esté probado.
+En la comprobación realizada el 18/12/2026 con `DEBUG=false`, hosts y clave
+aleatorios temporales, HTTPS redirect y cookies Secure, quedó W004 porque HSTS
+está en cero intencionalmente. No se conoce aún el dominio/TLS de producción.
 
 ## Advertencias HSTS esperadas
 
-Con HSTS habilitado pero sin `SECURE_HSTS_INCLUDE_SUBDOMAINS` ni
-`SECURE_HSTS_PRELOAD`, Django puede señalar W005/W021. Se dejan intencionalmente
-sin activar: ambos requieren confirmar la disponibilidad HTTPS de todos los
-subdominios y revisar el compromiso de preload. No silenciar estos checks a
-ciegas.
+Al habilitar HSTS, revisar los avisos W005/W021 sobre subdominios/preload.
+Solo corregirlos tras verificar DNS, TLS y el compromiso operacional; no
+silenciar checks a ciegas.

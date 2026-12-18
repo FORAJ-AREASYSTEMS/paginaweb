@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Debate Internacional | FORAJ{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/debate.css' %}?v=20261218-1">{% endblock %}
+
+{% block content %}
+<section class="section" data-section-step>
+  <div class="container">
+    {% include "includes/page_heading.html" with eyebrow="Debate · FORAJ" title="Debate Internacional" intro="Comprender el mundo, expresar ideas y construir el futuro." %}
+
+    <div class="debate-intro-panel">
+      <div>
+        <p class="eyebrow">Diálogo, diplomacia y participación juvenil</p>
+        <h2>Una mirada abierta al mundo.</h2>
+        <p>Informate desde las fuentes, explorá los países y compartí argumentos con respeto. Las noticias se enlazan a sus medios originales; FORAJ no publica artículos ni imágenes de terceros.</p>
+      </div>
+      <div class="debate-quick-links" aria-label="Explorar Debate Internacional">
+        <a class="button" href="{% url 'site:debate_news' %}">Ver noticias</a>
+        <a class="button button--light" href="{% url 'site:debate_countries' %}">Explorar países</a>
+      </div>
+    </div>
+
+    <div class="debate-overview-grid">
+      <section class="debate-overview-block">
+        <div class="debate-section-heading">
+          <div>
+            <p class="eyebrow">Actualidad</p>
+            <h2>Noticias internacionales</h2>
+          </div>
+          <a href="{% url 'site:debate_news' %}">Todas las noticias <span aria-hidden="true">→</span></a>
+        </div>
+        {% if news.news_error %}
+          <p class="debate-notice" role="status">No se pudo consultar el servicio de noticias ahora. Probá de nuevo más tarde.</p>
+        {% elif news.articles %}
+          {% if news.news_stale %}<p class="debate-notice" role="status">El proveedor está limitando consultas; mostramos los últimos titulares guardados. Se indica cuándo se actualizaron por última vez.</p>{% endif %}
+          <ul class="debate-news-list">
+            {% for article in news.articles|slice:":3" %}
+              <li class="debate-news-item">
+                <p class="debate-news-meta">{{ article.domain }}{% if article.source_country_name %} · Medio de {{ article.source_country_name }}{% endif %}</p>
+                <a class="debate-news-title" href="{{ article.url }}" target="_blank" rel="noopener noreferrer">{{ article.title }}</a>
+                <time datetime="{{ article.published_at|date:'c' }}">{{ article.published_at|date:"d/m/Y H:i" }}</time>
+              </li>
+            {% endfor %}
+          </ul>
+          <p class="debate-source-note">Titulares y metadatos de GDELT; sin resúmenes ni imágenes. Abrí el medio original para leer la cobertura.</p>
+          {% if news.news_updated_at %}<p class="debate-updated">Última consulta: {{ news.news_updated_at|date:"d/m/Y H:i" }}</p>{% endif %}
+        {% else %}
+          <p class="debate-notice">El servicio no devolvió noticias para esta consulta. No se muestran contenidos de ejemplo.</p>
+        {% endif %}
+      </section>
+
+      <section class="debate-overview-block">
+        <div class="debate-section-heading">
+          <div>
+            <p class="eyebrow">Conversación</p>
+            <h2>Debates abiertos</h2>
+          </div>
+        </div>
+        {% if topics %}
+          <ul class="debate-topic-list">
+            {% for topic in topics %}
+              <li>
+                <a href="{% url 'site:debate_topic' topic.slug %}">{{ topic.title }}</a>
+                <span>{{ topic.get_category_display }} · {{ topic.get_status_display }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="debate-notice">Todavía no hay temas publicados. El equipo los habilitará desde el panel de moderación.</p>
+        {% endif %}
+        <p class="debate-safe-note">Los aportes quedan pendientes de revisión antes de mostrarse. No incluyas datos personales.</p>
+      </section>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -8,44 +8,70 @@
 {% include "includes/hero.html" %}
 {% include "includes/brand_story.html" %}
 
-<section class="section" id="home-upcoming" data-section-step aria-labelledby="upcoming-title">
-  <div class="container">
-    <header class="section-heading">
-      <p class="eyebrow">Agenda FORAJ</p>
-      <h2 id="upcoming-title">Próximamente</h2>
-      {% if next_event %}
-        <p class="section-intro">Próxima actividad confirmada.</p>
-      {% else %}
-        <p class="section-intro">Estamos preparando nuevas actividades.</p>
-      {% endif %}
-    </header>
-    <div class="event-grid">
-      {% if next_event %}
-        <article class="event-card event-card--highlight">
-          <span class="status">{{ next_event.get_status_display }}</span>
-          <h3>{{ next_event.name }}</h3>
-          <p>{{ next_event.description|linebreaksbr }}</p>
-          <p><time datetime="{{ next_event.event_date|date:'c' }}">{{ next_event.event_date|date:"j F Y, H:i" }}</time> · {{ next_event.location }}</p>
+<div class="home-community-step" data-section-step role="group" aria-label="Agenda y participación">
+  <section class="section" id="home-upcoming" aria-labelledby="upcoming-title">
+    <div class="container">
+      <header class="section-heading">
+        <p class="eyebrow">Agenda FORAJ</p>
+        <h2 id="upcoming-title">Próximamente</h2>
+        {% if next_event %}
+          <p class="section-intro">Próxima actividad confirmada.</p>
+        {% else %}
+          <p class="section-intro">Estamos preparando nuevas actividades.</p>
+        {% endif %}
+      </header>
+      <div class="event-grid">
+        {% if next_event %}
+          <article class="event-card event-card--highlight">
+            <span class="status">{{ next_event.get_status_display }}</span>
+            <h3>{{ next_event.name }}</h3>
+            <p>{{ next_event.description|linebreaksbr }}</p>
+            <p><time datetime="{{ next_event.event_date|date:'c' }}">{{ next_event.event_date|date:"j F Y, H:i" }}</time> · {{ next_event.location }}</p>
+          </article>
+        {% else %}
+          <article class="event-card event-card--highlight">
+            <span class="status">Próximamente</span>
+            <h3>Próximo evento</h3>
+            <p>En breve compartiremos la fecha y los detalles confirmados.</p>
+          </article>
+        {% endif %}
+        <article class="event-card">
+          <span class="status">Novedades por zona</span>
+          <h3>Actividades regionales</h3>
+          <p>Las propuestas de cada región se publicarán cuando estén confirmadas.</p>
         </article>
-      {% else %}
-        <article class="event-card event-card--highlight">
-          <span class="status">Próximamente</span>
-          <h3>Próximo evento</h3>
-          <p>En breve compartiremos la fecha y los detalles confirmados.</p>
+      </div>
+      <div class="calendar-note">
+        <strong>Calendario y actividades</strong>
+        <span>El cronograma se encuentra en preparación.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="home-participation" aria-labelledby="participation-title">
+    <div class="container">
+      <header class="section-heading">
+        <p class="eyebrow">Participación</p>
+        <h2 id="participation-title">Ideas que se construyen en comunidad.</h2>
+        <p class="section-intro">Estamos preparando espacios para sumarte y compartir ideas con otras personas jóvenes.</p>
+      </header>
+      <div class="detail-grid">
+        <article class="detail-card">
+          <h3>Voluntariado</h3>
+          <p>La información de inscripción se publicará cuando la convocatoria esté confirmada.</p>
         </article>
-      {% endif %}
-      <article class="event-card">
-        <span class="status">Novedades por zona</span>
-        <h3>Actividades regionales</h3>
-        <p>Las propuestas de cada región se publicarán cuando estén confirmadas.</p>
-      </article>
+        <article class="detail-card">
+          <h3>Debate</h3>
+          <p>El espacio de participación se habilitará cuando estén definidas sus reglas.</p>
+        </article>
+        <article class="detail-card">
+          <h3>Preguntas</h3>
+          <p>Las respuestas y el canal de contacto se actualizarán con información oficial.</p>
+        </article>
+      </div>
     </div>
-    <div class="calendar-note">
-      <strong>Calendario y actividades</strong>
-      <span>El cronograma se encuentra en preparación.</span>
-    </div>
-  </div>
-</section>
+  </section>
+</div>
 
 <section class="section section--soft" id="home-explore" data-section-step aria-labelledby="explore-title">
   <div class="container">
@@ -93,33 +119,4 @@
     </div>
   </div>
 </section>
-
-<section class="section section--soft" id="home-participation" data-section-step aria-labelledby="participation-title">
-  <div class="container">
-    <header class="section-heading">
-      <p class="eyebrow">Participación</p>
-      <h2 id="participation-title">Ideas que se construyen en comunidad.</h2>
-      <p class="section-intro">Estamos preparando espacios para sumarte y compartir ideas con otras personas jóvenes.</p>
-    </header>
-    <div class="detail-grid">
-      <article class="detail-card">
-        <h3>Voluntariado</h3>
-        <p>La información de inscripción se publicará cuando la convocatoria esté confirmada.</p>
-      </article>
-      <article class="detail-card">
-        <h3>Debate</h3>
-        <p>El espacio de participación se habilitará cuando estén definidas sus reglas.</p>
-      </article>
-      <article class="detail-card">
-        <h3>Preguntas</h3>
-        <p>Las respuestas y el canal de contacto se actualizarán con información oficial.</p>
-      </article>
-    </div>
-  </div>
-</section>
-{% include "includes/section_navigation.html" %}
-{% endblock %}
-
-{% block extra_js %}
-<script src="{% static 'js/section_navigation.js' %}" defer></script>
 {% endblock %}

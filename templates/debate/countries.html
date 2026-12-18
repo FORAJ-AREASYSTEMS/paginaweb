@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Países miembros de la ONU | FORAJ{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/debate.css' %}?v=20261218-1">{% endblock %}
+
+{% block content %}
+<section class="section" data-section-step>
+  <div class="container">
+    {% include "includes/page_heading.html" with eyebrow="Debate Internacional" title="Explorador de países" intro="Los 193 Estados miembros de las Naciones Unidas, ordenados alfabéticamente." %}
+
+    <form class="debate-filter-form debate-country-filter" method="get" action="{% url 'site:debate_countries' %}">
+      <div class="field">
+        <label for="{{ form.q.id_for_label }}">{{ form.q.label }}</label>
+        {{ form.q }}
+      </div>
+      <div class="field">
+        <label for="{{ form.region.id_for_label }}">{{ form.region.label }}</label>
+        {{ form.region }}
+      </div>
+      <button class="button" type="submit">Buscar países</button>
+      <a class="button button--light" href="{% url 'site:debate_countries' %}">Limpiar</a>
+    </form>
+
+    <p class="debate-result-count">{{ countries|length }} de {{ total_countries|default:"193" }} países</p>
+    {% if countries %}
+      <div class="debate-country-grid">
+        {% for country in countries %}
+          <a class="debate-country-card" href="{% url 'site:debate_country' country.code %}">
+            <img class="debate-flag" src="{% static country.flag_path %}" alt="Bandera de {{ country.name_es }}" width="32" height="24">
+            <span>{{ country.name_es }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="debate-notice">No hay países que coincidan con la búsqueda.</p>
+    {% endif %}
+    <p class="debate-source-note">Datos de países: mledoze/countries (ODbL 1.0), filtrados por membresía y cotejados con la lista oficial de la ONU. La Santa Sede y el Estado de Palestina, observadores, no se incluyen entre los 193 miembros.</p>
+  </div>
+</section>
+{% endblock %}

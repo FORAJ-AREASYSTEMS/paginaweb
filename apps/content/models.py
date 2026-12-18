@@ -179,6 +179,7 @@ class InstitutionalContent(models.Model):
     class Category(models.TextChoices):
         HISTORY = "history", "Historia"
         MISSION = "mission", "Misión"
+        OBJECTIVE = "objective", "Objetivo general"
         VISION = "vision", "Visión"
         VALUES = "values", "Valores"
         BOARD = "board", "Comisión directiva"
@@ -213,6 +214,7 @@ class InstitutionalContent(models.Model):
                     category__in=(
                         "history",
                         "mission",
+                        "objective",
                         "vision",
                         "values",
                         "board",

@@ -59,12 +59,14 @@ cover/
 # Django stuff:
 *.log
 local_settings.py
-db.sqlite3
-db.sqlite3-journal
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
 staticfiles/
 media/
 private_media/
-private_media/
+postgresql-19.0-4-windows-x64-binaries/
 
 # Flask stuff:
 instance/

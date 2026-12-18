@@ -1589,3 +1589,762 @@ Futuras etapas sugeridas:
 
 Jornada cerrada. Los puntos anteriores quedan como recomendaciones, no como
 funcionalidades implementadas en esta sesión.
+
+31. NUEVA JORNADA — CONTENIDO INSTITUCIONAL DEL MANUAL
+
+Fecha y hora: 2026-12-18 12:23:11.511 (UTC-03:00)
+Solicitud: retomar los pendientes anotados al cierre anterior.
+
+31.1. Contenido oficial incorporado en Conócenos
+
+- Se revisaron localmente las páginas 4, 6 y 7 del Manual oficial aprobado y
+  se incorporaron al contenido institucional de la base: Historia, Misión,
+  Objetivo general, Valores y Ejes estratégicos.
+- Se añadió la categoría `objective` al modelo institucional con su migración
+  (`0007_remove_institutionalcontent_content_inst_valid_category_and_more`).
+- La migración `0008_seed_official_institutional_content` carga esos cinco
+  registros como publicados en una base nueva sin sobrescribir entradas
+  existentes con los mismos títulos y categorías.
+- Conócenos muestra el contenido mediante las tarjetas institucionales. Se
+  mantiene Visión como pendiente porque el Manual no aporta una declaración
+  identificada como visión; no se inventó texto.
+- El valor escrito con errores tipográficos en el documento se normalizó como
+  “Diversidad de pensamiento”. Se excluyó la descripción del estado legal de
+  la organización para no presentar una condición que podría haber cambiado.
+- Se actualizaron modelo de datos, diccionario, instalación y documentación
+  UI/UX para reflejar el contenido realmente disponible.
+
+31.2. Revisión de fotografías y pendientes bloqueados
+
+- Se revisaron las tres variantes de foto de las siete personas dentro de
+  `foraj_web.zip`. Las versiones circulares miden 214–226 px; las versiones
+  con marco miden 240–252 px, pero incorporan fondos/decoración y no son
+  mejores retratos limpios para las tarjetas existentes.
+- Se conservaron las versiones circulares ya integradas. El ZIP no contiene
+  originales fotográficos de alta resolución; para esa mejora todavía hace
+  falta que FORAJ los proporcione.
+
+31.3. Verificaciones
+
+- `manage.py makemigrations --check --dry-run`: sin cambios pendientes.
+- `manage.py migrate --check`: todas las migraciones aplicadas.
+- `manage.py check`: sin problemas.
+- `manage.py test apps.content apps.site`: 29 pruebas correctas.
+- La ruta local de Conócenos responde 200, muestra los cinco contenidos
+  institucionales y los siete perfiles, y mantiene explícitamente pendiente
+  la Visión.
+- `git diff --check`: correcto.
+- Se instaló temporalmente `pypdf` solo para inspeccionar el PDF local y se
+  desinstaló al terminar; no se alteró `requirements.txt`.
+
+32. NAVEGACIÓN POR PASOS EN TODOS LOS APARTADOS Y SERVIDOR LOCAL
+
+Fecha y hora: 2026-12-18 12:31:20.464 (UTC-03:00)
+Solicitud: dejar la web disponible para revisión local y mostrar un apartado
+por vez en todas las páginas, con controles para avanzar y retroceder.
+
+32.1. Navegación compartida
+
+- Se incorporó al diseño base la clase global `section-presentation`, los
+  controles de navegación por secciones y el script común
+  `static/js/section_navigation.js`.
+- La navegación secuencial se aplica a Inicio, Conócenos, Eventos,
+  Voluntariado, Debate, Preguntas frecuentes y Buscar. Cada bloque señalado
+  como paso se muestra individualmente; los botones anterior y siguiente se
+  desactivan en los extremos y el estado accesible anuncia el número y título
+  del paso activo.
+- El pie institucional forma parte del recorrido para que los enlaces de
+  contacto sigan siendo alcanzables sin una página larga. Los enlaces entre
+  páginas permanecen disponibles desde la navegación principal y el contenido.
+- En Buscar, el formulario y sus resultados permanecen juntos en un mismo
+  paso para no interferir con el filtrado dinámico de categorías.
+- Se conservó el desplazamiento interno del paso activo cuando su contenido
+  supera la altura disponible; el resto de apartados no se recorre con la
+  rueda. Se añadieron ajustes responsive para escritorio y móvil, incluidos
+  controles táctiles y espacio inferior para no tapar el contenido.
+- Se documentó la interacción en `docs/diseno/diseno_ui_ux.md` y se actualizó
+  la versión de caché de CSS.
+
+32.2. Pruebas y corrección
+
+- Se adaptó la prueba de páginas públicas para comprobar la navegación
+  compartida, sus controles y la clase base de Inicio.
+- La primera ejecución encontró una aserción que esperaba una clase anterior
+  en la etiqueta `body`; se ajustó la prueba a la clase global y específica
+  actual, sin cambiar el comportamiento de la aplicación.
+- `manage.py makemigrations --check --dry-run`: sin cambios pendientes.
+- `manage.py check`: sin problemas.
+- `manage.py test apps.content apps.site`: 29 pruebas aprobadas.
+- `git diff --check`: correcto.
+- El servidor local `http://127.0.0.1:8000/` respondió HTTP 200 y quedó iniciado
+  para la comprobación del usuario.
+
+32.3. Alcance pendiente de validar
+
+- La respuesta HTTP y el renderizado de las rutas se verificaron mediante las
+  pruebas Django; queda revisar directamente en el navegador la interacción
+  de los controles y el ajuste visual en los tamaños de pantalla del usuario.
+- Si algún bloque tiene más contenido que la ventana, se mantiene scroll
+  dentro de ese bloque por diseño; no se fuerza a reducir o cortar su texto.
+
+33. AGRUPACIÓN Y REVISIÓN VISUAL DE TODOS LOS APARTADOS
+
+Fecha y hora: 2026-12-18 12:46:21.711 (UTC-03:00)
+Solicitud: revisar todas las páginas, agrupar contenidos cuando tengan sentido
+y evitar pasos visualmente vacíos sin inventar información institucional.
+
+33.1. Auditoría y reorganización
+
+- Antes del ajuste, los pasos públicos (incluido el pie) eran: Inicio 10,
+  Conócenos 18, Eventos 5, Voluntariado 7, Debate 7, Preguntas frecuentes 5
+  y Buscar 3. En varias páginas cada tarjeta, perfil o mensaje breve ocupaba
+  una pantalla independiente.
+- Se reorganizó Inicio en siete pasos: presentación, quiénes somos/origen,
+  misión/objetivo, valores, agenda/participación, accesos rápidos y pie.
+- Conócenos quedó en siete pasos con el contenido institucional distribuido
+  entre dos grupos, los perfiles directivos agrupados de a dos y los enlaces
+  al manual/comisiones con el último grupo. Se añadieron plantillas parciales
+  para tarjetas institucionales, perfiles y recursos del equipo.
+- Eventos reúne encabezado, tarjetas y calendario; Voluntariado reúne
+  convocatoria, requisitos, formulario, manual y acceso a preguntas; Debate
+  muestra su presentación, temas, publicaciones y moderación juntos;
+  Preguntas frecuentes mantiene categorías y contacto en una vista; Buscar
+  mantiene encabezado, formulario y resultados agrupados.
+- Los pasos resultantes, incluido el pie, son: Inicio 7, Conócenos 7 y dos
+  para cada una de las otras cinco páginas públicas.
+- Se ajustaron grillas y tamaños en escritorio y móvil. El hero de Inicio ahora
+  respeta la altura disponible y evita aumentar el alto global de la página.
+  Cuando el contenido agrupado supera la pantalla, continúa desplazándose
+  dentro del paso activo, sin cambiar al paso siguiente con la rueda.
+- Durante la comprobación se detectó que el bloque de accesos rápidos había
+  quedado anidado dentro del grupo de agenda; al ocultar el grupo padre, esa
+  pantalla podía aparecer vacía. Se reordenó la plantilla y se verificó que no
+  queden pasos anidados y que cada página tenga exactamente un paso visible.
+
+33.2. Corrección de contenido institucional
+
+- La revisión visual reveló que las descripciones de Misión y Objetivo general
+  estaban intercambiadas respecto del Manual oficial.
+- Se añadió la migración `0009_correct_official_mission_and_objective`, que
+  corrige cada texto solo si todavía coincide exactamente con el texto inicial
+  sembrado; cambios editoriales posteriores no se sobrescriben.
+- Se añadió una prueba que verifica la asignación correcta. No se inventaron
+  contenidos nuevos; se reorganizó la información existente y se corrigió esa
+  inconsistencia.
+- Se retiró la etiqueta de categoría “Otro” sobre Ejes estratégicos porque
+  resultaba discordante con el título visible de la tarjeta.
+
+33.3. Verificaciones
+
+- `manage.py migrate`: se aplicó `content.0009_correct_official_mission_and_objective`.
+- `manage.py migrate --check`: no quedan migraciones pendientes.
+- `manage.py makemigrations --check --dry-run`: no hay cambios de modelo sin
+  migración.
+- `manage.py check`: sin problemas.
+- `manage.py test apps.content apps.site`: 30 pruebas aprobadas.
+- `git diff --check`: correcto.
+- En navegador se recorrieron todas las páginas en viewports 480×600 y
+  1366×768; los controles anterior/siguiente funcionan y el alto del documento
+  coincide con el viewport. La búsqueda siguió filtrando correctamente al
+  buscar “voluntariado”.
+- Las siete rutas públicas respondieron HTTP 200. El servidor de desarrollo
+  permanece disponible en `http://127.0.0.1:8000/`.
+
+33.4. Alcance restante
+
+- Los pasos con textos extensos, varias tarjetas o perfiles siguen requiriendo
+  desplazamiento interno en algunos tamaños, especialmente en móvil. Se
+  conserva para no reducir tipografía ni cortar contenido; no es un cambio de
+  paso. La carga de eventos, convocatorias y preguntas reales depende de que
+  FORAJ confirme y publique esos datos.
+
+34. DESARROLLO DEL APARTADO DEBATE INTERNACIONAL
+
+Solicitud: ampliar Debate con noticias internacionales reales, el explorador
+de los 193 miembros de la ONU y participación juvenil moderada. Se confirmó
+usar GDELT para titulares y metadatos, sin imágenes ni resúmenes no autorizados.
+
+34.1. Arquitectura y países
+
+- Se creó `apps/debate/` como app Django separada para modelos, administración,
+  formularios, servicio de noticias, datos de países, vistas y pruebas; se
+  integró en `config/settings.py` y en las rutas públicas.
+- Se creó `apps/debate/data/onu_members.json` con 193 códigos de país únicos,
+  nombres, capitales, regiones/subregiones, idiomas registrados, monedas,
+  superficies, coordenadas y códigos de fronteras. El dataset de origen
+  marcaba también `VA` como miembro; se excluyó expresamente porque no integra
+  la lista oficial de miembros. Palestina y la Santa Sede no se muestran como
+  miembros ni se agregan en una categoría de observadores.
+- La fuente local mledoze/countries se atribuye y redistribuye bajo ODbL 1.0;
+  se incorporó su licencia. El sitio oficial de la ONU se conserva como
+  referencia de membresía. La fuente no aporta población, por lo que no se
+  inventó ni se muestra ese dato. Los idiomas se rotulan como registrados, no
+  necesariamente oficiales.
+- Se agregaron 193 SVG locales desde `lipis/flag-icons`, con la licencia MIT.
+  La cuadrícula alfabética, búsqueda, filtro por región y fichas se adaptan a
+  móvil/escritorio; las banderas no dependen de emojis ni de peticiones
+  externas.
+- Las fichas incluyen información geográfica disponible y enlazan noticias de
+  medios del país seleccionado. GDELT informa el país de origen del medio, que
+  no garantiza que el acontecimiento ocurra en ese país; esta limitación se
+  muestra en pantalla y se documenta.
+
+34.2. Noticias y fuentes
+
+- Se integró GDELT DOC 2.0 desde el backend, sin clave API ni conexiones del
+  navegador al proveedor. Se muestran únicamente titular, fecha, dominio,
+  procedencia del medio y enlace HTTPS a la publicación original.
+- Se omiten imágenes, extractos y resúmenes porque el acceso a los metadatos no
+  demuestra derechos para reutilizar las obras de terceros. No se inventan
+  noticias cuando la fuente falla o no devuelve resultados.
+- Se configuró caché de 15 minutos por temática, límite de 50 resultados,
+  timeout de 8 segundos, máximo de respuesta de 1 MB, orden por fecha
+  descendente y deduplicación por URL. Tras un error se aplica una pausa de
+  cinco minutos para no repetir consultas en cada recarga.
+- Las categorías son términos de búsqueda y no una clasificación editorial
+  verificada. Los filtros geográficos corresponden a `sourcecountry` de GDELT,
+  no a geolocalización del acontecimiento. Se indicó este comportamiento en la
+  interfaz y en la documentación.
+- GDELT devolvió metadatos reales en la comprobación inicial y luego respondió
+  HTTP 429 durante la validación del sitio. La interfaz muestra indisponibilidad
+  explícita; no hay titulares de demostración ni contenido simulado.
+
+34.3. Debates, reportes y moderación
+
+- Se agregaron los modelos `DebateTopic`, `DebatePost` y `DebateReport`, con
+  migraciones e índices/estados restringidos. Se cargaron dos consignas
+  iniciales; no se cargaron opiniones o comentarios ficticios.
+- Visitantes pueden enviar un aporte o responder a una publicación con
+  seudónimo. Los aportes y respuestas empiezan pendientes y no son públicos
+  hasta la aprobación de Moderación; se permiten respuestas de un solo nivel.
+- Se añadieron reportes por motivos predefinidos, protección CSRF, validación
+  de longitud, honeypot y límite de 30 segundos por sesión. Los modelos no
+  almacenan correo, nombre legal, dirección IP ni identidad del reportante.
+- Moderador puede revisar/cambiar estado de aportes y reportes en Django Admin;
+  Editor institucional administra consignas sin modificar aportes; Administrador
+  mantiene permisos completos. No se asignaron cuentas ni grupos a personas.
+- Los límites por sesión pueden evadirse creando sesiones nuevas; se documentó
+  que se requiere rate limiting en proxy/WAF, responsables de moderación y una
+  política de retención/atención antes de una apertura a escala.
+
+34.4. Archivos y documentación
+
+- Se crearon `docs/debate/funcionamiento.md`,
+  `docs/debate/fuentes_noticias.md`, `docs/debate/paises_onu.md` y
+  `docs/debate/moderacion.md`.
+- Se actualizaron arquitectura, diccionario/modelo de datos, permisos,
+  política de seguridad y manual de instalación.
+- La interfaz de Debate se separó en plantillas bajo `templates/debate/` y
+  estilos responsive en `static/css/debate.css`. Los accesos principales
+  permanecen en la portada del apartado.
+
+34.5. Verificaciones realizadas
+
+- Se aplicaron `debate.0001_initial` y `debate.0002_seed_open_topics` a la base
+  local; se verificaron los dos temas y permisos de moderación.
+- `manage.py test apps.debate apps.content apps.site`: 43 pruebas aprobadas,
+  incluyendo 193 países y SVG, filtros, perfil de país, cache/fallo del servicio,
+  CSRF, estado pendiente, publicación solo tras moderación, respuestas, reportes,
+  límites de frecuencia y permisos.
+- `manage.py makemigrations --check --dry-run`: sin cambios de modelo pendientes.
+- `manage.py check`: sin problemas. `manage.py showmigrations debate` confirmó
+  aplicadas las dos migraciones. `git diff --check`: correcto.
+- Se verificó la página en navegador: 193 tarjetas, imágenes SVG cargadas,
+  perfil de Argentina y formulario de debate. En viewport móvil 390×844 no hay
+  desbordamiento horizontal; también se comprobó el layout a 1366×768.
+
+34.6. Pendientes e inconsistencias
+
+- En la última consulta de validación, GDELT contestó HTTP 429. Debe volver a
+  comprobarse cuando el proveedor permita consultas; hasta entonces se verá el
+  mensaje de error y no noticias inventadas.
+- Por decisión de derechos, esta entrega no muestra las imágenes ni los
+  resúmenes solicitados originalmente. Para agregarlos debe aprobarse un
+  proveedor con licencia explícita para republicarlos.
+- La renovación ocurre al vencer la caché en la siguiente visita, no mediante
+  una tarea de fondo. Para varios procesos Django conviene configurar caché
+  compartida; una actualización programada requiere un scheduler.
+- El filtro país/región de noticias identifica la ubicación del medio y no la
+  ubicación del suceso. Para asociar noticias con un país de manera fiable hace
+  falta una fuente con metadatos geográficos de eventos o una clasificación
+  editorial verificable.
+- La fuente local no trae población y algunos nombres de idiomas/monedas están
+  en el idioma original del dataset. Consultar fuentes oficiales si se requiere
+  precisión normativa o cifras actualizadas.
+- Antes de promocionar el foro públicamente, asignar cuentas Moderador, acordar
+  retención/apelaciones y desplegar controles de abuso en el proxy. Los aportes
+  pendientes permanecen ocultos mientras no los revise el equipo.
+
+Fecha y hora de cierre: 2026-12-18 13:33:07.282 (UTC-03:00)
+
+35. AUDITORIA INTEGRAL DE BASE DE DATOS Y CIBERSEGURIDAD
+
+Fecha y hora de cierre: 18 de diciembre de 2026, 14:02:34 (UTC-03:00)
+Requisito de referencia: proyecto integral de base de datos, seguridad,
+privacidad, optimizacion, respaldos, auditoria y documentacion para FORAJ Web.
+Estado: auditoria inicial completada; se implementaron controles puntuales y
+se documentaron las etapas siguientes. No se declara terminada la arquitectura
+completa ni la preparacion para produccion.
+
+35.1. Diagnostico de partida
+
+- Se revisaron configuracion Django, modelos, relaciones, migraciones,
+  formularios, vistas, Admin, permisos, validadores, almacenamiento de
+  archivos, consultas, dependencias, documentacion y reglas de Git.
+- El proyecto usa Django 6.1.4, Python 3.14 y SQLite en desarrollo. La
+  configuracion admite una DATABASE_URL para PostgreSQL, pero no se probo una
+  instancia PostgreSQL ni la migracion real de datos.
+- La autenticacion ya usaba el usuario y los grupos nativos de Django; no habia
+  registro publico ni un perfil funcional que justificara un AUTH_USER_MODEL
+  personalizado.
+- Los modelos actuales son Event, VolunteerOpportunity, VolunteerResource,
+  FrequentlyAskedQuestion, InstitutionalContent, TeamMember, DebateTopic,
+  DebatePost y DebateReport. Los paises ONU estan en JSON ODbL; las noticias
+  GDELT usan caché temporal; los archivos viven fuera de la base.
+- Se consultaron cantidades locales antes de cambiar el esquema: 0 eventos,
+  0 oportunidades, 2 recursos de voluntariado, 5 contenidos institucionales,
+  7 perfiles directivos, 2 temas, 0 aportes y 0 reportes. No se borraron ni se
+  recrearon esos datos.
+- Las migraciones anteriores se conservaron. Se detectaron migraciones de
+  semillas cuya reversa altera o elimina registros asociados, por lo que la
+  documentacion ahora advierte no revertirlas en produccion sin respaldo y
+  ensayo.
+- No se encontraron bases SQLite rastreadas por Git. pip-audit no encontro
+  avisos conocidos en los requisitos consultados el 18/12/2026.
+
+35.2. Controles de seguridad implementados
+
+- DJANGO_DEBUG ahora es False por defecto. Sin DEBUG se exigen DJANGO_SECRET_KEY
+  y DJANGO_ALLOWED_HOSTS explicitos. Si falta la clave en desarrollo, se
+  genera una clave aleatoria de proceso; no queda una clave de desarrollo
+  estatica publicada en el codigo.
+- Las sesiones tienen un maximo de ocho horas; la cookie de sesion es HttpOnly
+  y SameSite=Lax. HTTPS redirect y cookies Secure permanecen activados por
+  defecto fuera de DEBUG. HSTS no se activa hasta verificar dominio, TLS y
+  subdominios reales.
+- Se integro django-axes 9.1.0, compatible con la version de Django y Python
+  del entorno: cinco fallos de inicio de sesion desde una IP dentro de una
+  ventana movil de quince minutos bloquean temporalmente con HTTP 429. Un
+  acceso correcto reinicia los fallos y no se conserva un historial separado
+  de accesos exitosos.
+- Se desactivo el registro de accesos exitosos de Axes y se habilito expiracion
+  de intentos fallidos. Se agrego
+  apps/security/management/commands/purge_expired_login_attempts.py, con
+  opcion --dry-run. Debe programarse al menos cada hora en el hosting; no se
+  instalo ni configuro un scheduler.
+- Las pruebas verifican que el login queda bloqueado y que la contrasena de
+  prueba no aparece en los datos almacenados por Axes. Los fallos almacenan
+  datos operativos para identificar IP y aplicar el limite; el umbral no
+  sustituye un WAF, MFA o rate limiting de borde.
+- Las relaciones Debate entre tema/aportes, aportes/respuestas y
+  aportes/reportes ahora usan PROTECT. La migracion aditiva
+  debate.0003_alter_debatepost_parent_alter_debatepost_topic_and_more.py
+  impide borrados en cascada que destruyan conversaciones o su historial.
+- Los enlaces HTTPS institucionales rechazan credenciales incrustadas, host
+  ausente y puertos mal formados. La atribucion de noticias se deriva del host
+  de la URL HTTPS validada y no del campo domain no confiable del proveedor.
+- .gitignore ahora excluye archivos SQLite y DB y sus variantes; SECRET_KEY,
+  .env, bases de datos, media y private_media siguen fuera de Git.
+
+35.3. Decisiones de arquitectura y privacidad
+
+- Se conservaron el usuario y autenticacion nativos de Django. No se invento
+  un perfil ni se habilito registro publico.
+- No se crearon inscripciones a eventos ni solicitudes propias de
+  voluntariado. Faltan finalidad, campos minimos, responsables, aviso de
+  privacidad, base legal/consentimiento, retencion y procedimiento de borrado;
+  el formulario externo oficial no escribe datos en esta aplicacion.
+- No se duplico el dataset de 193 paises dentro de la base: sigue versionado
+  con su licencia y fuente. Las noticias no se guardan como filas; GDELT
+  permanece en cache temporal sin imagenes ni resumen de articulos. Persistir
+  cualquiera de estos datos requiere justificar el uso relacional y revisar
+  licencia/retencion.
+- No se agregaron tablas de categorias/ubicaciones de eventos, capacidades,
+  solicitudes, fuentes/noticias persistidas ni revision historica transversal.
+  Su inclusion queda pendiente de una necesidad funcional definida y de sus
+  restricciones, permisos y politica de retencion.
+- El cache de noticias sigue siendo local al proceso. Para varias instancias
+  se necesita cache compartido y monitoreo.
+
+35.4. Documentacion creada o actualizada
+
+- Se crearon docs/base_datos/arquitectura.md,
+  docs/base_datos/modelo_entidad_relacion.md,
+  docs/base_datos/relaciones.md, docs/base_datos/optimizacion.md y
+  docs/base_datos/migraciones.md. El diccionario y modelo de datos existentes
+  se actualizaron.
+- Se crearon docs/seguridad/auditoria_inicial.md,
+  docs/seguridad/arquitectura_segura.md,
+  docs/seguridad/control_accesos.md,
+  docs/seguridad/proteccion_datos.md,
+  docs/seguridad/gestion_incidentes.md,
+  docs/seguridad/copias_seguridad.md y
+  docs/seguridad/checklist_produccion.md. Se actualizaron la politica de
+  seguridad, el modelo de permisos, checklist existente, instalacion,
+  arquitectura general y README.
+- Se documento la diferencia entre funcionalidades implementadas,
+  verificaciones locales y tareas que dependen de politicas institucionales o
+  infraestructura de produccion.
+
+35.5. Verificaciones realizadas
+
+- La suite completa de apps.content, apps.debate, apps.security y apps.site
+  aprobo: 49 pruebas.
+- manage.py check: sin problemas.
+- makemigrations --check --dry-run: no detecto cambios pendientes.
+- pip check: no encontro dependencias rotas.
+- pip-audit -r requirements.txt: no encontro vulnerabilidades conocidas.
+- manage.py check --deploy con valores temporales tipo produccion (sin guardar
+  ni mostrar claves) informo unicamente W004 porque HSTS queda deliberadamente
+  en cero. En el .env local el check de despliegue tambien refleja las
+  advertencias propias del entorno de desarrollo.
+- La API SQLite de backup/restauracion se probo primero en una base Django
+  sintetica temporal y luego en la base SQLite local con sus directorios
+  media/ y private_media/ reales. PRAGMA integrity_check devolvio ok, los
+  hashes de los archivos restaurados coincidieron y Django paso migrate
+  --check y check. Se eliminaron las copias temporales; no se modifico la base
+  local original.
+- Se revisaron enlaces Markdown locales en README y 26 documentos: no se
+  encontraron rutas rotas. git diff --check termino sin errores.
+
+35.6. Pendientes e inconsistencias que siguen abiertos
+
+- La politica institucional global de conservacion, eliminacion, apelacion de
+  moderacion e incidentes todavia debe ser aprobada.
+- Programar y monitorear la purga horaria de Axes; comprobar la IP real que ve
+  Django detras del proxy. El limite por IP puede afectar usuarios tras NAT.
+- Probar en staging una restauracion con respaldos reales, medios y
+  private_media, ACL, cifrado, objetivos RPO/RTO y configuracion de hosting.
+- No se ejecuto migrate ni pruebas contra PostgreSQL; documentar y probar el
+  traslado, indices, restricciones y archivos antes de afirmar compatibilidad
+  operativa.
+- Falta definir el dominio, TLS, cabeceras/proxy, HSTS, rate limiting de borde,
+  mitigacion DDoS, MFA, monitoreo y operadores responsables.
+- No existe log de auditoria transversal para cambios ORM que ocurran fuera
+  de Django Admin. El registro nativo de Admin no cubre toda escritura directa.
+- Las listas publicas de eventos, oportunidades, FAQ y respuestas no estan
+  paginadas. No se agregaron indices por especulacion sin volumen o mediciones.
+- Falta decidir si eventos requieren categoria, ubicacion normalizada,
+  capacidad e inscripcion; y si voluntariado requiere solicitudes y con que
+  datos minimos. No se deben activar formularios hasta cerrar privacidad.
+- La tabla relacional de noticias y el catalogo relacional ONU no existen;
+  actualmente son fuentes temporales/estaticas intencionales.
+- `check --deploy` aun advierte W004 por HSTS deshabilitado. No se debe
+  silenciar ni resolver sin comprobar que todo el dominio funciona bajo HTTPS.
+- No se hizo pentest, prueba de carga, auditoria externa, verificacion legal ni
+  prueba en un hosting real.
+
+35.7. Recomendacion para la siguiente etapa
+
+Solicitar a FORAJ la finalidad y campos estrictamente necesarios para
+inscripciones y solicitudes, la politica de retencion/eliminacion, responsables
+de moderacion y operacion, y el proveedor/entorno de produccion. Luego preparar
+un ensayo PostgreSQL aislado, plan de respaldo/rollback y pruebas de permisos,
+integridad y restauracion antes de habilitar captura de datos personales.
+
+Resultado de esta entrega: controles locales y documentacion comprobados; la
+infraestructura de produccion y las entidades futuras quedan expresamente
+pendientes, sin presentarlas como terminadas.
+
+36. CONTINUACION AUTORIZADA — RESTAURACION LOCAL CON ARCHIVOS REALES
+
+Fecha y hora de inicio: 18 de diciembre de 2026, 14:04:49 (UTC-03:00),
+correspondiente al mensaje de autorizacion del usuario.
+
+36.1. Comprobacion del entorno de destino
+
+- Se verifico el motor actualmente configurado sin mostrar la URL de
+  conexion: SQLite.
+- No se encontro `psql`, Docker ni un servicio PostgreSQL local. No hay un
+  servidor PostgreSQL disponible para ejecutar migraciones; no se instalo un
+  servicio ni se modifico el sistema operativo.
+- `media/` y `private_media/` existen localmente y contienen un archivo cada
+  uno. No se imprimieron nombres ni se expuso el contenido del archivo
+  privado.
+
+36.2. Ensayo de respaldo/restauracion con archivos del proyecto
+
+- Se creo una copia temporal de la base SQLite actual usando la API de backup
+  de SQLite y otra base de restauracion separada.
+- Se copiaron a un directorio temporal los archivos locales reales de `media/`
+  y `private_media/`. Se compararon inventarios, tamanos y hashes SHA-256 sin
+  mostrar contenido; ambos archivos coincidieron tras la restauracion.
+- La copia de base paso `PRAGMA integrity_check` con resultado `ok`.
+- Con la URL de base temporal restaurada, Django paso `migrate --check` y
+  `manage.py check`.
+- Se limpiaron el directorio temporal y las copias de la base y archivos
+  privados. La base original y sus archivos no se modificaron.
+- Esto prueba el procedimiento en el entorno local con los archivos actuales;
+  no representa una restauracion del hosting, ni prueba sus ACL, cifrado,
+  permisos o medios productivos.
+
+36.3. Bloqueos antes de operar sobre produccion
+
+- Falta identificar hosting, dominio, proxy/reverse proxy, proveedor TLS y WAF.
+  No es seguro habilitar HSTS, cambiar DNS, abrir puertos o aplicar reglas WAF
+  sin conocer el entorno y verificar el servicio real.
+- Para una prueba PostgreSQL se necesita una instancia aislada y un usuario de
+  prueba con permisos limitados; no se recibio host ni instancia y el equipo
+  no cuenta con PostgreSQL local.
+- La purga de intentos Axes ya tiene comando y prueba. Su ejecucion periodica
+  depende del scheduler del hosting, que no esta configurado en este equipo.
+- Las retenciones de aportes, reportes, solicitudes, respaldos y datos de
+  menores no se decidieron. No se habilitaron campos ni formularios nuevos.
+- No compartir secretos, contrasenas, tokens ni URLs de base con credenciales
+  en el chat. La configuracion de despliegue debe usar el gestor de secretos
+  del proveedor.
+
+Resultado de esta continuacion: restauracion local con SQLite y archivos reales
+comprobada y copias temporales eliminadas; PostgreSQL y configuracion de
+produccion quedan en espera de informacion del proveedor y decisiones de
+privacidad.
+
+37. CONTINUACION AUTORIZADA — PREPARACION DE POSTGRESQL Y OPERACION
+
+Fecha y hora: 18 de diciembre de 2026, 14:16:16 (UTC-03:00).
+
+37.1. Alcance y decisiones confirmadas
+
+- Se tomo como objetivo una prueba PostgreSQL local, sin migrar la base de
+  produccion ni reemplazar SQLite en desarrollo.
+- Cloudflare queda como proveedor de borde preferido, pero no se indico dominio,
+  hosting, origen ni zona activa.
+- Se mantiene la decision de no crear formularios propios ni recopilar datos
+  personales nuevos. Los plazos de retencion se preparan como borrador y no
+  habilitan eliminaciones.
+
+37.2. Comprobacion antes de instalar PostgreSQL
+
+- `winget list --id PostgreSQL.PostgreSQL.17 --exact` no encontro PostgreSQL
+  instalado.
+- La sesion actual de Windows no tiene privilegios de Administrador. No se
+  inicio un instalador que requiera elevacion ni se creo un servicio o una
+  base de datos.
+- No se compartieron credenciales, secretos ni datos de conexion.
+- La prueba de migraciones, compatibilidad del ORM y pruebas Django contra
+  PostgreSQL sigue pendiente hasta disponer de una instalacion local aprobada
+  y accesible o una instancia de staging aislada.
+
+37.3. Documentacion creada
+
+- `docs/seguridad/retencion_datos_borrador.md`: propuesta de plazos para
+  revisar, responsables y consideraciones de datos de menores, respaldos,
+  solicitudes, reportes y contenido de Debate. Indica expresamente que no es
+  politica aprobada y no activa purgas de contenido.
+- `docs/seguridad/despliegue_cloudflare.md`: requisitos para DNS, TLS Full
+  (strict), origen, cabeceras/IP real, WAF, limites de solicitudes y pruebas.
+  Registra que no se cambio ninguna configuracion de produccion y que el
+  dominio/origen siguen sin definirse.
+- Se agregaron enlaces a ambos documentos en la seccion de documentacion del
+  README.
+
+37.4. Pendientes que no se deben dar por terminados
+
+- Instalar/obtener acceso a PostgreSQL aislado con privilegios apropiados y
+  ejecutar migraciones, `check`, pruebas y verificacion de integridad; no se
+  afirma compatibilidad probada contra un servidor PostgreSQL.
+- Definir dominio, hosting, origen y administradores antes de tocar DNS,
+  certificados, WAF, proxy, HSTS o puertos.
+- Aprobar la politica de retencion con responsables institucionales. Los
+  periodos escritos son propuestas y no deben automatizarse hasta aprobacion.
+- Configurar un scheduler del hosting para la purga de Axes solo cuando exista
+  ese entorno; no se activo una tarea local o productiva.
+- La restauracion verificada corresponde unicamente a SQLite y archivos
+  locales; la restauracion productiva sigue pendiente.
+
+37.5. Verificacion de esta entrega
+
+- Se verificaron los enlaces locales del README: no se encontraron rutas
+  faltantes.
+- `git diff --check` se repitio al cerrar la entrega y termino sin errores.
+- No se modificaron modelos, migraciones, configuracion de produccion ni
+  registros de contenido en esta continuacion.
+
+37.6. Intento de instalacion guiada
+
+Fecha y hora: 18 de diciembre de 2026, 14:18:17 (UTC-03:00).
+
+- El usuario eligio continuar con el instalador oficial guiado. Se habilito
+  Computer Use para esta tarea.
+- La interfaz del navegador no expuso un campo de direccion editable al
+  control accesible; el metodo de escritura seguro no estuvo disponible.
+- No se descargo, abrio ni ejecuto ningun instalador. Tampoco se respondio
+  ningun aviso UAC ni se introdujeron contrasenas.
+- Para continuar, el usuario debe descargar PostgreSQL desde la pagina oficial
+  y completar localmente los pasos que soliciten credenciales; no compartirlas
+  en el chat. Luego se verificara el servicio local antes de crear una base de
+  prueba.
+
+37.7. Comprobacion tras recibir el archivo local
+
+Fecha y hora: 18 de diciembre de 2026, 14:27:25 (UTC-03:00).
+
+- Se revisaron servicios, ejecutable `psql`, puerto 5432 y rutas usuales de
+  instalacion. No se encontro PostgreSQL instalado ni un servidor escuchando.
+- En Descargas existe `postgresql-19.0-4-windows-x64-binaries.zip`. El archivo
+  contiene `psql`, `initdb`, `pg_ctl` y `postgres`; es un paquete portable de
+  binarios, no una instalacion activa ni un instalador Windows con servicio.
+- Se obtuvo su SHA-256 para poder cotejarlo con una fuente oficial, pero no se
+  verifico el origen ni el checksum publicado. No se extrajo ni ejecuto ningun
+  binario.
+- La configuracion PostgreSQL y sus pruebas siguen pendientes hasta verificar
+  el archivo y recibir aprobacion especifica para ejecutarlo en un entorno de
+  prueba aislado.
+
+37.8. Verificacion de la carpeta extraida
+
+Fecha y hora: 18 de diciembre de 2026, 14:29:35 (UTC-03:00).
+
+- El usuario indico la ruta local extraida:
+  `postgresql-19.0-4-windows-x64-binaries/`.
+- Se encontraron `postgres.exe`, `psql.exe`, `initdb.exe` y `pg_ctl.exe`.
+  Los SHA-256 de esos cuatro archivos coinciden con las entradas del ZIP local;
+  esto comprueba consistencia de extraccion, no autenticidad del proveedor.
+- No existe directorio de datos con `PG_VERSION`, no hay servicio PostgreSQL
+  registrado y el puerto 5432 no esta escuchando. Son binarios extraidos, no
+  un servidor inicializado o instalado.
+- La carpeta esta dentro del repositorio y era no rastreada. Se agrego su ruta
+  exacta a `.gitignore` para evitar que los binarios se suban por accidente;
+  no se movio ni elimino ningun archivo.
+- No se ejecuto ningun binario ni se inicializo una base. La prueba PostgreSQL
+  queda pendiente de verificar el origen del paquete y obtener aprobacion
+  especifica para inicializar y ejecutar un cluster aislado.
+
+37.10. Solicitud de instalacion persistente e investigacion de noticias
+
+Fecha y hora: 18 de diciembre de 2026, 14:43:58 (UTC-03:00).
+
+- El usuario solicito dejar PostgreSQL instalado y revisar por que no se
+  mostraban noticias. La sesion de Windows continua sin privilegios de
+  Administrador; aun no se creo una instalacion o servicio persistente.
+- Se verifico el motor usado actualmente por Django: SQLite. Hay filas
+  institucionales y de Debate en esa base; no se cambia `DATABASE_URL` ni se
+  migra el contenido sin decidir antes el alcance, para no ocultar o perder
+  los datos que la web usa ahora.
+- La consulta HTTP directa al endpoint oficial de GDELT respondio HTTP 429
+  (Too Many Requests). Las rutas locales `/debate/` y `/debate/noticias/`
+  responden HTTP 200 pero sin titulares; la pagina comunica la indisponibilidad.
+  No se encontraron errores de renderizado que expliquen el vacio.
+- Se mejoro la consulta para honrar `Retry-After`, limitar reintentos y servir
+  hasta 24 horas de titulares previamente recibidos cuando exista una copia
+  real. La interfaz marca esa copia como desactualizada y conserva su fecha;
+  no se crean titulares ficticios. En este momento la cache local no tiene
+  titulares previos, por lo que seguira mostrando el aviso hasta que GDELT
+  vuelva a responder.
+- Se agregaron pruebas de la limitacion HTTP 429 y del aviso de titulares
+  desactualizados. Django `check`, `makemigrations --check --dry-run` y las 51
+  pruebas de `apps.content`, `apps.debate`, `apps.security` y `apps.site`
+  pasaron.
+- Se actualizaron `docs/debate/funcionamiento.md` y
+  `docs/debate/fuentes_noticias.md` con el comportamiento observado y el
+  fallback.
+
+37.9. Prueba PostgreSQL temporal autorizada
+
+Fecha y hora: 18 de diciembre de 2026, 14:32:11 (UTC-03:00).
+
+- Tras la aprobacion especifica del usuario, se uso el paquete local cuya
+  descarga registra `get.enterprisedb.com`. Se confirmo que los SHA-256 de
+  `postgres.exe`, `psql.exe`, `initdb.exe` y `pg_ctl.exe` coinciden con el ZIP.
+- Se creo un cluster efimero en `%LOCALAPPDATA%\Temp`, limitado a
+  `127.0.0.1:55432`, con credenciales aleatorias de prueba no mostradas ni
+  conservadas en el repositorio.
+- Django `check` paso; se aplicaron todas las migraciones al PostgreSQL
+  temporal; `makemigrations --check --dry-run` informo que no hay cambios; y
+  las 49 pruebas de `apps.content`, `apps.debate`, `apps.security` y
+  `apps.site` pasaron contra PostgreSQL.
+- Se detuvo el servidor, se eliminaron el cluster temporal, sus archivos de
+  credenciales y la base de pruebas. Se verifico que no quedaran carpetas de
+  prueba ni un listener en el puerto 55432.
+- La base SQLite del proyecto no se selecciono como destino; no se ejecutaron
+  migraciones de produccion, no se creo un servicio Windows y no se movieron
+  los binarios descargados.
+- Esta prueba valida migraciones y comportamiento de las pruebas automatizadas
+  en ese motor. No valida migracion de datos, rendimiento, respaldo/restauracion
+  PostgreSQL, ACL, TLS, hosting ni produccion. La carpeta de binarios permanece
+  local e ignorada por Git.
+
+37.11. Corte local a PostgreSQL y estado de noticias
+
+Fecha: 18 de diciembre de 2026 (UTC-03:00).
+Esta entrada actualiza el estado descrito en 37.10 y 37.9.
+
+37.11.1. PostgreSQL instalado y en uso local
+
+- Se instaló la distribución portable PostgreSQL 19.0 en el perfil local de
+  Windows, sin copiarla a OneDrive ni al repositorio:
+  `%LOCALAPPDATA%\Programs\PostgreSQL\19\pgsql`.
+- El clúster persistente está en
+  `%LOCALAPPDATA%\FORAJ\PostgreSQL\19\data`. Se comprobó que el servidor está
+  activo y escucha únicamente en `127.0.0.1:55432`; no se expuso a la red.
+- Se creó la base `foraj` y el rol de aplicación `foraj_app`. La configuración
+  Django se guarda en `%LOCALAPPDATA%\FORAJ\foraj.env`, fuera del repositorio.
+  Se protegió su ACL para el usuario actual, SYSTEM y Administradores; también
+  se protegió el archivo de credencial administrativa. No se registraron ni
+  imprimieron contraseñas en esta bitácora.
+- El perfil de conexión se cargó correctamente desde Django y una consulta
+  confirmó `connection.vendor = postgresql`. No se guardó una URL con
+  credenciales dentro del `.env` de OneDrive.
+- El clúster portable no está registrado como servicio Windows y no tiene
+  inicio automático. En esta sesión se inició y quedó activo, pero después de
+  reiniciar el equipo deberá iniciarse manualmente con `pg_ctl`; las
+  instrucciones de estado, inicio y apagado quedaron en
+  `docs/manuales/instalacion.md`. No se solicitaron ni elevaron privilegios de
+  Administrador.
+
+37.11.2. Traslado y verificación del contenido local
+
+- Se usó como origen la copia SQLite verificada
+  `%LOCALAPPDATA%\FORAJ\backups\pre-postgresql-cutover-20261218-144748`.
+  La base SQLite original no se modificó ni eliminó y la copia se conserva
+  para recuperación.
+- Antes de copiar contenido se compararon las claves naturales de tipos de
+  contenido, permisos y grupos; las relaciones de permisos de grupos se
+  asociaron por claves naturales, no por identificadores que difieren entre
+  motores.
+- Se transfirieron y compararon por clave primaria y valores todos los campos
+  concretos de los modelos de contenido institucional y Debate. El recuento
+  verificado fue: 5 contenidos institucionales, 7 integrantes de equipo, 2
+  recursos de voluntariado y 2 temas de Debate. No había eventos, preguntas,
+  oportunidades, publicaciones ni reportes en la copia de origen.
+- No había cuentas de usuario en el origen. No se trasladaron sesiones,
+  intentos de autenticación ni registros administrativos; no forman parte del
+  traslado de contenido y deben tratarse por separado si se necesitara
+  conservar auditoría operativa.
+- Las migraciones ya estaban aplicadas en PostgreSQL. `manage.py check`,
+  `makemigrations --check --dry-run` y las 51 pruebas de
+  `apps.content`, `apps.debate`, `apps.security` y `apps.site` pasaron usando
+  la configuración PostgreSQL local. La base PostgreSQL contiene los
+  recuentos esperados después de las pruebas.
+
+37.11.3. Diagnóstico de noticias
+
+- El proveedor consultado por el backend es GDELT. La solicitud directa
+  observada durante esta jornada respondió HTTP 429; las pruebas también
+  comprueban que ese error se maneja sin inventar noticias ni exponer datos
+  internos.
+- La mejora registrada en 37.10 respeta `Retry-After`, limita solicitudes y
+  usa una copia real reciente solo si anteriormente se obtuvo una respuesta
+  válida. La copia previa todavía no contiene noticias reales, por lo que la
+  sección puede seguir vacía mientras GDELT limite el acceso.
+- Se mantiene el mensaje de indisponibilidad y la marca de obsolescencia si
+  existieran datos antiguos. No se hizo scraping alternativo ni se copiaron
+  artículos de otros medios sin autorización.
+
+37.11.4. Documentación, validación y asuntos pendientes
+
+- Se actualizaron `README.md`, `docs/manuales/instalacion.md`,
+  `docs/base_datos/arquitectura.md`, `docs/base_datos/migraciones.md`,
+  `docs/seguridad/arquitectura_segura.md`,
+  `docs/seguridad/copias_seguridad.md` y
+  `docs/seguridad/auditoria_inicial.md` para describir la instancia local,
+  el traslado y sus límites.
+- Queda pendiente automatizar el inicio del clúster o instalarlo como servicio
+  si se decide hacerlo y se cuenta con permisos. También faltan la prueba
+  `pg_dump`/restauración PostgreSQL, respaldos programados, retención aprobada,
+  recuperación de producción y configuración real de proxy, TLS y WAF.
+- El PostgreSQL de esta computadora es una instancia local de desarrollo; no
+  debe presentarse como entorno de producción listo. No se probaron cargas ni
+  recuperación ante fallas del disco.
+- Noticias actuales: pendiente la recuperación del proveedor GDELT (HTTP 429).
+  Hasta que responda correctamente, no hay titulares recientes para mostrar.

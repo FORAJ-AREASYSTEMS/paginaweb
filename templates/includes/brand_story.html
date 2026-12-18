@@ -1,5 +1,6 @@
 {% load static %}
-<section class="identity-section identity-section--who" id="identity-who" data-section-step aria-labelledby="identity-who-title">
+<div class="identity-step-group identity-step-group--pair" data-section-step role="group" aria-label="Quiénes somos y nuestro origen">
+<section class="identity-section identity-section--who" id="identity-who" aria-labelledby="identity-who-title">
   <img class="identity-decoration identity-decoration--who-circle" src="{% static 'brand/foraj/decorations/quienes__circulo_amarillo_grande.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
   <img class="identity-decoration identity-decoration--who-dot" src="{% static 'brand/foraj/decorations/quienes__punto_naranja.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
   <img class="identity-decoration identity-decoration--who-arcs" src="{% static 'brand/foraj/decorations/quienes__arcos_amarillos_grandes.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -11,7 +12,7 @@
   </div>
 </section>
 
-<section class="identity-section identity-section--origin" id="identity-origin" data-section-step aria-labelledby="identity-origin-title">
+<section class="identity-section identity-section--origin" id="identity-origin" aria-labelledby="identity-origin-title">
   <img class="identity-decoration identity-decoration--origin-bar" src="{% static 'brand/foraj/decorations/origen__rectangulo_naranja_redondeado.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
   <img class="identity-decoration identity-decoration--origin-circle" src="{% static 'brand/foraj/decorations/origen__circulo_amarillo_esquina.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
   <img class="identity-decoration identity-decoration--origin-arcs" src="{% static 'brand/foraj/decorations/origen__arcos_beige_esquina.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -21,8 +22,10 @@
     <p class="identity-copy">Muchos jóvenes no se animan a participar en clase ni en eventos de debate, y su criterio se ve limitado por las redes y la presión social. Un grupo de chicos detectó el problema y decidió tomar acción: crear espacios donde jóvenes líderes ayuden a otros a ampliar su oratoria y fundamentar sus ideas.</p>
   </div>
 </section>
+</div>
 
-<section class="identity-section identity-section--mission" id="identity-mission" data-section-step aria-labelledby="identity-mission-title">
+<div class="identity-step-group identity-step-group--pair" data-section-step role="group" aria-label="Misión y objetivo de FORAJ">
+<section class="identity-section identity-section--mission" id="identity-mission" aria-labelledby="identity-mission-title">
   <img class="identity-decoration identity-decoration--mission-flower" src="{% static 'brand/foraj/decorations/mision__flor_amarilla.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
   <img class="identity-decoration identity-decoration--mission-circle" src="{% static 'brand/foraj/decorations/mision__circulo_amarillo_claro.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
   <img class="identity-decoration identity-decoration--mission-dot" src="{% static 'brand/foraj/decorations/mision__punto_durazno.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -34,7 +37,7 @@
   </div>
 </section>
 
-<section class="identity-section identity-section--objective" id="identity-objective" data-section-step aria-labelledby="identity-objective-title">
+<section class="identity-section identity-section--objective" id="identity-objective" aria-labelledby="identity-objective-title">
   <img class="identity-decoration identity-decoration--objective-circle" src="{% static 'brand/foraj/decorations/objetivo__circulo_amarillo_claro.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
   <img class="identity-decoration identity-decoration--objective-dot" src="{% static 'brand/foraj/decorations/objetivo__punto_naranja.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">
   <div class="identity-content">
@@ -44,6 +47,7 @@
     <a class="button identity-button" href="{% url 'site:events' %}">Explorá las actividades <span class="arrow" aria-hidden="true">→</span></a>
   </div>
 </section>
+</div>
 
 <section class="identity-section identity-section--values" id="identity-values" data-section-step aria-labelledby="identity-values-title">
   <img class="identity-decoration identity-decoration--values-dot" src="{% static 'brand/foraj/decorations/valores__punto_naranja.png' %}" alt="" aria-hidden="true" loading="lazy" decoding="async">

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Noticias internacionales | FORAJ{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/debate.css' %}?v=20261218-1">{% endblock %}
+
+{% block content %}
+<section class="section" data-section-step>
+  <div class="container">
+    {% include "includes/page_heading.html" with eyebrow="Debate Internacional" title="Noticias internacionales" intro="Titulares recientes con atribución y enlace al medio original." %}
+
+    <form class="debate-filter-form" method="get" action="{% url 'site:debate_news' %}">
+      <div class="field">
+        <label for="{{ form.topic.id_for_label }}">{{ form.topic.label }}</label>
+        {{ form.topic }}
+      </div>
+      <div class="field">
+        <label for="{{ form.region.id_for_label }}">{{ form.region.label }} del medio</label>
+        {{ form.region }}
+      </div>
+      <div class="field">
+        <label for="{{ form.country.id_for_label }}">{{ form.country.label }} del medio</label>
+        {{ form.country }}
+      </div>
+      <button class="button" type="submit">Aplicar filtros</button>
+    </form>
+
+    <p class="debate-source-note">Fuente de metadatos: GDELT. Los filtros geográficos corresponden al país/región de origen del medio, no necesariamente al lugar del hecho. No se reproducen imágenes ni resúmenes; cada título enlaza al sitio que lo publicó.</p>
+    {% if news_updated_at %}<p class="debate-updated">{% if news_stale %}Última actualización exitosa:{% else %}Última actualización:{% endif %} {{ news_updated_at|date:"d/m/Y H:i" }} · La consulta se renueva automáticamente al vencer la caché de 15 minutos.</p>{% endif %}
+
+    {% if news_stale %}<p class="debate-notice" role="status">El proveedor está limitando consultas o no responde. Se muestran los últimos titulares guardados, no noticias en tiempo real.</p>{% endif %}
+    {% if news_error %}
+      <p class="debate-notice" role="alert">No se pudieron obtener noticias nuevas. El servicio puede estar temporalmente inaccesible o limitar consultas. Intentá nuevamente más tarde.</p>
+    {% elif articles %}
+      <div class="debate-news-grid">
+        {% for article in articles %}
+          <article class="debate-news-card">
+            <p class="debate-news-meta">{{ article.domain }}{% if article.source_country_name %} · Medio de {{ article.source_country_name }}{% endif %}</p>
+            <h2><a href="{{ article.url }}" target="_blank" rel="noopener noreferrer">{{ article.title }}</a></h2>
+            <time datetime="{{ article.published_at|date:'c' }}">{{ article.published_at|date:"d/m/Y H:i" }}</time>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="debate-notice">No se encontraron titulares para estos filtros. No se muestran noticias simuladas.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

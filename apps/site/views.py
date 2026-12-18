@@ -37,16 +37,24 @@ def home(request):
 
 @require_safe
 def about(request):
-    content = InstitutionalContent.objects.filter(
+    content = list(InstitutionalContent.objects.filter(
         publication_status=InstitutionalContent.PublicationStatus.PUBLISHED,
+    ))
+    has_vision = any(
+        item.category == InstitutionalContent.Category.VISION for item in content
     )
-    team_members = TeamMember.objects.filter(is_published=True)
+    team_members = list(TeamMember.objects.filter(is_published=True))
+    team_member_groups = [
+        team_members[index:index + 2]
+        for index in range(0, len(team_members), 2)
+    ]
     return _render_page(
         request,
         "nosotros",
         {
             "institutional_content": content,
-            "team_members": team_members,
+            "has_vision": has_vision,
+            "team_member_groups": team_member_groups,
         },
     )
 
@@ -85,11 +93,6 @@ def volunteer_resource_file(request, slug):
         filename=filename,
         content_type="application/pdf",
     )
-
-
-@require_safe
-def debate(request):
-    return _render_page(request, "debate")
 
 
 @require_safe

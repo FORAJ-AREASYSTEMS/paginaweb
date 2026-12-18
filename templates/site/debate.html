@@ -3,9 +3,10 @@
 {% block title %}Debate | FORAJ{% endblock %}
 
 {% block content %}
-<section class="section">
+<section class="section" data-section-step>
   <div class="container">
     {% include "includes/page_heading.html" with eyebrow="Debate" title="Compartí tus ideas." intro="Un espacio para conversar, escuchar distintas perspectivas y construir a través del diálogo." %}
+
     <div class="debate-panel">
       <div>
         <p class="eyebrow">Participación juvenil</p>
@@ -14,20 +15,22 @@
       </div>
       <span class="status">Próximamente</span>
     </div>
-    <div class="detail-grid">
+
+    <div class="debate-details">
       <article class="detail-card">
-        <h3>Temas</h3>
+        <h2>Temas</h2>
         <p>Los tópicos se publicarán cuando el espacio de debate esté habilitado.</p>
       </article>
       <article class="detail-card">
-        <h3>Publicaciones</h3>
+        <h2>Publicaciones</h2>
         <p>Las publicaciones y sus reglas de participación están pendientes de definición.</p>
       </article>
       <article class="detail-card">
-        <h3>Moderación y privacidad</h3>
+        <h2>Moderación y privacidad</h2>
         <p>Se definirán medidas de moderación y protección de datos antes de habilitar aportes.</p>
       </article>
     </div>
+
     <p class="privacy-note">No compartas información personal. La participación estará deshabilitada hasta que se publiquen las reglas de privacidad y moderación.</p>
     <button class="button" type="button" disabled>Participar · Próximamente</button>
   </div>

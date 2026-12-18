@@ -7,11 +7,14 @@ from django.contrib.auth.models import Group
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.db import IntegrityError, transaction
+from django.db.models.deletion import ProtectedError
 from django.forms import modelform_factory
 from django.test import Client, TestCase
 from django.urls import reverse
 from django.utils import timezone
 from PIL import Image
+
+from axes.models import AccessAttempt
 
 from .models import (
     Event,
@@ -25,6 +28,7 @@ from .validators import (
     MAX_EVENT_IMAGE_BYTES,
     MAX_VOLUNTEER_PDF_BYTES,
     validate_event_image,
+    validate_https_url,
     validate_volunteer_pdf,
     volunteer_pdf_extension_validator,
 )
@@ -89,7 +93,9 @@ class ContentModelTests(TestCase):
         self.assertFalse(Event.objects.exists())
         self.assertFalse(VolunteerOpportunity.objects.exists())
         self.assertFalse(FrequentlyAskedQuestion.objects.exists())
-        self.assertFalse(InstitutionalContent.objects.exists())
+        self.assertFalse(
+            InstitutionalContent.objects.filter(title="Contenido de prueba").exists()
+        )
         self.assertFalse(VolunteerResource.objects.filter(slug="manual-test").exists())
         self.assertFalse(TeamMember.objects.filter(name="Integrante de prueba").exists())
 
@@ -124,6 +130,18 @@ class ContentModelTests(TestCase):
         )
         with self.assertRaises(ValidationError):
             validate_volunteer_pdf(oversized_pdf)
+
+    def test_external_resource_urls_reject_credentials_and_invalid_ports(self):
+        for value in (
+            "https://trusted.example@attacker.example/file",
+            "https://example.org:invalid/file",
+            "http://example.org/file",
+        ):
+            with self.subTest(value=value):
+                with self.assertRaises(ValidationError):
+                    validate_https_url(value)
+
+        validate_https_url("https://example.org/file")
 
     def test_invalid_event_status_is_rejected_by_model_and_database(self):
         event = Event(
@@ -254,7 +272,19 @@ class ContentRoleTests(TestCase):
         self.assertNotIn("delete_event", editor_codenames)
         self.assertNotIn("delete_teammember", editor_codenames)
         self.assertIn("delete_teammember", administrator_codenames)
-        self.assertEqual(moderator_codenames, {"view_frequentlyaskedquestion"})
+        self.assertIn("add_debatetopic", editor_codenames)
+        self.assertNotIn("change_debatepost", editor_codenames)
+        self.assertEqual(
+            moderator_codenames,
+            {
+                "view_frequentlyaskedquestion",
+                "view_debatetopic",
+                "view_debatepost",
+                "change_debatepost",
+                "view_debatereport",
+                "change_debatereport",
+            },
+        )
 
 
 class PublicAndAdminSecurityTests(TestCase):
@@ -306,6 +336,33 @@ class PublicAndAdminSecurityTests(TestCase):
 
         self.assertContains(response, "Te esperamos en alguna de estas comisiones")
         self.assertContains(response, "https://www.instagram.com/foraj.ok/")
+
+    def test_official_manual_content_is_published_and_vision_remains_unconfirmed(self):
+        response = self.client.get(reverse("site:about"))
+
+        self.assertContains(response, "Historia")
+        self.assertContains(response, "Promover la participación ciudadana")
+        self.assertContains(response, "Objetivo general")
+        self.assertContains(response, "Ejes estratégicos")
+        self.assertContains(response, "Empoderamiento juvenil entre pares")
+        self.assertContains(
+            response,
+            "La visión institucional queda pendiente de confirmación oficial.",
+        )
+        mission = InstitutionalContent.objects.get(category="mission")
+        objective = InstitutionalContent.objects.get(category="objective")
+        self.assertTrue(
+            mission.description.startswith("Organizar espacios de debate")
+        )
+        self.assertTrue(
+            objective.description.startswith("Promover la participación ciudadana")
+        )
+        self.assertEqual(
+            InstitutionalContent.objects.filter(
+                publication_status=InstitutionalContent.PublicationStatus.PUBLISHED,
+            ).count(),
+            5,
+        )
 
     def test_unpublished_team_profiles_are_not_public(self):
         TeamMember.objects.create(
@@ -516,6 +573,27 @@ class PublicAndAdminSecurityTests(TestCase):
                 instagram_handle="perfil_editor",
             ).exists()
         )
+
+
+class AdminLoginThrottlingTests(TestCase):
+    def test_repeated_failed_admin_logins_are_temporarily_blocked(self):
+        client = Client()
+        responses = [
+            client.post(
+                "/admin/login/",
+                {"username": "not-a-user", "password": "invalid-test-password"},
+            )
+            for _ in range(6)
+        ]
+
+        self.assertIn(429, [response.status_code for response in responses])
+        attempt = AccessAttempt.objects.get(ip_address="127.0.0.1")
+        self.assertNotIn("invalid-test-password", attempt.post_data)
+        blocked_response = client.post(
+            "/admin/login/",
+            {"username": "not-a-user", "password": "invalid-test-password"},
+        )
+        self.assertEqual(blocked_response.status_code, 429)
 
     def test_staff_without_content_permissions_cannot_add_records(self):
         user = get_user_model().objects.create_user(
